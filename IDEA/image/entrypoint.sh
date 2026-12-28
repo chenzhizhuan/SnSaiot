@@ -184,8 +184,8 @@ fi
 
 export PASSWORD="${PASSWORD:-$(openssl rand -base64 12 2>/dev/null || echo easyaiot)}"
 
-APP_NAME="${IDEA_APP_NAME:-EasyAIoT}"
-WELCOME_TEXT="${IDEA_WELCOME_TEXT:-EasyAIoT 云边端一体化智能算法应用平台}"
+APP_NAME="${IDEA_APP_NAME:-数脑思 Ai+IoT}"
+WELCOME_TEXT="${IDEA_WELCOME_TEXT:-数脑思 Ai+IoT 云边端一体化智能算法应用平台}"
 
 # Copilot 等扩展在 VS Marketplace（非默认 Open VSX）
 # 勿在 ${VAR:-{json}} 里内联 JSON：bash 会把 JSON 的 } 当成参数展开结束符，

@@ -17,9 +17,9 @@
     <div class="layout">
       <aside class="sidebar">
         <div class="brand">
-          <img class="logo" src="/logo.png" alt="EasyAIoT" />
+          <img class="logo" src="/logo.png" alt="数脑思 Ai+IoT" />
           <div class="brand-meta">
-            <div class="brand-name">EasyAIoT PANEL</div>
+            <div class="brand-name">SnS Ai+IoT PANEL</div>
             <div class="brand-sub">容器运维控制台</div>
           </div>
         </div>
@@ -178,7 +178,7 @@ const webStatusLabel = computed(() => {
 })
 
 const webDialogTitle = computed(() =>
-  webStatus.value === 'stopped' ? '平台未在运行' : '尚未检测到 EasyAIoT 平台',
+  webStatus.value === 'stopped' ? '平台未在运行' : '尚未检测到 数脑思 Ai+IoT 平台',
 )
 const webDialogDesc = computed(
   () =>

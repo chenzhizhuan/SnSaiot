@@ -26,7 +26,7 @@
         <div class="assistant-picker__title">选择智能助手</div>
         <button type="button" @click="choosePlatformAssistant">
           <span class="assistant-picker__icon"><RobotOutlined /></span>
-          <span><strong>EasyAIoT 智能助手</strong><small>平台功能、配置与故障排查</small></span>
+          <span><strong>数脑思 Ai+IoT 智能助手</strong><small>平台功能、配置与故障排查</small></span>
         </button>
         <button type="button" @click="chooseTerminalAssistant">
           <span class="assistant-picker__icon terminal"><CloudServerOutlined /></span>
@@ -46,14 +46,14 @@
         class="assistant-panel"
         :class="{ expanded, 'theme-dark': isDark }"
         :style="panelStyle"
-        aria-label="EasyAIoT 平台智能助手"
+        aria-label="数脑思 Ai+IoT 平台智能助手"
       >
         <!-- 头部 -->
         <header class="assistant-header" title="拖动窗口" @mousedown="onPanelDragStart">
           <div class="assistant-brand">
             <span class="assistant-logo"><RobotOutlined /></span>
             <div class="assistant-brand__text">
-              <strong>EasyAIoT 智能助手</strong>
+              <strong>数脑思 Ai+IoT 智能助手</strong>
               <span class="assistant-model"><i :class="{ online: !!activeModel }" />{{ activeModel ? `由 ${activeModel.model_name} 提供能力` : '尚未启用大模型' }}</span>
             </div>
           </div>
@@ -71,7 +71,7 @@
             <div class="assistant-welcome__hero">
               <span class="assistant-welcome__icon"><RobotOutlined /></span>
             </div>
-            <h3 class="assistant-welcome__title">你好，我是<span> EasyAIoT 智能助手</span></h3>
+            <h3 class="assistant-welcome__title">你好，我是<span> 数脑思 Ai+IoT 智能助手</span></h3>
             <p>我知道你正位于「{{ pageTitle }}」，可以帮你理解功能、排查问题并给出下一步操作。</p>
             <div class="quick-grid">
               <button v-for="item in quickQuestions" :key="item.text" type="button" @click="send(item.text)">

@@ -2,8 +2,8 @@
 set -euo pipefail
 
 BRAND_SRC="${BRAND_SRC:-/harness/image/branding}"
-APP_NAME="${HARNESS_APP_NAME:-EasyAIoT}"
-APP_SHORT="${HARNESS_APP_SHORT:-EasyAIoT}"
+APP_NAME="${HARNESS_APP_NAME:-数脑思 Ai+IoT}"
+APP_SHORT="${HARNESS_APP_SHORT:-数脑思 Ai+IoT}"
 LOGO_PATH="${HARNESS_BRAND_LOGO:-/easyaiot-brand-logo.svg}"
 
 export NODE_PATH="/usr/local/lib/node_modules/@deepseek-ai/dsh/node_modules:/usr/local/lib/node_modules${NODE_PATH:+:${NODE_PATH}}"

@@ -21,22 +21,22 @@ export interface FaqCategory {
 export const faqList: FaqCategory[] = [
   {
     icon: 'github-filled',
-    title: 'EasyAIoT 问题',
+    title: '数脑思 Ai+IoT 问题',
     childList: [
       {
-        title: 'EasyAIoT 开源吗？',
+        title: '数脑思 Ai+IoT 开源吗？',
         content: '开源，基于 MIT 协议，可免费商用。',
       },
       {
-        title: 'EasyAIoT 可以商用吗？',
-        content: '可以，EasyAIoT 采用 MIT 开源协议，允许商业使用。',
+        title: '数脑思 Ai+IoT 可以商用吗？',
+        content: '可以，数脑思 Ai+IoT 采用 MIT 开源协议，允许商业使用。',
       },
       {
-        title: 'EasyAIoT 官网地址多少？',
+        title: '数脑思 Ai+IoT 官网地址多少？',
         content: 'https://gitee.com/soaring-xiongkulu/easyaiot',
       },
       {
-        title: 'EasyAIoT 文档地址多少？',
+        title: '数脑思 Ai+IoT 文档地址多少？',
         content: 'https://github.com/soaring-xiongkulu/easyaiot',
       },
     ],

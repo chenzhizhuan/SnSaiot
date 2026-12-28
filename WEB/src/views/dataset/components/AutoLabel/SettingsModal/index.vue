@@ -23,7 +23,7 @@
             </span>
           </template>
           <div class="about-content">
-            <p><strong>EasyAIoT 自动化标注系统</strong></p>
+            <p><strong>数脑思 Ai+IoT 自动化标注系统</strong></p>
             <p>版本: 1.0.0</p>
           </div>
         </CollapsePanel>

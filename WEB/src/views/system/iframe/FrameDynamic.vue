@@ -28,7 +28,7 @@
   const titleQuery = route.query?.title ?? '';
   const { setTitle } = useTabs();
   setTitle(
-    decodeURIComponent(String(titleQuery || index)) || 'EasyAIoT',
+    decodeURIComponent(String(titleQuery || index)) || '数脑思 Ai+IoT',
   );
   
   // 构建完整的 iframe 路径（Node-RED 与 nginx /dev-api/nodeRed/ 同源代理一致）

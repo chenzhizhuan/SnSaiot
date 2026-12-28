@@ -261,7 +261,7 @@ export default defineComponent({
 
     function openTargetModal(type: string, data?: any) {
       if (type === 'edit' && isNodeRedDemoFlow(data)) {
-        createMessage.warning('EasyAIoT 演示规则链为只读，禁止修改');
+        createMessage.warning('数脑思 Ai+IoT 演示规则链为只读，禁止修改');
         return;
       }
       openModal(true, {
@@ -298,7 +298,7 @@ export default defineComponent({
         return;
       }
       if (isNodeRedDemoFlow(record)) {
-        createMessage.warning('EasyAIoT 演示规则链为只读，禁止删除');
+        createMessage.warning('数脑思 Ai+IoT 演示规则链为只读，禁止删除');
         return;
       }
       try {
@@ -358,8 +358,8 @@ export default defineComponent({
       // 与 nginx location /dev-api/nodeRed/ 一致；走独立路由避免菜单 FrameBlank 撞名 404
       const nodeRedPath = '/dev-api/nodeRed/#flow/';
       const title = isNodeRedDemoFlow(record)
-        ? `EasyAIoT · ${record.label || '演示规则链'}`
-        : (record.label || 'EasyAIoT');
+        ? `数脑思 Ai+IoT · ${record.label || '演示规则链'}`
+        : (record.label || '数脑思 Ai+IoT');
       go({
         name: 'RuleChainsNodeRed',
         params: { id: String(record.id) },
