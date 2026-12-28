@@ -71,7 +71,32 @@ EasyAIoT 以统一数据与事件底座贯通现场设备、边缘执行、平�
 </p>
 
 <p style="font-size: 14px; line-height: 1.8; color: #555; margin: 15px 0;">
-📄 如需更完整的图文介绍，请参阅 <a href=".doc/项目介绍/EasyAIoT项目介绍 V3.0.pptx" style="color: #3498db; text-decoration: none; font-weight: 600;">EasyAIoT项目介绍 V3.0（PPT）</a>，以及 <a href=".doc/项目介绍/AI视频监控分析平台.pdf" style="color: #3498db; text-decoration: none; font-weight: 600;">AI视频监控分析平台（PDF）</a>。部署完成后的业务操作见 <a href=".doc/操作手册/README.md" style="color: #3498db; text-decoration: none; font-weight: 600;">平台操作手册</a>。
+📄 如需更完整的图文介绍，请参阅 <a href=".doc/项目介绍/EasyAIoT项目介绍 V3.0.pptx" style="color: #3498db; text-decoration: none; font-weight: 600;">EasyAIoT项目介绍 V3.0（PPT）</a>，以及 <a href=".doc/项目介绍/AI视频监控分析平台.pdf" style="color: #3498db; text-decoration: none; font-weight: 600;">AI视频监控分析平台（PDF）</a>。部署完成后的业务操作见平台操作手册。
+</p>
+
+### 🧠 全主流芯片适配与业务价值
+
+<p style="font-size: 14px; line-height: 1.8; color: #444; margin: 16px 0 8px 0;">
+<strong>同一套 EasyAIoT 平台覆盖从低成本边缘盒子到中心推理卡的完整算力谱系。</strong>平台统一负责设备接入、模型转换、任务编排、告警与运维；芯片专用运行时负责把解码、预处理和推理压到各自硬件上。用户不必为不同芯片维护多套业务系统，可按点位算力、功耗、网络条件和国产化要求选型，并随业务增长从单机平滑扩展到集群。
+</p>
+
+| 芯片 / 平台 | 运行时与模型 | 核心能力 | 业务价值与典型场景 |
+| :-- | :-- | :-- | :-- |
+| **通用主机**（x86_64 / 通用 ARM） | `RUNTIME`；ONNX / OpenVINO | CPU 推理、通用视频接入与告警闭环 | 低门槛试点、存量服务器利旧，以及中心平台和通用算力节点 |
+| **瑞芯微 RK3568** | `RUNTIME-RK3568`；INT8 `.rknn` | 单核 NPU、MPP 硬解、RGA 预处理，本地清单独立运行 | 低成本、低功耗海量布点；门店、社区、仓库等断网仍可本地告警 |
+| **瑞芯微 RK3576** | `RUNTIME-RK3576`；INT8 `.rknn` | 双核 NPU、MPP 硬解、RGA 预处理，支持双核并行推理 | 性能与功耗平衡，单盒多路分析；零售、园区、产线边缘升级 |
+| **瑞芯微 RK3588** | `RUNTIME-RK3588`；INT8 `.rknn` | 6 TOPS 三核 NPU、8K 编解码、双网口与蜂窝扩展 | 高性能边缘一体机；园区、工业、交通和移动点位，视频本地闭环 |
+| **算能 BM1684** | `RUNTIME-BM1684`；`.bmodel` | Sophon VPU 硬解、BMCV 预处理、BMRuntime 推理 | 存量 BM1684 设备利旧，机房/园区多路高吞吐实时分析 |
+| **算能 BM1688 / CV186X** | `RUNTIME-BM1688`；单核编译 `.bmodel` | VPU + VPSS/BMCV + 双核 TPU，零拷贝优先、有界内存、多模型 | 低功耗高密度边缘盒子；门店、工业、能源等长期无人值守场景 |
+| **昇腾 310B**（310B1 / 310B4） | `RUNTIME-ASCEND-310B`；`.om` | DVPP 硬解、VPC/AIPP 预处理、AscendCL 推理，每路可挂多模型 | 国产化低功耗边缘节点；智能视频分析、社区/园区，兼顾成本与可控 |
+| **昇腾 310P** | `RUNTIME-ASCEND-310P`；`.om` | DVPP 硬解、VDEC 探测与 FFmpeg 软解回退，每路支持多 OM | 国产化推理卡/边缘服务器；园区、制造多路实时分析 |
+| **Atlas 300V**（Ascend310P3） | `RUNTIME-ASCEND-310P`；`ascend300v` 独立目标 + `.om` | 适配飞腾 D2000 / 银河麒麟 V10 ARM64，支持单机运行时、单盒平台与集群 | 信创与国产化刚需场景；政企、能源、工业、隔离网络点位，实机验证 984 帧零错误 |
+| **Atlas 300I Duo**（双 Ascend310P3） | `RUNTIME-ASCEND-300I-DUO`；`.om` | 单卡双芯片轮询分配、每芯片独立进程、复用 310P3 OM | 充分利用单卡双芯算力；园区、工厂、门店、加油站等高密度部署 |
+| **NVIDIA GPU**（RTX 2080 Ti / 4090 D / 5060 Ti） | `RUNTIME-NVIDIA`；TensorRT `.engine` | NVDEC 硬解、CUDA 融合预处理、TensorRT + CUDA Graph | 存量 GPU 服务器/工作站升级；高算力、高精度多路推理与私有化部署 |
+| **NVIDIA Jetson AGX Orin** | ARM64 / JetPack；盒端构建 TensorRT `.engine` | `nvv4l2decoder → NVMM → nvvidconv/VIC → EGL` 本机流水线 | 机器人、无人机、移动巡检与弱网现场；数据不出盒、低时延、耐断网 |
+
+<p style="font-size: 14px; line-height: 1.8; color: #444; margin: 12px 0;">
+<strong>平台级业务价值：</strong>一套 WEB/VIDEO/DEVICE 业务底座 + 一套模型导出与任务编排流程，屏蔽不同芯片的 SDK、解码与推理差异；新点位可按成本、功耗、算力和合规要求选芯片，后续扩容或替换硬件时无需重做业务系统。模型一次导出、按目标芯片转换，任务统一调度，告警统一汇聚，显著降低多芯片混合部署的集成、运维与迁移成本。
 </p>
 
 ### 🏆 资质证书
@@ -120,21 +145,11 @@ sudo EASYAIOT_DEPLOY_PROFILE=edge bash .scripts/docker/install_linux.sh install
 绿灯齐了就收工——比你想的轻松，今天可以提前喝杯咖啡了。
 </p>
 
-### 🧩 edge：单体 / 集群 × 通用主机 / RK3588 / BM1684 / BM1688 / 昇腾 310B / 310P / NVIDIA
+### 🧩 edge：单体 / 集群 × 通用主机 / RK3568 / RK3576 / RK3588 / BM1684 / BM1688（CV186X）/ 昇腾 310B / 310P / Atlas 300V / Atlas 300I DUO / NVIDIA / NVIDIA Jetson
 
 <p style="font-size: 14px; line-height: 1.8; color: #444; margin: 16px 0 8px 0;">
-上面三步装的是最轻的<strong>单体模式</strong>。可选通用主机，或选用 RK3588、BM1684、BM1688、昇腾 310B / 310P、NVIDIA 的专用运行时。下表列出各模块的本地运行和中心接入方式。
+上面三步装的是最轻的<strong>单体模式</strong>。可选通用主机，或选用 RK3568、RK3576、RK3588、BM1684、BM1688（CV186X）、昇腾 310B / 310P、Atlas 300V / 300I DUO、NVIDIA、NVIDIA Jetson 的专用运行时。下面按主机和芯片运行时分别给出单体与集群部署命令及业务价值。
 </p>
-
-| | 单体模式（菜单项 `standalone`，纯边缘形态） | 集群模式（菜单项 `integrated`，云边一体形态） |
-| :-- | :-- | :-- |
-| **通用主机**（x86_64 / 通用 ARM，不含专用芯片运行时） | WEB + VIDEO + 通用 `RUNTIME` 装在同一台机器，本地闭环 | 本机只装通用 `RUNTIME` 算力节点，接入中心平台（standard / full），任务由中心下发 |
-| **RK3588** | 只装 `RUNTIME-RK3588`，任务写在盒子本地清单，不依赖中心 | 同一运行时 + MQTT Agent，盒子出现在中心 WEB「边缘计算」菜单 |
-| **BM1684** | 独立运行 `RUNTIME-BM1684`，或由本机 VIDEO 编排实时任务，使用 BM1684 专用 `.bmodel`。 | VIDEO 选择 `bm1684` 并在 BM1684 主机上启动任务。 |
-| **BM1688 / CV186X** | 只装 `RUNTIME-BM1688`，或与本机 WEB + VIDEO 组成一体机；任务严格本机执行 | 在中心「算法任务」选择 `bm1688`，并指定已安装 SENTINEL 与对应运行时的节点。 |
-| **昇腾 310B** | `RUNTIME-ASCEND-310B` 支持独立运行或由本机 VIDEO 执行实时低时延任务，使用 DVPP 硬解，每路可绑定多个 OM 模型。 | VIDEO 在昇腾节点启停任务，告警和心跳通过 HTTP 回传。 |
-| **昇腾 310P** | `RUNTIME-ASCEND-310P` 支持独立运行或由本机 VIDEO 执行实时低时延任务，使用 DVPP 硬解，每路可绑定多个 OM 模型。 | VIDEO 在昇腾节点启停任务，告警和心跳通过 HTTP 回传。 |
-| **NVIDIA** | 只装 `RUNTIME-NVIDIA`，或使用 WEB + VIDEO + `RUNTIME-NVIDIA` 组成一体机 | VIDEO 选择本机 NVDEC + CUDA + TensorRT 实时目标；静态 engine 与目标 GPU、TensorRT 版本严格绑定 |
 
 **① 通用主机 · 单体模式**（即上面三步）
 
@@ -164,9 +179,50 @@ bash RUNTIME/install_linux.sh status               # 验收：二进制与节点
 # 算法任务 → 新建「高性能」→ 调度策略选「指定节点」或「自动调度节点」→ 启动
 ```
 
-**算力节点的前置条件**：操作系统须在 RUNTIME 支持矩阵内（Ubuntu 24 / 26、RHEL 系 7 / 8 / 9、openEuler 22 / 24；麒麟 arm64 需先配专用镜像，见 [RUNTIME/README.md](RUNTIME/README.md)）。节点上没有离线包时，`runtime` 会在本机编译 RUNTIME：需要外网、Docker（缺失时脚本会尝试自动安装）和 Miniconda（装在 `/opt/miniconda3` 最稳，`sudo` 下按系统路径查找 conda）。不想在节点上编译，就先在中心导出离线包：`bash .scripts/docker/install_linux.sh export-runtime-cpp ubuntu24`（参数换成节点的 os_family，如 `ubuntu24`、`el9`）。有了离线包，既可以拷到节点仓库的 `RUNTIME/.bundle-runtime/<os_family>/<arch>/` 再执行 `runtime`，也可以纳管后在中心 WEB「集群管理 → 服务器节点」→「业务运行时分发」→「分发 RUNTIME」一键远程安装。
+**算力节点的前置条件**：操作系统须在 RUNTIME 支持矩阵内（Ubuntu 24 / 26、RHEL 系 7 / 8 / 9、openEuler 22 / 24；麒麟 arm64 需先配专用镜像）。节点上没有离线包时，`runtime` 会在本机编译 RUNTIME：需要外网、Docker（缺失时脚本会尝试自动安装）和 Miniconda（装在 `/opt/miniconda3` 最稳，`sudo` 下按系统路径查找 conda）。不想在节点上编译，就先在中心导出离线包：`bash .scripts/docker/install_linux.sh export-runtime-cpp ubuntu24`（参数换成节点的 os_family，如 `ubuntu24`、`el9`）。有了离线包，既可以拷到节点仓库的 `RUNTIME/.bundle-runtime/<os_family>/<arch>/` 再执行 `runtime`，也可以纳管后在中心 WEB「集群管理 → 服务器节点」→「业务运行时分发」→「分发 RUNTIME」一键远程安装。
 
-**③ RK3588 · 单体模式**
+**③ RK3568 · 单体模式**
+
+```bash
+cp RUNTIME-RK3568/config/standalone.tasks.example.json ./rk3568.tasks.json
+# 已内置 RK3568 YOLOv8n INT8 模型；只需改 RTSP 地址、任务 ID 和控制端口
+bash .scripts/docker/install_linux.sh rk3568 config-check ./rk3568.tasks.json
+sudo bash .scripts/docker/install_linux.sh rk3568 install ./rk3568.tasks.json
+# 启动 / 停止 / 重启 / 状态 / 验收（install 后已自动启动；可跟任务 ID 只操作一路）
+bash .scripts/docker/install_linux.sh rk3568 start
+bash .scripts/docker/install_linux.sh rk3568 stop
+bash .scripts/docker/install_linux.sh rk3568 restart
+bash .scripts/docker/install_linux.sh rk3568 status
+bash .scripts/docker/install_linux.sh rk3568 verify
+```
+
+**④ RK3568 · 集群模式**
+
+```bash
+# 中心平台：mini / standard / full 任选一档（盒子经 EMQX + iot-sink 上报，edge 档不带）
+sudo EASYAIOT_DEPLOY_PROFILE=mini bash .scripts/docker/install_linux.sh install
+bash .scripts/docker/install_linux.sh start        # 启动（install 后已自动启动）；stop | restart | status 同理
+
+# 盒子：在清单中打开 control_plane.enabled 并指向中心；已装过的盒子改完清单用 update
+sudo bash .scripts/docker/install_linux.sh rk3568 install ./rk3568.tasks.json
+sudo bash .scripts/docker/install_linux.sh rk3568 update ./rk3568.tasks.json
+bash .scripts/docker/install_linux.sh rk3568 start      # 启动；stop | restart | status 同理（status 会显示「MQTT 平台纳管」是否在线）
+```
+
+清单里的 `control_plane` 段这样填（示例文件默认关闭，集群部署时打开）：
+
+```json
+"control_plane": {
+  "enabled": true,
+  "url": "http://<中心IP>:48080/admin-api/video/edge",
+  "join_token": "<中心 EDGE_ENROLL_TOKEN；中心未设置则留空>",
+  "node_name": "园区北区-RK3568-01"
+}
+```
+
+**业务价值**：RK3568 是低成本、低功耗的单核 NPU 边缘盒子。单体模式把 FFmpeg 解复用、MPP 硬解、RGA 预处理和 RKNN INT8 推理放在摄像头旁边，原始视频不必回传中心，减少回传带宽和中心算力占用、降低告警时延，断网时也能独立持续检测；集群模式在同一运行时上增加轻量 MQTT Agent，把多台 RK3568 盒子统一接入中心 WEB「边缘计算」，集中查看设备健康、温度、NPU、推理管线和纳管状态，单台盒子或单路故障不影响其他点位，适合门店、园区、仓库等成本敏感、需要大规模布点的场景。
+
+**⑤ RK3588 · 单体模式**
 
 ```bash
 cp RUNTIME-RK3588/config/standalone.tasks.example.json ./rk3588.tasks.json
@@ -180,7 +236,7 @@ bash .scripts/docker/install_linux.sh rk3588 restart
 bash .scripts/docker/install_linux.sh rk3588 status
 ```
 
-**④ RK3588 · 集群模式**
+**⑥ RK3588 · 集群模式**
 
 ```bash
 # 中心平台：mini / standard / full 任选一档（盒子经 EMQX + iot-sink 上报，edge 档不带）
@@ -204,6 +260,45 @@ bash .scripts/docker/install_linux.sh rk3588 start      # 启动；stop | restar
 }
 ```
 
+**RK3576 · 单体模式**
+
+```bash
+cp RUNTIME-RK3576/config/standalone.tasks.example.json ./rk3576.tasks.json
+# 示例已内置 RK3576 YOLOv8n INT8 模型（双核 NPU）；修改 RTSP 地址，保持 control_plane.enabled=false 即为纯本地运行
+bash .scripts/docker/install_linux.sh rk3576 config-check ./rk3576.tasks.json
+sudo bash .scripts/docker/install_linux.sh rk3576 install ./rk3576.tasks.json
+# 启动 / 停止 / 重启 / 状态 / 验收（install 后已自动启动；可跟任务 ID 只操作一路）
+bash .scripts/docker/install_linux.sh rk3576 start
+bash .scripts/docker/install_linux.sh rk3576 stop
+bash .scripts/docker/install_linux.sh rk3576 restart
+bash .scripts/docker/install_linux.sh rk3576 status
+bash .scripts/docker/install_linux.sh rk3576 verify
+```
+
+也可在 `RUNTIME-RK3576/` 目录直接执行同一套命令（脚本名 `install_linux.sh`）。
+
+**RK3576 · 集群模式**
+
+```bash
+# 中心平台：mini / standard / full 任选一档（盒子经 EMQX + iot-sink 上报，edge 档不带；告警通知需 standard / full）
+sudo EASYAIOT_DEPLOY_PROFILE=mini bash .scripts/docker/install_linux.sh install
+bash .scripts/docker/install_linux.sh start        # 启动（install 后已自动启动）；stop | restart | status 同理
+
+# 盒子：把 ./rk3576.tasks.json 的 control_plane.enabled 设为 true，填写中心 URL、EDGE_ENROLL_TOKEN、node_name
+sudo bash .scripts/docker/install_linux.sh rk3576 config-check ./rk3576.tasks.json
+sudo bash .scripts/docker/install_linux.sh rk3576 install ./rk3576.tasks.json
+# 已安装过的盒子修改清单后执行 update（无需重装）
+sudo bash .scripts/docker/install_linux.sh rk3576 update ./rk3576.tasks.json
+bash .scripts/docker/install_linux.sh rk3576 status   # 会显示「MQTT 平台纳管」是否在线
+```
+
+`control_plane` 字段与上方 RK3588 示例一致，将 `node_name` 改为如 `园区北区-RK3576-01` 即可。
+
+**业务价值**：RK3576 定位介于单核 RK3568 与三核 RK3588 之间，以双核 NPU 在硬件成本与功耗可控的前提下提供更强的并行推理能力；实机双路 RTSP 每路约 15 FPS，YOLOv8n INT8 双核基准约 93.9 FPS。
+
+- **单体模式**：盒子独立完成 RTSP 硬解、RGA 预处理和 RKNN 推理，不依赖中心平台或 Docker，无需公网或中心在线即可运行，推理数据留在现场，部署与运维最轻；适合单门店、单工地、单条产线的快速交付和低成本复制。
+- **集群模式**：多台 RK3576 盒子由中心平台统一纳管、下发任务与模型、汇聚告警与健康状态，并可按需开启 FRP 远程运维；适合园区、连锁门店、多厂区等需要统一运营、横向扩容和远程排障的场景。
+
 **BM1684 · 独立运行时**
 
 在设备上安装匹配的 SOPHONSDK，并准备为 BM1684 编译的 `.bmodel`。
@@ -221,9 +316,7 @@ bash .scripts/docker/install_linux.sh bm1684 status gate-a
 sudo EASYAIOT_DEPLOY_PROFILE=edge EASYAIOT_RUNTIME_TARGET=bm1684 bash .scripts/docker/install_linux.sh install
 ```
 
-[BM1684 构建与部署说明](RUNTIME-BM1684/README.md)
-
-**⑤ BM1688 / CV186X · 单体模式（只装专用运行时）**
+**⑦ BM1688 / CV186X · 单体模式（只装专用运行时）**
 
 ```bash
 cp RUNTIME-BM1688/config/config.example.ini ./bm1688-gate-a.ini
@@ -232,7 +325,7 @@ sudo bash .scripts/docker/install_linux.sh bm1688 install ./bm1688-gate-a.ini ga
 bash .scripts/docker/install_linux.sh bm1688 status gate-a
 ```
 
-**⑥ BM1688 / CV186X · 集群模式（中心平台 + 盒子本机 VIDEO 编排）**
+**⑧ BM1688 / CV186X · 集群模式（中心平台 + 盒子本机 VIDEO 编排）**
 
 ```bash
 # 中心平台：负责统一业务与告警汇聚
@@ -243,34 +336,165 @@ sudo EASYAIOT_DEPLOY_PROFILE=edge EASYAIOT_RUNTIME_TARGET=bm1688 bash .scripts/d
 bash .scripts/docker/install_linux.sh status
 ```
 
-BM1688 当前不接受中心 iot-node 把通用运行时远程下发到芯片盒子；算法任务在盒子本机 WEB 创建，由本机 VIDEO 选择 **BM1688 · VPU + VPSS/BMCV + 双核 TPU**。只需要无人值守的纯运行时盒子时使用⑤。
+BM1688 当前不接受中心 iot-node 把通用运行时远程下发到芯片盒子；算法任务在盒子本机 WEB 创建，由本机 VIDEO 选择 **BM1688 · VPU + VPSS/BMCV + 双核 TPU**。只需要无人值守的纯运行时盒子时使用⑦。
 
-**⑦ NVIDIA · 单体模式（只装专用运行时）**
+**⑨ NVIDIA · 单体模式（只装专用运行时）**
+
+TensorRT engine 与目标显卡架构、TensorRT 版本严格绑定，必须在实际显卡上构建。先确认显卡型号与 Compute Capability：
+
+```bash
+nvidia-smi --query-gpu=name,compute_cap --format=csv,noheader
+# RTX 2080 Ti -> 7.5；RTX 4090 D -> 8.9；RTX 5060 Ti -> 12.0
+```
+
+**RTX 2080 Ti（Turing · SM 7.5）· 单体模式**
 
 ```bash
 cd RUNTIME-NVIDIA
+./install_linux.sh preflight
 ./scripts/build_engine.sh /path/to/yolov8n.onnx ./models/yolov8n-nvidia-fp16.engine fp16
+./install_linux.sh build
 cd ..
-cp RUNTIME-NVIDIA/config/config.example.ini ./nvidia-gate-a.ini
-# 填好 RTSP 和静态 engine 路径后安装
-sudo bash .scripts/docker/install_linux.sh nvidia install ./nvidia-gate-a.ini gate-a
+cp RUNTIME-NVIDIA/config/config.example.ini ./nvidia-2080ti-gate-a.ini
+# 将 rtsp_url、model_path（<仓库路径>/RUNTIME-NVIDIA/models/yolov8n-nvidia-fp16.engine）和 classes_path 改为绝对路径
+sudo bash .scripts/docker/install_linux.sh nvidia install ./nvidia-2080ti-gate-a.ini gate-a
 bash .scripts/docker/install_linux.sh nvidia status gate-a
 ```
 
-**⑧ NVIDIA · 集群模式（中心平台 + 盒子本机 VIDEO 编排）**
+**RTX 4090 D（Ada Lovelace · SM 8.9）· 单体模式**
 
 ```bash
-# 中心平台：standard / full 均可
-sudo EASYAIOT_DEPLOY_PROFILE=standard bash .scripts/docker/install_linux.sh install
+cd RUNTIME-NVIDIA
+./install_linux.sh preflight
+./scripts/build_engine.sh /path/to/yolov8n.onnx ./models/yolov8n-nvidia-fp16.engine fp16
+./install_linux.sh build
+cd ..
+cp RUNTIME-NVIDIA/config/config.example.ini ./nvidia-4090d-gate-a.ini
+# 将 rtsp_url、model_path（<仓库路径>/RUNTIME-NVIDIA/models/yolov8n-nvidia-fp16.engine）和 classes_path 改为绝对路径
+sudo bash .scripts/docker/install_linux.sh nvidia install ./nvidia-4090d-gate-a.ini gate-a
+bash .scripts/docker/install_linux.sh nvidia status gate-a
+```
 
-# NVIDIA 盒子：部署轻量本机管控面，并固定使用 NVDEC + CUDA + TensorRT
+**RTX 5060 Ti（Blackwell · SM 12.0）· 单体模式**
+
+```bash
+cd RUNTIME-NVIDIA
+./install_linux.sh preflight
+./scripts/build_engine.sh /path/to/yolov8n.onnx ./models/yolov8n-nvidia-fp16.engine fp16
+./install_linux.sh build
+cd ..
+cp RUNTIME-NVIDIA/config/config.example.ini ./nvidia-5060ti-gate-a.ini
+# 将 rtsp_url、model_path（<仓库路径>/RUNTIME-NVIDIA/models/yolov8n-nvidia-fp16.engine）和 classes_path 改为绝对路径
+sudo bash .scripts/docker/install_linux.sh nvidia install ./nvidia-5060ti-gate-a.ini gate-a
+bash .scripts/docker/install_linux.sh nvidia status gate-a
+```
+
+RTX 5060 Ti 采用 Blackwell（SM 12.0），需驱动、CUDA 与 TensorRT 10+ 支持该架构；不满足时预检或 engine 构建会直接失败，不会回退 CPU 或软件解码。多卡主机用 `CUDA_VISIBLE_DEVICES` 选择构建卡，并在配置 `[nvidia]` 的 `cuda_device` 指定运行卡。
+
+**业务价值**
+
+- **RTX 2080 Ti**：利旧存量或库存显卡（11 GB 显存）；实测双路 720p H.264 + 480p H.265 推理无队列丢帧与运行错误，适合预算敏感的存量点位改造，不必一次性换新卡。
+- **RTX 4090 D**：Ada 架构高算力密度；实测单路 10 FPS RTSP 60 秒完成 600 帧 YOLOv8n 推理、零丢帧零错误，适合高分辨率、多路并发或低时延的园区与产线分析，用一台设备替代多台低端设备。
+- **RTX 5060 Ti**：新一代主流卡，兼顾功耗与采购成本；实测单路 640×480、10 FPS 65 秒完成 624 帧解码与推理且无丢帧或错误，适合新项目批量复制和多点位铺开。
+- **单体模式**：RTSP 接入、NVDEC 硬解、CUDA 预处理、TensorRT 推理与告警回调在一台机器闭环，原始视频不出场；不依赖中心平台，适合单门店、单工地、单产线快速交付。
+
+**⑩ NVIDIA · 集群模式（中心平台 + 盒子本机 VIDEO 编排）**
+
+```bash
+# 中心平台：standard / full 均可；统一管理摄像头、任务、模型与告警汇聚
+sudo EASYAIOT_DEPLOY_PROFILE=standard bash .scripts/docker/install_linux.sh install
+```
+
+每台 GPU 节点只安装轻量本机管控面，任务由本机 VIDEO 选择 NVDEC + CUDA + TensorRT。engine 必须在各自节点按实际显卡构建：
+
+**RTX 2080 Ti 节点**
+
+```bash
+cd RUNTIME-NVIDIA
+./install_linux.sh preflight
+./scripts/build_engine.sh /path/to/yolov8n.onnx ./models/yolov8n-nvidia-fp16.engine fp16
+./install_linux.sh build
+cd ..
 sudo EASYAIOT_DEPLOY_PROFILE=edge EASYAIOT_RUNTIME_TARGET=nvidia bash .scripts/docker/install_linux.sh install
 bash .scripts/docker/install_linux.sh status
 ```
 
-NVIDIA 专用 engine 与目标 GPU、TensorRT 版本绑定，因此当前也不经 iot-node 远程分发；算法任务在盒子本机 WEB 创建，由本机 VIDEO 明确选择 **NVIDIA · NVDEC + CUDA Graph + TensorRT**。只需要纯运行时服务时使用⑦。
+**RTX 4090 D 节点**
 
-交互式等价写法：`sudo bash .scripts/docker/install_linux.sh install` → 选 `0) edge` → 再选 `1) standalone` 或 `2) integrated`。算力节点安装时若提示 Gateway URL 或 MQTT broker，直接回车即可（MQTT broker 可留空，正式任务的告警总线地址由中心下发时自动改写）。①② 的命令在 ARM 主机上把脚本换成 `install_linux_arm.sh`，麒麟换成 `install_linux_kylin.sh`，子命令一致。多节点批量分发与排障见 [RUNTIME/README.md](RUNTIME/README.md)，盒子清单细节见 [RUNTIME-RK3588/README.md](RUNTIME-RK3588/README.md)。
+```bash
+cd RUNTIME-NVIDIA
+./install_linux.sh preflight
+./scripts/build_engine.sh /path/to/yolov8n.onnx ./models/yolov8n-nvidia-fp16.engine fp16
+./install_linux.sh build
+cd ..
+sudo EASYAIOT_DEPLOY_PROFILE=edge EASYAIOT_RUNTIME_TARGET=nvidia bash .scripts/docker/install_linux.sh install
+bash .scripts/docker/install_linux.sh status
+```
+
+**RTX 5060 Ti 节点**
+
+```bash
+cd RUNTIME-NVIDIA
+./install_linux.sh preflight
+./scripts/build_engine.sh /path/to/yolov8n.onnx ./models/yolov8n-nvidia-fp16.engine fp16
+./install_linux.sh build
+cd ..
+sudo EASYAIOT_DEPLOY_PROFILE=edge EASYAIOT_RUNTIME_TARGET=nvidia bash .scripts/docker/install_linux.sh install
+bash .scripts/docker/install_linux.sh status
+```
+
+NVIDIA 专用 engine 与目标 GPU、TensorRT 版本绑定，因此当前也不经 iot-node 远程分发；算法任务在节点本机 WEB 创建，由本机 VIDEO 明确选择 **NVIDIA · NVDEC + CUDA Graph + TensorRT**。只需要纯运行时服务时使用⑨。
+
+**业务价值**
+
+- **异构卡统一纳管**：一套中心把 2080 Ti、4090 D、5060 Ti 节点纳入同一视频与算法任务体系；2080 Ti 承接存量或低码流点位，4090 D 承接高价值高密度视频，5060 Ti 承接新扩容，按卡型分工并保护既有投资。
+- **带宽与算力就地消化**：解码、预处理和推理留在 GPU 节点本地，只把告警、心跳与状态汇聚中心，减少原始视频上行和中心转码、推理压力。
+- **横向扩容与统一运维**：新增节点执行同一套命令即可接入；每台节点构建与自身 GPU 匹配的 engine，避免跨卡复制 engine 导致启动失败；摄像头、模型、任务与告警策略在中心统一配置。
+
+**NVIDIA Jetson（AGX Orin）· 单体模式**
+
+Jetson 为 ARM64 + JetPack，`install_linux_arm.sh` 没有 `nvidia` 子命令，因此纯运行时单机直接在盒子上执行 `RUNTIME-NVIDIA/install_linux.sh`。构建脚本识别 `nvidia,tegra` 设备树并启用 `nvv4l2decoder → NVMM → nvvidconv/VIC → EGL` 后端；已实机验证的基线为 L4T R36.4.3 / CUDA 12.6 / TensorRT 10.3 / SM 8.7。
+
+```bash
+sudo apt-get install cmake g++ pkg-config libcurl4-openssl-dev libjsoncpp-dev \
+  libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev gstreamer1.0-tools \
+  gstreamer1.0-plugins-good gstreamer1.0-plugins-bad
+cd RUNTIME-NVIDIA
+./install_linux.sh preflight
+./install_linux.sh build
+./scripts/build_engine.sh /path/to/yolov8n.onnx ./models/yolov8n-nvidia-fp16.engine fp16
+cp config/config.example.ini ./jetson-gate-a.ini
+# 填写 rtsp_url；model_path 指向上面构建的 .engine 绝对路径，classes_path 使用绝对路径；保持 enable_rtmp=false
+sudo ./install_linux.sh install ./jetson-gate-a.ini gate-a
+./install_linux.sh status gate-a
+curl -fsS http://127.0.0.1:8001/metrics   # decode_ep=jetson-nvv4l2decoder-nvmm-egl、compute_capability=8.7、errors=0
+```
+
+单机一体机（同一台 Jetson 上部署 WEB + VIDEO + `RUNTIME-NVIDIA`，仍需先按上面命令在本机构建 engine）：
+
+```bash
+sudo EASYAIOT_DEPLOY_PROFILE=edge EASYAIOT_RUNTIME_TARGET=nvidia \
+  bash .scripts/docker/install_linux_arm.sh install
+bash .scripts/docker/install_linux_arm.sh status
+```
+
+**NVIDIA Jetson（AGX Orin）· 集群模式（中心平台 + 盒子本机 VIDEO 编排）**
+
+先在每台 Jetson 上按上面单体模式完成运行时编译和 TensorRT engine 构建，再执行：
+
+```bash
+# 中心平台：standard / full 均可；ARM 中心把脚本换成 install_linux_arm.sh
+sudo EASYAIOT_DEPLOY_PROFILE=standard bash .scripts/docker/install_linux.sh install
+
+# Jetson 盒子：本机轻量管控面 + VIDEO 编排，固定 NVIDIA 运行时
+sudo EASYAIOT_DEPLOY_PROFILE=edge EASYAIOT_RUNTIME_TARGET=nvidia \
+  bash .scripts/docker/install_linux_arm.sh install
+bash .scripts/docker/install_linux_arm.sh status
+```
+
+**业务价值**：Jetson 盒子把 NVDEC 硬解、CUDA 预处理和 TensorRT FP16/INT8 推理全部留在本机 GPU，原始视频不必回传，帧数据留在现场，适合工厂、园区、门店、工地等对隐私合规、上行带宽和告警时延敏感的现场。已实机验证的 AGX Orin 盒子在 30 秒内并发处理两路 1080p 30 FPS RTSP（H.264 + H.265，各 907 帧），队列丢帧和错误均为 0；实际容量以目标盒子的 `/metrics` 为准。单体模式一台盒子即可交付——既可只跑纯运行时，也可本机闭环 WEB + VIDEO，不依赖中心平台，部署与复制成本最低。集群模式保留每台盒子的本机 VIDEO 编排与就近推理，由中心平台承载共享业务服务；按点位增加 Jetson 盒子即可横向扩容并隔离单点故障，不放大中心 GPU 负载。TensorRT engine 与盒子 GPU 架构和 TensorRT 版本强绑定，必须在每台 Jetson 上构建并验收；缺少 NVDEC、CUDA、TensorRT 或 GStreamer 插件时会直接失败，不回退 CPU 或软件解码。独立显卡主机使用⑨。
+
+交互式等价写法：`sudo bash .scripts/docker/install_linux.sh install` → 选 `0) edge` → 再选 `1) standalone` 或 `2) integrated`。算力节点安装时若提示 Gateway URL 或 MQTT broker，直接回车即可（MQTT broker 可留空，正式任务的告警总线地址由中心下发时自动改写）。①② 的命令在 ARM 主机上把脚本换成 `install_linux_arm.sh`，麒麟换成 `install_linux_kylin.sh`，子命令一致。
 
 ## 🌟 关于项目的一些思考
 
@@ -304,7 +528,7 @@ EasyAIoT是一个云边端一体化的智能物联网平台，专注于AI与IoT�
 
 RK3588 模块决定设备能否在本地实时推理并长期稳定运行；紧随其后的 PANEL 决定设备能否在现场完成安装、验收与运维。两者共同构成边缘 AI 的可交付方案。
 
-任务清单沿用 `RUNTIME` 的约定：`models` 是可复用的 RKNN 模型库，`tasks` 中每一项就是一路 RTSP，并可自由绑定一个或多个模型；十路视频对应十个任务，不存在“只能一路、只能一个模型”的限制。安装器会统一校验路径、模型引用和控制端口，为每路生成独立配置与受监管进程，并通过 `/health` 验收 MPP、RGA、RKNN 硬件链路。单体与集群的完整命令已统一放在上方“edge：单体 / 集群”部署矩阵。
+任务清单沿用 `RUNTIME` 的约定：`models` 是可复用的 RKNN 模型库，`tasks` 中每一项就是一路 RTSP，并可自由绑定一个或多个模型；十路视频对应十个任务，不存在“只能一路、只能一个模型”的限制。安装器会统一校验路径、模型引用和控制端口，为每路生成独立配置与受监管进程，并通过 `/health` 验收 MPP、RGA、RKNN 硬件链路。单体与集群的完整命令已统一放在上方 edge 单体 / 集群部署章节。
 
 接入中心时，盒子会出现在 WEB 独立一级菜单“边缘计算”中，芯片/NPU、推理管线、负载、温度以及可选的服务访问和 SSH 入口集中呈现。遥测链路固定为 `RK3588 → EMQX → iot-sink（鉴权、HMAC 验签、协议归一化、直接落库）→ VIDEO / WEB`，不经过 Kafka，也不进入 NODE。FRP 是独立可选访问通道，不承载 MQTT 统管链路。
 
@@ -322,31 +546,65 @@ RK3588 模块决定设备能否在本地实时推理并长期稳定运行；紧�
 
 ![BM1684 与 BM1688 边缘 AI 推理架构图](.image/bm1688/bm1688-architecture.png)
 
-每路摄像头对应一个受监管任务，配置中的 `model_path_1`、`model_path_2` 可让同一路视频经过多个 BModel。专用运行时不会启动无关模块；BM1688 的单体与集群命令已集中在上方部署矩阵。
+每路摄像头对应一个受监管任务，配置中的 `model_path_1`、`model_path_2` 可让同一路视频经过多个 BModel。专用运行时不会启动无关模块；BM1688 的单体与集群命令已集中在上方 edge 部署章节。
 
-### 🧠 昇腾 310B 与 310P 边缘 AI 运行时
+### 🧠 昇腾 310B、310P、300V 与 300I DUO 边缘 AI 运行时
 
-`RUNTIME-ASCEND-310B` 面向 **Atlas 200I/500 A2（昇腾 310B）**，`RUNTIME-ASCEND-310P` 面向 **昇腾 310P 推理设备**。两个实时视频运行时均基于 CANN 8.5.0。FFmpeg 解复用 RTSP 或本地视频，输出 H.264/H.265 Annex B 码流。DVPP VDEC 在设备上硬解出 NV12 帧，DVPP VPC 等比缩放并填充，直接写入 OM 模型输入。静态 AIPP 完成色彩转换与归一化后，AscendCL 在 NPU 上异步推理，CPU 完成 YOLO 后处理并将检测框映射回原始画面。
+`RUNTIME-ASCEND-310B` 面向 **Atlas 200I/500 A2（昇腾 310B）**，`RUNTIME-ASCEND-310P` 面向 **昇腾 310P 推理设备与 Atlas 300V（SoC `Ascend310P3`）**，`RUNTIME-ASCEND-300I-DUO` 面向 **Atlas 300I Duo（SoC `Ascend310P3`，双芯片）**。Atlas 300V 共用 `RUNTIME-ASCEND-310P`。310B 与 310P 实时视频运行时基于 CANN 8.5.0，300V 与 300I DUO 使用目标机匹配的 CANN Toolkit。FFmpeg 解复用 RTSP 或本地视频，输出 H.264/H.265 Annex B 码流。DVPP VDEC 在设备上硬解出 NV12 帧，DVPP VPC 等比缩放并填充，直接写入 OM 模型输入。静态 AIPP 完成色彩转换与归一化后，AscendCL 在 NPU 上异步推理，CPU 完成 YOLO 后处理并将检测框映射回原始画面。
 
-- 在 **310P** 上，NV12 行步幅按 16 字节向上对齐，VPC 粘贴区域的宽度和左偏移按 16 像素对齐，检测框按实际处理区域映射回原图。310P 模型的静态 AIPP 输入宽度须为 16 的倍数。
-- 每路视频使用独立进程和 `ascend.vdec_channel`。310B 的解码通道号范围为 0–127，310P 为 0–255。一个进程可挂载多个 `.om` 模型，并复用各模型的输入和输出缓冲。
+- 在 **310P / 300V / 300I DUO** 上，NV12 行步幅按 16 字节向上对齐，VPC 粘贴区域的宽度和左偏移按 16 像素对齐，检测框按实际处理区域映射回原图。310P 模型的静态 AIPP 输入宽度须为 16 的倍数。
+- 每路视频使用独立进程和 `ascend.vdec_channel`。310B 的解码通道号范围为 0–127，310P、300V 与 300I DUO 为 0–255。一个进程可挂载多个 `.om` 模型，并复用各模型的输入和输出缓冲。300I DUO 的两颗芯片分别对应 `device_id=0` 和 `1`；每个进程绑定一颗芯片，VIDEO 对多路视频默认按 0/1 轮询分配以同时使用双芯片，可用 `RUNTIME_ASCEND_300I_DUO_DEVICE_ID` 固定芯片。
 - 本机通过 `/health`、`/metrics` 和 `/detections` 查看运行状态、指标与检测结果。连接 VIDEO 时可通过 HTTP 上报告警和任务心跳。
 
-**昇腾 310B / 310P 系统架构**
+**昇腾 310B / 310P / 300V / 300I DUO 系统架构**
 
-![昇腾 310B 与 310P 边缘 AI 推理架构图](.image/ascend/ascend-310b-architecture.png)
+![昇腾 310B、310P、300V 与 300I DUO 边缘 AI 推理架构图](.image/ascend/ascend-310b-architecture.png)
 
-构建前安装与芯片匹配的 CANN Toolkit 和驱动。两个模块各自包含源码、构建脚本、任务配置和 systemd 服务。在仓库根目录执行与芯片匹配的命令。先用 `npu-smi info` 确认具体 SoC，再准备为该型号编译的 `.om`。
+构建前安装与芯片匹配的 CANN Toolkit 和驱动。四个模块各自包含源码、构建脚本、任务配置和 systemd 服务。在仓库根目录执行与芯片匹配的命令。先用 `npu-smi info` 确认具体 SoC，再准备为该型号编译的 `.om`。
 
-**昇腾 310B · 独立部署**
+**昇腾 310B4（Orange Pi AIpro）· 单机部署**
 
 ```bash
+# 准备：安装与目标 SoC 匹配的 CANN Toolkit、驱动和算子包；平台单机另需 Docker 与 Huawei Ascend Docker Runtime
 bash RUNTIME-ASCEND-310B/install_linux.sh build
+bash RUNTIME-ASCEND-310B/install_linux.sh preflight
+# 期望输出：ASCEND_PREFLIGHT_OK Ascend310B4 VDEC_OK；若 VDEC 不可用可设 [ascend] decoder=ffmpeg
+
+# 生成目标 SoC 的 OM（ATC 需要带 numpy 的 Python；模型可用 YOLOv8n ONNX）
+export PATH=/usr/local/miniconda3/bin:$PATH
+bash RUNTIME-ASCEND-310B/scripts/convert_om.sh model.onnx RUNTIME-ASCEND-310B/models/yolov8n.om Ascend310B4 images 640 640
+
+# 方式 A：单盒只装 310B4 运行时，本机 systemd 拉起任务并验收
 cp RUNTIME-ASCEND-310B/config/config.example.ini RUNTIME-ASCEND-310B/config/gate-a.ini
-# 在 gate-a.ini 中填写 RTSP、模型和告警出口。
+# 在 gate-a.ini 中填写 RTSP、model_path 和告警/心跳出口
 sudo bash RUNTIME-ASCEND-310B/install_linux.sh install RUNTIME-ASCEND-310B/config/gate-a.ini gate-a
 bash RUNTIME-ASCEND-310B/install_linux.sh verify gate-a 8200
+
+# 方式 B：单盒平台闭环（WEB + VIDEO + 310B 运行时，同机完成接入、分析、告警）
+sudo EASYAIOT_DEPLOY_PROFILE=edge EASYAIOT_RUNTIME_TARGET=ascend310b bash .scripts/docker/install_linux.sh install
+bash .scripts/docker/install_linux.sh status
 ```
+
+**昇腾 310B4 · 集群部署（中心平台 + 多台 310B4 算力节点）**
+
+```bash
+# 中心平台：standard / full 任选一档，统一业务、任务编排与告警汇聚
+sudo EASYAIOT_DEPLOY_PROFILE=standard bash .scripts/docker/install_linux.sh install
+bash .scripts/docker/install_linux.sh start
+
+# 每台 310B4 算力节点：安装 CANN/驱动，编译并安装运行时就位（不重复部署整套中心平台）
+bash RUNTIME-ASCEND-310B/install_linux.sh build
+sudo install -Dm0755 RUNTIME-ASCEND-310B/build/RUNTIME /opt/easyaiot/RUNTIME-ASCEND-310B/bin/RUNTIME
+sudo install -Dm0644 RUNTIME-ASCEND-310B/scripts/cann_env.sh /opt/easyaiot/RUNTIME-ASCEND-310B/bin/cann_env.sh
+bash RUNTIME-ASCEND-310B/install_linux.sh preflight   # 节点侧确认 ASCEND_PREFLIGHT_OK Ascend310B4 VDEC_OK
+
+# 中心 WEB「集群管理 → 服务器节点」新建节点并填写 SSH，平台自动安装 Agent 并纳管
+# 中心 WEB「算法任务」新建「实时视频分析（低时延）」→ 运行时选「昇腾 310B · DVPP + AscendCL」
+#   → 选目标 SoC 的 OM → 调度策略选「指定节点」并选中 310B4 节点 → 启动
+# 告警与任务心跳由节点通过 HTTP 回传中心 VIDEO，N 台盒子按节点横向扩容并行分析路数
+```
+
+**业务价值**：单机部署把 DVPP 硬解、AscendCL 推理和本地告警闭环放在一台 Orange Pi AIpro 上，适合门店、工地等单点场景低成本快速试点，实测 1080p H.264 平均单帧约 13.9 ms；集群部署由中心平台统一纳管任务、模型和告警，多台 310B4 节点横向扩展并行分析路数，原始视频留在边缘、仅回传告警与心跳，降低上行带宽和中心算力压力。两种形态共用同一套 RUNTIME、OM 与配置资产，可从单机试点平滑升级到多节点集群，避免重复适配和版本分叉。
 
 **昇腾 310P · 独立部署**
 
@@ -357,6 +615,96 @@ cp RUNTIME-ASCEND-310P/config/config.example.ini RUNTIME-ASCEND-310P/config/gate
 sudo bash RUNTIME-ASCEND-310P/install_linux.sh install RUNTIME-ASCEND-310P/config/gate-a.ini gate-a
 bash RUNTIME-ASCEND-310P/install_linux.sh verify gate-a 8200
 ```
+
+**昇腾 300V（Atlas 300V / Ascend310P3）· 单机部署**
+
+```bash
+# 准备：安装与 Ascend310P3 匹配的 CANN Toolkit、驱动和算子包；平台单机另需 Docker 与 Huawei Ascend Docker Runtime
+bash RUNTIME-ASCEND-310P/install_linux.sh build
+bash RUNTIME-ASCEND-310P/install_linux.sh preflight
+# 期望输出：ASCEND_PREFLIGHT_OK Ascend310P3 VDEC_OK；decoder=auto 优先 DVPP VDEC，不可用时自动回退 FFmpeg 软解码
+
+# 生成 Ascend310P3 的 OM（ATC 需要带 numpy 的 Python；AIPP 输入宽度须为 16 的倍数）
+export PATH=/usr/local/miniconda3/bin:$PATH
+bash RUNTIME-ASCEND-310P/scripts/convert_om.sh RUNTIME/models/yolov8n.onnx RUNTIME-ASCEND-310P/models/yolov8n.om Ascend310P3 images 640 640
+
+# 方式 A：单盒只装 300V 运行时，本机 systemd 拉起任务并验收
+cp RUNTIME-ASCEND-310P/config/config.example.ini RUNTIME-ASCEND-310P/config/gate-a.ini
+# 在 gate-a.ini 中填写 RTSP、model_path、classes_path 和告警/心跳出口（target 可写 ascend300v 或 ascend310p）
+sudo bash RUNTIME-ASCEND-310P/install_linux.sh install RUNTIME-ASCEND-310P/config/gate-a.ini gate-a
+bash RUNTIME-ASCEND-310P/install_linux.sh verify gate-a 8200
+
+# 方式 B：单盒平台闭环（WEB + VIDEO + 300V 运行时；同机完成接入、分析、告警）
+# 银河麒麟 ARM64 用 .scripts/docker/install_linux_kylin.sh，其他 ARM 主机用 install_linux_arm.sh
+sudo EASYAIOT_DEPLOY_PROFILE=edge EASYAIOT_RUNTIME_TARGET=ascend300v bash .scripts/docker/install_linux.sh install
+bash .scripts/docker/install_linux.sh status
+```
+
+**昇腾 300V · 集群部署（中心平台 + 多台 300V 算力节点）**
+
+```bash
+# 中心平台：standard / full 任选一档，统一业务、任务编排与告警汇聚
+sudo EASYAIOT_DEPLOY_PROFILE=standard bash .scripts/docker/install_linux.sh install
+bash .scripts/docker/install_linux.sh start
+
+# 每台 300V 算力节点：安装 CANN/驱动，编译并发布运行时到 /opt/easyaiot/RUNTIME-ASCEND-310P（不重复部署整套中心平台）
+bash RUNTIME-ASCEND-310P/install_linux.sh build
+bash RUNTIME-ASCEND-310P/install_linux.sh preflight   # 节点侧确认 ASCEND_PREFLIGHT_OK Ascend310P3 VDEC_OK
+bash RUNTIME-ASCEND-310P/scripts/convert_om.sh RUNTIME/models/yolov8n.onnx RUNTIME-ASCEND-310P/models/yolov8n.om Ascend310P3 images 640 640
+sudo bash RUNTIME-ASCEND-310P/install_linux.sh install-runtime
+
+# 中心 WEB「集群管理 → 服务器节点」新建节点并填写 SSH，平台自动安装 Agent 并纳管
+# 中心 WEB「算法任务」新建「实时视频分析（低时延）」→ 运行时选「昇腾 300V · DVPP + AscendCL」
+#   → 选 Ascend310P3 的 OM → 调度策略选「指定节点」并选中 300V 节点 → 启动
+# 告警与任务心跳由节点通过 HTTP 回传中心 VIDEO，N 台盒子按节点横向扩容并行分析路数
+```
+
+**业务价值**：Atlas 300V（飞腾 D2000、银河麒麟 V10 ARM64、Ascend310P3）与昇腾 310P 共用 `RUNTIME-ASCEND-310P` 及 DVPP VDEC / VPC / AIPP + AscendCL 工具链。单机部署把 RTSP 拉流、硬解、预处理、推理和本地告警闭环放在一台盒子上，仅装运行时即可脱离 Docker 与中心平台独立运行，适合隔离网络和无人值守点位；单盒平台版增加 WEB/VIDEO 摄像头接入、任务与模型管理、告警展示，适合门店、产线等单点快速试点。集群部署由一台中心平台（standard/full）统一管理多台 300V 节点的任务、模型与告警；视频在边缘解码分析，仅回传告警、心跳与证据，降低上行带宽和中心算力占用，并满足数据本地化要求。`ascend300v` 产品目标与 `ascend310p` 保持独立，任务与 OM 模型按产品精准路由，同时共用一套运行时源码，避免 310P/300V 版本分叉。实机 300V（飞腾 D2000、银河麒麟 V10 ARM64）已验证 YOLOv8n OM 转换、984 帧完整解码推理零错误，以及 VDEC 探测与 FFmpeg 软解回退。
+
+**昇腾 300I DUO · 单机部署**
+
+```bash
+# 准备：安装与目标 SoC 匹配的 CANN Toolkit、驱动和算子包；平台单机另需 Docker 与 Huawei Ascend Docker Runtime
+bash RUNTIME-ASCEND-300I-DUO/install_linux.sh build
+bash RUNTIME-ASCEND-300I-DUO/install_linux.sh preflight
+# 期望输出：ASCEND_PREFLIGHT_OK Ascend310P3 VDEC_OK；若 VDEC 不可用可设 [ascend] decoder=ffmpeg
+
+# 生成目标 SoC 的 OM（ATC 需要带 numpy 的 Python；模型可用 YOLOv8n ONNX）
+bash RUNTIME-ASCEND-300I-DUO/scripts/convert_om.sh RUNTIME/models/yolov8n.onnx RUNTIME-ASCEND-300I-DUO/models/yolov8n.om Ascend310P3 images 640 640
+
+# 方式 A：单盒只装 300I DUO 运行时，本机 systemd 拉起任务并验收
+cp RUNTIME-ASCEND-300I-DUO/config/config.example.ini RUNTIME-ASCEND-300I-DUO/config/gate-a.ini
+# 在 gate-a.ini 中填写 RTSP、model_path 和告警/心跳出口
+sudo bash RUNTIME-ASCEND-300I-DUO/install_linux.sh install RUNTIME-ASCEND-300I-DUO/config/gate-a.ini gate-a
+bash RUNTIME-ASCEND-300I-DUO/install_linux.sh verify gate-a 8200
+
+# 方式 B：单盒平台闭环（WEB + VIDEO + 300I DUO 运行时，同机完成接入、分析、告警）
+sudo EASYAIOT_DEPLOY_PROFILE=edge EASYAIOT_RUNTIME_TARGET=ascend300iduo bash .scripts/docker/install_linux.sh install
+bash .scripts/docker/install_linux.sh status
+```
+
+**昇腾 300I DUO · 集群部署（中心平台 + 多台 300I DUO 算力节点）**
+
+```bash
+# 中心平台：standard / full 任选一档，统一业务、任务编排与告警汇聚
+sudo EASYAIOT_DEPLOY_PROFILE=standard bash .scripts/docker/install_linux.sh install
+bash .scripts/docker/install_linux.sh start
+
+# 每台 300I DUO 算力节点：安装 CANN/驱动，编译并检查算力卡（不重复部署整套中心平台）
+bash RUNTIME-ASCEND-300I-DUO/install_linux.sh build
+bash RUNTIME-ASCEND-300I-DUO/install_linux.sh preflight   # 节点侧确认 ASCEND_PREFLIGHT_OK Ascend310P3 VDEC_OK
+
+# 安装运行时到 /opt/easyaiot/RUNTIME-ASCEND-300I-DUO；可选先转换内置 YOLOv8n OM，install-runtime 会一并复制已有 models/*.om 和 *.names
+bash RUNTIME-ASCEND-300I-DUO/scripts/convert_om.sh RUNTIME/models/yolov8n.onnx RUNTIME-ASCEND-300I-DUO/models/yolov8n.om Ascend310P3 images 640 640
+sudo bash RUNTIME-ASCEND-300I-DUO/install_linux.sh install-runtime
+
+# 中心 WEB「集群管理 → 服务器节点」新建节点并填写 SSH，平台自动安装 Agent 并纳管
+# 中心 WEB「算法任务」新建「实时视频分析（低时延）」→ 运行时选「昇腾 300I DUO · DVPP + AscendCL」
+#   → 选目标 SoC 的 OM → 调度策略选「指定节点」并选中 300I DUO 节点 → 启动
+# 节点上多路视频默认按 device_id=0/1 轮询分配双芯片；告警与任务心跳由节点通过 HTTP 回传中心 VIDEO
+```
+
+**业务价值**：Atlas 300I Duo 单卡集成两颗 `Ascend310P3` 芯片，本运行时把解复用、DVPP 硬解、VPC 预处理和 AscendCL 推理全部留在卡上；VIDEO 对多路视频默认按 `device_id=0/1` 轮询分配，让两颗芯片并行分析而不是闲置一颗。原始视频留在现场，仅回传检测结果、告警和心跳，降低上行带宽、CPU 占用和响应时延。每路视频使用独立进程，可挂载最多 16 个 `.om` 模型；`vdec_channel=auto` 自动选取空闲 VDEC 通道，`decoder=auto` 在 VDEC 不可用时回退 FFmpeg 软解码，软解帧仍经过 DVPP VPC 和 AscendCL 推理。`/health` 返回 `device_id`、`device_count`、`decode_ep` 和帧计数，`/metrics` 暴露吞吐与错误，`/stop` 支持优雅停止。在 `core` 提供的 Atlas 300I Duo 实机上，两颗芯片各完成 984 帧硬解和推理，解码/推理错误均为 0，preflight 两颗芯片均输出 `VDEC_OK`。单机与集群部署共用同一套 RUNTIME、OM 模型和配置资产，可从单机试点平滑扩展到多节点集群，避免重复适配。
 
 **接入本机 VIDEO**
 
@@ -374,7 +722,17 @@ sudo EASYAIOT_RUNTIME_TARGET=ascend310b bash VIDEO/install_linux.sh install
 sudo EASYAIOT_RUNTIME_TARGET=ascend310p bash VIDEO/install_linux.sh install
 ```
 
-[RUNTIME-ASCEND-310B](RUNTIME-ASCEND-310B/README.md) · [RUNTIME-ASCEND-310P](RUNTIME-ASCEND-310P/README.md)
+**300V（共用 `RUNTIME-ASCEND-310P`）**
+
+```bash
+sudo EASYAIOT_RUNTIME_TARGET=ascend300v bash VIDEO/install_linux.sh install
+```
+
+**300I DUO**
+
+```bash
+sudo EASYAIOT_RUNTIME_TARGET=ascend300iduo bash VIDEO/install_linux.sh install
+```
 
 ### 🚀 NVIDIA GPU 边缘 AI 模块
 
@@ -390,7 +748,7 @@ sudo EASYAIOT_RUNTIME_TARGET=ascend310p bash VIDEO/install_linux.sh install
 
 ![NVIDIA GPU 边缘 AI 模块架构图](.image/nvidia/nvidia-architecture.png)
 
-TensorRT engine 必须在实际目标盒子上按 GPU 架构与 TensorRT 版本固化；每路摄像头使用独立受监管任务，同一路多模型继续使用 `model_path_1`、`model_path_2`。NVIDIA 的单体与集群命令已集中在上方部署矩阵。
+TensorRT engine 必须在实际目标盒子上按 GPU 架构与 TensorRT 版本固化；每路摄像头使用独立受监管任务，同一路多模型继续使用 `model_path_1`、`model_path_2`。RTX 2080 Ti、RTX 4090 D、RTX 5060 Ti 的单体与集群部署命令及业务价值已集中在上方 edge 部署章节。
 
 ### 🎛️ PANEL：一体机到场当天可装可验，值守不必等开发远程
 
@@ -660,7 +1018,7 @@ TensorRT engine 必须在实际目标盒子上按 GPU 架构与 TensorRT 版本�
 > **NFS 能力边界**：mini 不部署 `iot-node`，因此 WEB 不提供 NFS 多集群纳管、集群拓扑、SSH 节点部署和远程文件目录能力；这些能力请使用 standard / full。mini 仍可通过 `EASYAIOT_MEDIA_ROOT` 使用本机目录或已挂载的 NFS 保存录像、告警图片等媒体文件，两者不是同一项能力。
 
 <p style="font-size: 14px; line-height: 1.8; color: #444; margin: 12px 0 8px 0;">
-<strong>edge 部署入口</strong>见上方硬件矩阵及各运行时章节，其中列出了单体和集群部署命令。
+<strong>edge 部署入口</strong>见上方 edge 部署章节及各运行时章节，其中列出了单体和集群部署命令。
 </p>
 
 <p style="font-size: 14px; line-height: 1.8; color: #444; margin: 16px 0 8px 0;">
@@ -939,8 +1297,6 @@ AI 异步执行导出任务，将成功的芯片产物按原模型和目标型�
 
 ![多芯片模型交付](.image/easyaiot-model-delivery-architecture.png)
 
-[支持的目标与工具链部署](MODEL-CONVERTER/README.md)
-
 <a name="architecture-deployment"></a>
 
 ### 🏗️ 项目架构特点
@@ -1157,7 +1513,7 @@ EasyAIoT 由 WEB、APP、DEVICE、EDGE、SENTINEL、VIDEO、RTC、AI、MODEL-CON
 <tr>
 <td style="padding: 15px; border: 1px solid #e0e0e0; vertical-align: top;"><strong>MODEL-CONVERTER 模块</strong></td>
 <td style="padding: 15px; border: 1px solid #e0e0e0; line-height: 1.8; color: #444;">
-  AI 按导出目标调用独立工具链，覆盖 RK3588、BM1684、BM1688、昇腾 310B / 310P、NVIDIA 和 OpenVINO。VIDEO 按芯片运行时选用匹配的已登记权重。
+  AI 按导出目标调用独立工具链，覆盖 RK3568、RK3576、RK3588、BM1684、BM1688、昇腾 310B / 310P / 300V / 300I DUO、NVIDIA 和 OpenVINO。VIDEO 按芯片运行时选用匹配的已登记权重。
 </td>
 </tr>
 <tr>
@@ -1365,7 +1721,7 @@ EasyAIoT是一个开源学习项目，与商业行为无关。用户在使用该
 
 面向交付、值守与业务操作：按**操作链**组织（目标 → 前置 → 步骤 → 验收），默认平台已部署可用。
 
-- [平台操作手册（目录）](.doc/操作手册/README.md) — 怎么读、最短闭环与文档索引
+- 平台操作手册（目录） — 怎么读、最短闭环与文档索引
 - [操作链总览](.doc/操作手册/00-操作链总览.md) — 全局地图、菜单速查、PoC 当天验收清单
 - [登录与基础准备](.doc/操作手册/01-登录与基础准备.md) — 账号、组织、权限、通知渠道底座
 - [视频设备接入](.doc/操作手册/02-视频设备接入.md) — ONVIF / NVR / 国标 / RTC / 大疆 → 预览与推流
@@ -1752,13 +2108,17 @@ EasyAIoT是一个开源学习项目，与商业行为无关。用户在使用该
 </tr>
 <tr>
 <td style="padding: 15px; border: 1px solid #e0e0e0; font-weight: 600; color: #2c3e50; width: 32%; min-width: 9rem;"><nobr>core</nobr></td>
-<td style="padding: 15px; border: 1px solid #e0e0e0; color: #444; line-height: 1.8;">为 EasyAIoT 提供了一台 NVIDIA Jetson AGX Orin 边缘计算盒子，让团队得以在实机上完成 RUNTIME-NVIDIA 的 Jetson 适配。团队用这台盒子验证了从 NVDEC 硬件解码、CUDA 预处理到 TensorRT FP16 推理的完整流程。在 30 秒的双路 RTSP 并发测试中，H.264 和 H.265 两路 1080p 视频均以每秒 30 帧输入，运行时记录的队列丢帧和错误均为 0。还提供了 NVIDIA GeForce RTX 2080 Ti 显卡，支持团队在该卡上构建 YOLOv8n FP16 引擎并验证双路 RTSP 并发推理。在 25 秒的回放测试中，H.264（1280×720）和 H.265（640×480）两路视频的平均推理帧率分别为 29.96 FPS 和 10 FPS。两路均未记录到队列丢帧或运行错误，本机 HTTP 测试服务共收到 25 条告警和 19 次心跳。</td>
+<td style="padding: 15px; border: 1px solid #e0e0e0; color: #444; line-height: 1.8;">为 EasyAIoT 提供了一台 NVIDIA Jetson AGX Orin 边缘计算盒子，让团队得以在实机上完成 RUNTIME-NVIDIA 的 Jetson 适配。团队用这台盒子验证了从 NVDEC 硬件解码、CUDA 预处理到 TensorRT FP16 推理的完整流程。在 30 秒的双路 RTSP 并发测试中，H.264 和 H.265 两路 1080p 视频均以每秒 30 帧输入，运行时记录的队列丢帧和错误均为 0。还提供了 NVIDIA GeForce RTX 2080 Ti 显卡，支持团队在该卡上构建 YOLOv8n FP16 引擎并验证双路 RTSP 并发推理。在 25 秒的回放测试中，H.264（1280×720）和 H.265（640×480）两路视频的平均推理帧率分别为 29.96 FPS 和 10 FPS。两路均未记录到队列丢帧或运行错误，本机 HTTP 测试服务共收到 25 条告警和 19 次心跳。还提供了 Atlas 300V 盒子（飞腾 D2000、银河麒麟 V10 ARM64，SoC 为 Ascend310P3），让团队得以在实机上打通 RUNTIME-ASCEND-310P 对 Atlas 300V 的共享兼容支持。团队在盒子上完成了运行时编译与契约测试，使用 ATC 将 YOLOv8n 转换为 OM 模型，并验证了 DVPP VDEC 硬件解码、AscendCL 推理、systemd 服务托管与 /health 健康检查。测试共解码并推理 984 帧视频，解码和推理错误均为 0，preflight 探测结果为 VDEC_OK。还提供了 RK3576 边缘 AI 盒子（HZ-RK3576B38-CM，Rockchip RK3576），让团队得以在实机上完成独立模块 RUNTIME-RK3576 的适配与验证。团队验证了 MPP 硬件解码、RGA 预处理和双核 RKNPU INT8 推理，双路 RTSP 并发时每路稳定约 15 FPS，NPU 推理错误和队列丢帧均为 0；YOLOv8n INT8 双核基准吞吐达到 93.90 FPS。还提供了 Atlas 300I Duo 盒子（海光 3350、银河麒麟 V10 x86，双 Ascend310P3 芯片），让团队得以在实机上构建并验证独立的 RUNTIME-ASCEND-300I-DUO 模块。团队在盒子上完成了运行时编译与契约测试，使用 ATC 将 YOLOv8n 转换为 OM 模型，并验证了 DVPP VDEC 硬件解码、AscendCL 推理、双芯片并发运行、FFmpeg 软解回退、/health 健康检查与 /stop 停止接口。在双芯片验证测试中，两颗芯片各自解码并推理 984 帧视频，解码和推理错误均为 0，两颗芯片的 preflight 探测结果均为 VDEC_OK。</td>
+</tr>
+<tr style="background-color: #f8f9fa;">
+<td style="padding: 15px; border: 1px solid #e0e0e0; font-weight: 600; color: #2c3e50; width: 32%; min-width: 9rem;"><nobr>智能化弱电-叶生</nobr></td>
+<td style="padding: 15px; border: 1px solid #e0e0e0; color: #444; line-height: 1.8;">为推动 EasyAIoT 项目在 RK3568 边缘算力平台方向的发展，慷慨提供一台 RK3568 边缘计算盒子，作为独立模块 RUNTIME-RK3568 的真机验证环境。团队在该盒子上完成 RKNN Runtime 2.3.2 与单核 RKNPU 的适配，打通 MPP 硬件解码 → RGA 预处理 → RKNN INT8 推理全链路，并跑通双路 640×360、15 FPS RTSP 实时任务的 systemd 托管与健康验收：每路稳定约 15 FPS，NPU 推理错误为 0，YOLOv8n INT8 基准吞吐达到 24.8 FPS（目标 10 FPS）。这台盒子为 RK3568 独立运行时的端到端落地、性能摸底与部署验证提供了关键硬件支撑，使项目在国产中低端边缘算力平台上形成可复现、可交付的真机验证闭环，对完善边缘算力矩阵具有重要价值。</td>
 </tr>
 </tbody>
 </table>
 
 <p style="font-size: 14px; line-height: 1.8; color: #2c3e50; font-weight: 500; margin: 20px 0; padding: 15px; background-color: #e8f4f8; border-left: 4px solid #3498db; border-radius: 4px;">
-<strong>特别致谢</strong>：以上贡献者在跨平台部署文档与脚本、macOS 一键部署脚本奠基与链路探索、国标视频能力与 AI 联调验证、多卡训练与断点续训、多品牌摄像头直连发现与批量接入、天地图空间可视化、沿实际道路的轨迹还原参考实现、异构流媒体集群部署与调度、车牌识别算法与完整代码、EasyAIoT-Edge 边缘侧端到端串联、校园开发者社群组织与青年协作生态构建、物联网设备上下行闭环与大疆司空空中视角接入、Modbus-TCP / Modbus-RTU / OPC UA 工业协议接入、摄像头直连从发现到登录/同步/配置/多品牌出流的闭环、拖拽看板（Board）构想与 IoT 测点实时/历史值直取集成、传感器浮点数据预测与阈值告警规则及中心设备关联子设备运行状态一屏展示、AI 视频监控分析平台图文介绍材料、边缘摄像头接入与算法节点亲和调度、同摄像头多任务及多模型仅单路生效的隔离修复、边缘录像分层存储与统一事件回放、RK3588 实机测试与问题反馈及实机部署打通、BM1684 实机测试与业务场景落地验证、BM1688 实机服务器关键硬件支撑与端到端落地验证助力、昇腾 310B/310B1 实机部署与端到端验证、昇腾 310B 实机环境支撑与稳定性改进验证、RK3588 边缘计算盒子关键硬件支撑、RTX 5060 Ti 和 RTX 4090 D 显卡支持与 RUNTIME-NVIDIA 端到端实机验证、core 提供 Jetson AGX Orin 盒子和 RTX 2080 Ti 显卡支持双路视频硬解与推理验证、simon 提供昇腾 310B4 实机盒子并提交多个 310B4 适配与实机验证 commit 等不同方面推动了 EasyAIoT 的发展，他们的专业精神与无私奉献值得我们学习与尊敬。再次向这些杰出的贡献者表示最诚挚的感谢！🙏
+<strong>特别致谢</strong>：以上贡献者在跨平台部署文档与脚本、macOS 一键部署脚本奠基与链路探索、国标视频能力与 AI 联调验证、多卡训练与断点续训、多品牌摄像头直连发现与批量接入、天地图空间可视化、沿实际道路的轨迹还原参考实现、异构流媒体集群部署与调度、车牌识别算法与完整代码、EasyAIoT-Edge 边缘侧端到端串联、校园开发者社群组织与青年协作生态构建、物联网设备上下行闭环与大疆司空空中视角接入、Modbus-TCP / Modbus-RTU / OPC UA 工业协议接入、摄像头直连从发现到登录/同步/配置/多品牌出流的闭环、拖拽看板（Board）构想与 IoT 测点实时/历史值直取集成、传感器浮点数据预测与阈值告警规则及中心设备关联子设备运行状态一屏展示、AI 视频监控分析平台图文介绍材料、边缘摄像头接入与算法节点亲和调度、同摄像头多任务及多模型仅单路生效的隔离修复、边缘录像分层存储与统一事件回放、RK3588 实机测试与问题反馈及实机部署打通、BM1684 实机测试与业务场景落地验证、BM1688 实机服务器关键硬件支撑与端到端落地验证助力、昇腾 310B/310B1 实机部署与端到端验证、昇腾 310B 实机环境支撑与稳定性改进验证、RK3588 边缘计算盒子关键硬件支撑、RTX 5060 Ti 和 RTX 4090 D 显卡支持与 RUNTIME-NVIDIA 端到端实机验证、core 提供 Jetson AGX Orin 盒子和 RTX 2080 Ti 显卡支持双路视频硬解与推理验证、core 提供 Atlas 300V 盒子（飞腾 D2000、银河麒麟 V10 ARM64、Ascend310P3）完成共享 310P 运行时实机验证、core 提供 RK3576 盒子完成独立 RUNTIME-RK3576 运行时实机验证、core 提供 Atlas 300I Duo 盒子（海光 3350、银河麒麟 V10 x86、双 Ascend310P3）完成 300I DUO 双芯片端到端实机验证、simon 提供昇腾 310B4 实机盒子并提交多个 310B4 适配与实机验证 commit、智能化弱电-叶生 提供 RK3568 边缘计算盒子并完成 RUNTIME-RK3568 独立模块双路实机部署验收等不同方面推动了 EasyAIoT 的发展，他们的专业精神与无私奉献值得我们学习与尊敬。再次向这些杰出的贡献者表示最诚挚的感谢！🙏
 </p>
 
 ## 💝 开源守望者
