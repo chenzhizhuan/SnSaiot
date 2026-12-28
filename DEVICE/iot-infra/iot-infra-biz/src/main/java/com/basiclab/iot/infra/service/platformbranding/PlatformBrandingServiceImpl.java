@@ -30,7 +30,7 @@ import static com.basiclab.iot.infra.service.platformbranding.PlatformBrandingFi
 public class PlatformBrandingServiceImpl implements PlatformBrandingService {
 
     private static final long GLOBAL_CONFIG_ID = 1L;
-    private static final String DEFAULT_PLATFORM_NAME = "数脑思 Ai+IoT";
+    private static final String DEFAULT_PLATFORM_NAME = "智屿 Ai+IoT";
     private static final String DEFAULT_DASHBOARD_TITLE = "云边端一体算法预警监控平台";
 
     @Resource

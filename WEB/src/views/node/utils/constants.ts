@@ -1381,7 +1381,7 @@ export function buildMqttStackInstallScript(params: MqttStackScriptParams = {}):
   const seeds = params.emqxClusterSeeds || '';
 
   return `#!/usr/bin/env bash
-# 数脑思 Ai+IoT MQTT 网关节点 — EMQX 一键部署
+# 智屿 Ai+IoT MQTT 网关节点 — EMQX 一键部署
 set -euo pipefail
 
 export MQTT_CLUSTER_ROOT="/opt/easyaiot/mqtt-cluster"
@@ -1461,7 +1461,7 @@ export function buildMediaStackInstallScript(params: MediaStackScriptParams = {}
   const zlmRtpMax = params.zlmRtpPortMax ?? 30500;
 
   return `#!/usr/bin/env bash
-# 数脑思 Ai+IoT 媒体节点 — SRS + ZLMediaKit 一键部署
+# 智屿 Ai+IoT 媒体节点 — SRS + ZLMediaKit 一键部署
 # 在目标服务器 ${host} 上执行；若 SRS/ZLM 已在运行则自动跳过。
 set -euo pipefail
 
@@ -1593,7 +1593,7 @@ export function buildAgentEnvContent(node: {
   const port = node.agentPort ?? 9100;
   const controlPlane = node.controlPlaneUrl?.trim() || getControlPlaneAgentUrl();
   const functions = parseNodeFunctions(node).join(',');
-  return `# 数脑思 Ai+IoT Sentinel Agent 配置（节点环境观察者）
+  return `# 智屿 Ai+IoT Sentinel Agent 配置（节点环境观察者）
 PLATFORM_AGENT=0
 NODE_ID=${node.id ?? ''}
 AGENT_TOKEN=${node.agentToken ?? 'your-agent-token-here'}

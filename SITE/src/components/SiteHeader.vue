@@ -45,8 +45,8 @@ onUnmounted(() => {
   <header class="site-header" :class="{ scrolled, open, 'over-hero': overHero }">
     <div class="container header-inner">
       <RouterLink class="brand" to="/" @click="closeMenu">
-        <img src="/logo.png" alt="数脑思 Ai+IoT" class="brand-logo" />
-        <span class="brand-name">数脑思 Ai+IoT</span>
+        <img src="/logo.png" alt="智屿 Ai+IoT" class="brand-logo" />
+        <span class="brand-name">智屿 Ai+IoT</span>
       </RouterLink>
 
       <button

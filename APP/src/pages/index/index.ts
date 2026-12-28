@@ -27,7 +27,7 @@ export interface MenuGroup {
 const menuGroupsData: MenuGroup[] = [
   {
     key: 'easyaiot',
-    name: '数脑思 Ai+IoT',
+    name: '智屿 Ai+IoT',
     menus: [
       {
         key: 'device',

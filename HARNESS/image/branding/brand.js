@@ -1,6 +1,6 @@
 (function () {
   const cfg = window.__EASYAIOT_HARNESS_BRAND__ || {}
-  const name = cfg.name || '数脑思 Ai+IoT'
+  const name = cfg.name || '智屿 Ai+IoT'
   const logo = cfg.logo || ''
   const heroHeadline = cfg.heroHeadline || ''
   const heroPreview = cfg.heroPreview

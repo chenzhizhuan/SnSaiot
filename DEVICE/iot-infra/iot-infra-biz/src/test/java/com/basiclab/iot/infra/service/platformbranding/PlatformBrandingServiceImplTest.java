@@ -88,7 +88,7 @@ public class PlatformBrandingServiceImplTest extends BaseDbUnitTest {
 
         PlatformBrandingDO stored = platformBrandingMapper.selectById(1L);
         assertNotNull(stored);
-        assertEquals("数脑思 Ai+IoT", stored.getPlatformName());
+        assertEquals("智屿 Ai+IoT", stored.getPlatformName());
         assertEquals("云边端一体算法预警监控平台", stored.getDashboardTitle());
         assertNull(stored.getPlatformLogoFileId());
         assertNull(response.getPlatformLogo());

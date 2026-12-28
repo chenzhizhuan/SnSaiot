@@ -240,7 +240,7 @@ export const RULE_CHAINS_NODERED_ROUTE: AppRouteRecordRaw = {
       name: 'RuleChainsNodeRed',
       component: () => import('@/views/system/iframe/FrameDynamic.vue'),
       meta: {
-        title: '数脑思 Ai+IoT',
+        title: '智屿 Ai+IoT',
         hideMenu: true,
         hideBreadcrumb: true,
         canTo: true,
