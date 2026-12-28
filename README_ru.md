@@ -71,7 +71,32 @@ EasyAIoT объединяет полевые устройства, перифе�
 </p>
 
 <p style="font-size: 14px; line-height: 1.8; color: #555; margin: 15px 0;">
-📄 Для более полного иллюстрированного описания см. <a href=".doc/项目介绍/EasyAIoT项目介绍 V3.0.pptx" style="color: #3498db; text-decoration: none; font-weight: 600;">Презентация проекта EasyAIoT V3.0 (PPT)</a>, а также <a href=".doc/项目介绍/AI视频监控分析平台.pdf" style="color: #3498db; text-decoration: none; font-weight: 600;">Платформа AI-анализа видеонаблюдения (PDF)</a>. Повседневные операции после развёртывания см. в <a href=".doc/操作手册/README.md" style="color: #3498db; text-decoration: none; font-weight: 600;">руководстве по эксплуатации платформы</a>.
+📄 Для более полного иллюстрированного описания см. <a href=".doc/项目介绍/EasyAIoT项目介绍 V3.0.pptx" style="color: #3498db; text-decoration: none; font-weight: 600;">Презентация проекта EasyAIoT V3.0 (PPT)</a>, а также <a href=".doc/项目介绍/AI视频监控分析平台.pdf" style="color: #3498db; text-decoration: none; font-weight: 600;">Платформа AI-анализа видеонаблюдения (PDF)</a>. Повседневные операции после развёртывания см. в руководстве по эксплуатации платформы.
+</p>
+
+### 🧠 Поддержка основных чипов и бизнес-ценность
+
+<p style="font-size: 14px; line-height: 1.8; color: #444; margin: 16px 0 8px 0;">
+<strong>Единая платформа EasyAIoT охватывает весь спектр вычислений — от недорогих edge-блоков до центральных карт инференса.</strong> Платформа отвечает за подключение устройств, конвертацию моделей, оркестрацию задач, оповещения и эксплуатацию; специализированные runtime переносят декодирование, предобработку и инференс непосредственно на соответствующее оборудование. Не нужно поддерживать отдельный бизнес-стек для каждого чипа: выбирайте решение по производительности, энергопотреблению, сети и требованиям локализации, а затем плавно масштабируйте от автономного режима к кластеру по мере роста бизнеса.
+</p>
+
+| Чип / платформа | Runtime и модель | Ключевые возможности | Бизнес-ценность и типовые сценарии |
+| :-- | :-- | :-- | :-- |
+| **Универсальный хост** (x86_64 / обычный ARM) | `RUNTIME`; ONNX / OpenVINO | Инференс на CPU, универсальный приём видео и контур оповещений | Быстрый пилот с низким порогом входа, повторное использование существующих серверов, центральная платформа и универсальные вычислительные узлы |
+| **Rockchip RK3568** | `RUNTIME-RK3568`; INT8 `.rknn` | Одноядерный NPU, аппаратное декодирование MPP, предобработка RGA, автономная работа по локальному манифесту | Массовое развёртывание при низкой стоимости и энергопотреблении; магазины, жилые комплексы, склады — локальные оповещения даже без сети |
+| **Rockchip RK3576** | `RUNTIME-RK3576`; INT8 `.rknn` | Двухъядерный NPU, аппаратное декодирование MPP, предобработка RGA, параллельный инференс на двух ядрах | Баланс производительности и энергопотребления для многопоточного анализа на одном блоке; модернизация retail, кампусов и производственных линий |
+| **Rockchip RK3588** | `RUNTIME-RK3588`; INT8 `.rknn` | Трёхъядерный NPU 6 TOPS, кодирование/декодирование 8K, два Ethernet-порта и сотовая связь | Высокопроизводительные edge-устройства «всё в одном»; кампусы, промышленность, транспорт и мобильные объекты с локальной обработкой видео |
+| **Sophgo BM1684** | `RUNTIME-BM1684`; `.bmodel` | Аппаратное декодирование Sophon VPU, предобработка BMCV, инференс BMRuntime | Использование существующего парка BM1684; высокопроизводительный многопоточный анализ в серверных и кампусах |
+| **Sophgo BM1688 / CV186X** | `RUNTIME-BM1688`; `.bmodel`, скомпилированный под одно ядро | VPU + VPSS/BMCV + двухъядерный TPU, приоритет zero-copy, ограниченная память, несколько моделей | Компактные edge-блоки с низким энергопотреблением; длительная работа без оператора в магазинах, промышленности и энергетике |
+| **Ascend 310B** (310B1 / 310B4) | `RUNTIME-ASCEND-310B`; `.om` | Аппаратное декодирование DVPP, предобработка VPC/AIPP, инференс AscendCL, несколько моделей на поток | Локализованные edge-узлы с низким энергопотреблением; интеллектуальный видеоанализ, жилые комплексы и кампусы — баланс стоимости и контроля |
+| **Ascend 310P** | `RUNTIME-ASCEND-310P`; `.om` | Аппаратное декодирование DVPP, обнаружение VDEC и программный резерв FFmpeg, несколько OM на поток | Локализованные карты инференса и edge-серверы; многопоточный анализ в реальном времени в кампусах и на производстве |
+| **Atlas 300V** (Ascend310P3) | `RUNTIME-ASCEND-310P`; отдельная цель `ascend300v` + `.om` | Поддержка Phytium D2000 / Kylin V10 ARM64; отдельный runtime, платформа на одном блоке и кластер | Проекты импортозамещения и соответствия требованиям; госсектор, энергетика, промышленность, изолированные сети; проверено на реальном оборудовании: 984 кадра без ошибок |
+| **Atlas 300I Duo** (два Ascend310P3) | `RUNTIME-ASCEND-300I-DUO`; `.om` | Одна карта с двумя чипами, распределение по кругу, отдельный процесс на чип, повторное использование OM для Ascend310P3 | Полное использование двух чипов одной карты; плотные развёртывания в кампусах, на заводах, в магазинах и на АЗС |
+| **NVIDIA GPU** (RTX 2080 Ti / 4090 D / 5060 Ti) | `RUNTIME-NVIDIA`; TensorRT `.engine` | Аппаратное декодирование NVDEC, объединённая предобработка CUDA, TensorRT + CUDA Graph | Модернизация существующих GPU-серверов и рабочих станций; многопоточный инференс высокой мощности и точности, приватное развёртывание |
+| **NVIDIA Jetson AGX Orin** | ARM64 / JetPack; сборка TensorRT `.engine` на блоке | Локальный конвейер `nvv4l2decoder → NVMM → nvvidconv/VIC → EGL` | Робототехника, дроны, мобильный осмотр и площадки со слабой сетью; данные не покидают блок, низкая задержка, устойчивость к обрывам связи |
+
+<p style="font-size: 14px; line-height: 1.8; color: #444; margin: 12px 0;">
+<strong>Бизнес-ценность платформы:</strong> единая бизнес-основа WEB/VIDEO/DEVICE и единый процесс экспорта моделей и оркестрации задач скрывают различия SDK, декодирования и инференса между чипами. Новые площадки выбирают чип по стоимости, энергопотреблению, производительности и требованиям соответствия, а последующее масштабирование или замена оборудования не требуют переделки бизнес-систем. Модель экспортируется один раз, конвертируется под целевой чип, задачи планируются централизованно, а оповещения собираются в одном месте — это существенно снижает затраты на интеграцию, эксплуатацию и миграцию при смешанных развёртываниях.
 </p>
 
 ### 🏆 Сертификаты
@@ -120,21 +145,11 @@ sudo EASYAIOT_DEPLOY_PROFILE=edge bash .scripts/docker/install_linux.sh install
 Всё зелёное? Готово — проще, чем казалось. Можно раньше взять кофе.
 </p>
 
-### 🧩 edge: автономный / кластерный × обычный / RK3588 / BM1684 / BM1688 / Ascend 310B / 310P / NVIDIA
+### 🧩 edge: автономный / кластерный × обычный / RK3568 / RK3576 / RK3588 / BM1684 / BM1688 (CV186X) / Ascend 310B / 310P / Atlas 300V / Atlas 300I DUO / NVIDIA / NVIDIA Jetson
 
 <p style="font-size: 14px; line-height: 1.8; color: #444; margin: 16px 0 8px 0;">
-Эти три шага дают самый лёгкий <strong>автономный режим</strong>. Можно использовать обычный хост или специализированную среду для RK3588, BM1684, BM1688, Ascend 310B / 310P либо NVIDIA. В таблице показано, как каждый вариант подключается к центральной платформе.
+Эти три шага дают самый лёгкий <strong>автономный режим</strong>. Можно использовать обычный хост или специализированную среду для RK3568, RK3576, RK3588, BM1684, BM1688 (CV186X), Ascend 310B / 310P, Atlas 300V / 300I DUO, NVIDIA либо NVIDIA Jetson. Ниже для каждого хоста и чипа приведены команды автономного и кластерного развёртывания и бизнес-ценность.
 </p>
-
-| | Автономный режим (пункт меню `standalone`, чистый edge) | Кластерный режим (пункт меню `integrated`, облако-край) |
-| :-- | :-- | :-- |
-| **Обычный хост** (x86_64 / универсальный ARM, кроме платформ со специализированной средой выполнения) | WEB + VIDEO + универсальный `RUNTIME` на одной машине, контур замкнут локально | На машине ставится только универсальный вычислительный узел `RUNTIME`; она подключается к центральной платформе (standard / full), задачи приходят из центра |
-| **RK3588** | Ставится только `RUNTIME-RK3588`; задачи описаны в локальном манифесте блока, центр не нужен | Тот же рантайм + MQTT Agent; блок появляется в меню **Edge Computing** центрального WEB |
-| **BM1684** | `RUNTIME-BM1684` работает автономно или с локальным VIDEO и использует `.bmodel`, скомпилированную для BM1684. | VIDEO выбирает `bm1684` и запускает задачи на узле BM1684. |
-| **BM1688 / CV186X** | Только `RUNTIME-BM1688` или вместе с локальными WEB + VIDEO; задачи выполняются на этой микросхеме | В центральной форме задач выберите `bm1688` и укажите узел с SENTINEL и соответствующей средой выполнения. |
-| **Ascend 310B** | `RUNTIME-ASCEND-310B` Аппаратное декодирование DVPP и несколько моделей OM на поток в автономном режиме или в локальной задаче VIDEO в реальном времени. | VIDEO запускает и останавливает Runtime на узле Ascend. Оповещения и сигналы активности передаются по HTTP. |
-| **Ascend 310P** | `RUNTIME-ASCEND-310P` Аппаратное декодирование DVPP и несколько моделей OM на поток в автономном режиме или в локальной задаче VIDEO в реальном времени. | VIDEO запускает и останавливает Runtime на узле Ascend. Оповещения и сигналы активности передаются по HTTP. |
-| **NVIDIA** | Только `RUNTIME-NVIDIA` или единый комплекс WEB + VIDEO + `RUNTIME-NVIDIA` | VIDEO выбирает локальную realtime-цель NVDEC + CUDA + TensorRT; статический engine привязан к GPU и версии TensorRT |
 
 **① Обычный хост · автономный режим** (это три шага выше)
 
@@ -164,9 +179,50 @@ bash RUNTIME/install_linux.sh status               # Приёмка: бинар�
 # Алгоритмические задачи → Создать → «Высокая производительность» → Политика планирования «Указанный узел» или «Автопланирование на узел» → Запустить
 ```
 
-**Требования к вычислительному узлу**: ОС должна входить в матрицу поддержки RUNTIME (Ubuntu 24 / 26, семейство RHEL 7 / 8 / 9, openEuler 22 / 24; для Kylin arm64 сначала нужен специальный образ, см. [RUNTIME/README.md](RUNTIME/README.md)). Пока на узле нет офлайн-пакета, `runtime` компилирует RUNTIME на месте: нужны доступ в интернет, Docker (если его нет, скрипт попытается установить его сам) и Miniconda (надёжнее всего `/opt/miniconda3`: под `sudo` conda ищется по системным путям). Чтобы не компилировать на узле, сначала экспортируйте пакет на центре: `bash .scripts/docker/install_linux.sh export-runtime-cpp ubuntu24` (аргумент — os_family узла, например `ubuntu24`, `el9`). С этим пакетом можно либо скопировать его в `RUNTIME/.bundle-runtime/<os_family>/<arch>/` репозитория на узле и запустить `runtime`, либо — после добавления узла — установить удалённо из центрального WEB: «Управление кластером → Узлы серверов» → «Распространение сред выполнения» → «Распространить RUNTIME».
+**Требования к вычислительному узлу**: ОС должна входить в матрицу поддержки RUNTIME (Ubuntu 24 / 26, семейство RHEL 7 / 8 / 9, openEuler 22 / 24; для Kylin arm64 сначала нужен специальный образ). Пока на узле нет офлайн-пакета, `runtime` компилирует RUNTIME на месте: нужны доступ в интернет, Docker (если его нет, скрипт попытается установить его сам) и Miniconda (надёжнее всего `/opt/miniconda3`: под `sudo` conda ищется по системным путям). Чтобы не компилировать на узле, сначала экспортируйте пакет на центре: `bash .scripts/docker/install_linux.sh export-runtime-cpp ubuntu24` (аргумент — os_family узла, например `ubuntu24`, `el9`). С этим пакетом можно либо скопировать его в `RUNTIME/.bundle-runtime/<os_family>/<arch>/` репозитория на узле и запустить `runtime`, либо — после добавления узла — установить удалённо из центрального WEB: «Управление кластером → Узлы серверов» → «Распространение сред выполнения» → «Распространить RUNTIME».
 
-**③ RK3588 · автономный режим**
+**③ RK3568 · автономный режим**
+
+```bash
+cp RUNTIME-RK3568/config/standalone.tasks.example.json ./rk3568.tasks.json
+# Модель RK3568 YOLOv8n INT8 уже включена; измените RTSP-адреса, ID задач и порты управления
+bash .scripts/docker/install_linux.sh rk3568 config-check ./rk3568.tasks.json
+sudo bash .scripts/docker/install_linux.sh rk3568 install ./rk3568.tasks.json
+# Запуск / остановка / перезапуск / состояние / приёмка (после install уже работает; добавьте ID задачи, чтобы управлять одним потоком)
+bash .scripts/docker/install_linux.sh rk3568 start
+bash .scripts/docker/install_linux.sh rk3568 stop
+bash .scripts/docker/install_linux.sh rk3568 restart
+bash .scripts/docker/install_linux.sh rk3568 status
+bash .scripts/docker/install_linux.sh rk3568 verify
+```
+
+**④ RK3568 · кластерный режим**
+
+```bash
+# Центральная платформа: выберите mini / standard / full (блок отчитывается через EMQX + iot-sink, которых в профиле edge нет)
+sudo EASYAIOT_DEPLOY_PROFILE=mini bash .scripts/docker/install_linux.sh install
+bash .scripts/docker/install_linux.sh start        # Запуск (после install уже запущено); stop | restart | status работают так же
+
+# Блок: включите control_plane.enabled в манифесте и укажите центр; на уже установленном блоке после правки манифеста используйте update
+sudo bash .scripts/docker/install_linux.sh rk3568 install ./rk3568.tasks.json
+sudo bash .scripts/docker/install_linux.sh rk3568 update ./rk3568.tasks.json
+bash .scripts/docker/install_linux.sh rk3568 start      # Запуск; stop | restart | status работают так же (status также показывает, онлайн ли MQTT-управление)
+```
+
+Секция `control_plane` манифеста заполняется так (в примере она по умолчанию отключена; включите её для кластерного развёртывания):
+
+```json
+"control_plane": {
+  "enabled": true,
+  "url": "http://<IP-центра>:48080/admin-api/video/edge",
+  "join_token": "<EDGE_ENROLL_TOKEN центра; оставьте пустым, если центр его не задал>",
+  "node_name": "Парк Северный-RK3568-01"
+}
+```
+
+**Бизнес-ценность**: RK3568 — недорогой и энергоэффективный периферийный блок с одноядерным NPU. Автономный режим выполняет демультиплексирование FFmpeg, аппаратное декодирование MPP, предобработку RGA и инференс RKNN INT8 рядом с камерами, поэтому исходное видео не нужно передавать в центр: это снижает нагрузку на канал и центральные вычисления, уменьшает задержку оповещений и сохраняет детекцию при пропадании внешней сети. Кластерный режим добавляет в тот же runtime лёгкий MQTT Agent и объединяет множество блоков RK3568 в центральном меню WEB «Edge Computing» для единого контроля состояния устройств, температуры, NPU, конвейеров инференса и статуса управления. Отказ одного блока или потока не затрагивает другие точки, что подходит для массового развёртывания в магазинах, кампусах и складах, где важна стоимость.
+
+**⑤ RK3588 · автономный режим**
 
 ```bash
 cp RUNTIME-RK3588/config/standalone.tasks.example.json ./rk3588.tasks.json
@@ -180,7 +236,7 @@ bash .scripts/docker/install_linux.sh rk3588 restart
 bash .scripts/docker/install_linux.sh rk3588 status
 ```
 
-**④ RK3588 · кластерный режим**
+**⑥ RK3588 · кластерный режим**
 
 ```bash
 # Центральная платформа: выберите mini / standard / full (блок отчитывается через EMQX + iot-sink, которых в профиле edge нет)
@@ -204,6 +260,45 @@ bash .scripts/docker/install_linux.sh rk3588 start      # Запуск; stop | r
 }
 ```
 
+**RK3576 · автономный режим**
+
+```bash
+cp RUNTIME-RK3576/config/standalone.tasks.example.json ./rk3576.tasks.json
+# В комплект входит модель RK3576 YOLOv8n INT8 (двухъядерный NPU); укажите RTSP-адреса и оставьте control_plane.enabled=false для чисто локального режима
+bash .scripts/docker/install_linux.sh rk3576 config-check ./rk3576.tasks.json
+sudo bash .scripts/docker/install_linux.sh rk3576 install ./rk3576.tasks.json
+# Запуск / остановка / перезапуск / состояние / проверка (после install уже работает; добавьте ID задачи, чтобы управлять одним потоком)
+bash .scripts/docker/install_linux.sh rk3576 start
+bash .scripts/docker/install_linux.sh rk3576 stop
+bash .scripts/docker/install_linux.sh rk3576 restart
+bash .scripts/docker/install_linux.sh rk3576 status
+bash .scripts/docker/install_linux.sh rk3576 verify
+```
+
+Те же команды можно выполнять из каталога `RUNTIME-RK3576/` его скриптом `install_linux.sh`.
+
+**RK3576 · кластерный режим**
+
+```bash
+# Центральная платформа: выберите mini / standard / full (блок отчитывается через EMQX + iot-sink, которых в профиле edge нет; уведомления об оповещениях требуют standard / full)
+sudo EASYAIOT_DEPLOY_PROFILE=mini bash .scripts/docker/install_linux.sh install
+bash .scripts/docker/install_linux.sh start        # Запуск (после install уже запущено); stop | restart | status работают так же
+
+# Блок: включите control_plane.enabled=true в ./rk3576.tasks.json и заполните URL центра, EDGE_ENROLL_TOKEN и node_name
+sudo bash .scripts/docker/install_linux.sh rk3576 config-check ./rk3576.tasks.json
+sudo bash .scripts/docker/install_linux.sh rk3576 install ./rk3576.tasks.json
+# На уже установленном блоке после правки манифеста выполните update (переустановка не нужна)
+sudo bash .scripts/docker/install_linux.sh rk3576 update ./rk3576.tasks.json
+bash .scripts/docker/install_linux.sh rk3576 status   # Также показывает, онлайн ли MQTT Agent
+```
+
+Поля `control_plane` совпадают с примером RK3588 выше; укажите в `node_name` имя блока RK3576, например `Парк Северный-RK3576-01`.
+
+**Бизнес-ценность**: RK3576 занимает позицию между одноядерным RK3568 и трёхъядерным RK3588. Двухъядерный NPU обеспечивает более мощный параллельный инференс при контролируемых стоимости и энергопотреблении; на реальном устройстве он обрабатывает два одновременных потока RTSP примерно по 15 кадров/с каждый, а бенчмарк YOLOv8n INT8 на двух ядрах достигает около 93,9 кадра/с.
+
+- **Автономный режим**: устройство локально выполняет аппаратное декодирование RTSP, предобработку RGA и инференс RKNN без центральной платформы и Docker. Оно работает без публичного интернета и связи с центром, оставляет инференс на площадке и требует минимальных усилий по развёртыванию и эксплуатации — подходит для быстрой поставки и недорогого тиражирования в одном магазине, на объекте или производственной линии.
+- **Кластерный режим**: несколько устройств RK3576 централизованно управляются с платформы: развёртывание задач и моделей, сбор оповещений и состояния здоровья, при необходимости — удалённая эксплуатация через FRP; подходит для кампусов, сетей магазинов и нескольких площадок, где нужны единое управление, горизонтальное масштабирование и удалённая диагностика.
+
 **BM1684 · автономный режим**
 
 Установите подходящий SOPHONSDK и подготовьте модель `.bmodel`, скомпилированную для BM1684.
@@ -221,9 +316,7 @@ bash .scripts/docker/install_linux.sh bm1684 status gate-a
 sudo EASYAIOT_DEPLOY_PROFILE=edge EASYAIOT_RUNTIME_TARGET=bm1684 bash .scripts/docker/install_linux.sh install
 ```
 
-[Сборка и развёртывание BM1684](RUNTIME-BM1684/README.md)
-
-**⑤ BM1688 / CV186X · автономный режим (только специализированный runtime)**
+**⑦ BM1688 / CV186X · автономный режим (только специализированный runtime)**
 
 ```bash
 cp RUNTIME-BM1688/config/config.example.ini ./bm1688-gate-a.ini
@@ -232,7 +325,7 @@ sudo bash .scripts/docker/install_linux.sh bm1688 install ./bm1688-gate-a.ini ga
 bash .scripts/docker/install_linux.sh bm1688 status gate-a
 ```
 
-**⑥ BM1688 / CV186X · кластерный режим (центр + локальная оркестрация VIDEO на блоке)**
+**⑧ BM1688 / CV186X · кластерный режим (центр + локальная оркестрация VIDEO на блоке)**
 
 ```bash
 # Центральная платформа: общие бизнес-сервисы и агрегация событий
@@ -243,34 +336,165 @@ sudo EASYAIOT_DEPLOY_PROFILE=edge EASYAIOT_RUNTIME_TARGET=bm1688 bash .scripts/d
 bash .scripts/docker/install_linux.sh status
 ```
 
-BM1688 пока не принимает универсальный runtime через удалённую раздачу iot-node. Создавайте задачи в локальном WEB блока; локальный VIDEO выбирает **BM1688 · VPU + VPSS/BMCV + два TPU**. Для блока только с runtime используйте ⑤.
+BM1688 пока не принимает универсальный runtime через удалённую раздачу iot-node. Создавайте задачи в локальном WEB блока; локальный VIDEO выбирает **BM1688 · VPU + VPSS/BMCV + два TPU**. Для блока только с runtime используйте ⑦.
 
-**⑦ NVIDIA · автономный режим (только специализированный runtime)**
+**⑨ NVIDIA · автономный режим (только выделенный runtime)**
+
+Engine TensorRT строго привязан к архитектуре целевой GPU и версии TensorRT, поэтому собирать его нужно на самой карте. Сначала проверьте модель GPU и Compute Capability:
+
+```bash
+nvidia-smi --query-gpu=name,compute_cap --format=csv,noheader
+# RTX 2080 Ti -> 7.5; RTX 4090 D -> 8.9; RTX 5060 Ti -> 12.0
+```
+
+**RTX 2080 Ti (Turing · SM 7.5) · автономный режим**
 
 ```bash
 cd RUNTIME-NVIDIA
+./install_linux.sh preflight
 ./scripts/build_engine.sh /path/to/yolov8n.onnx ./models/yolov8n-nvidia-fp16.engine fp16
+./install_linux.sh build
 cd ..
-cp RUNTIME-NVIDIA/config/config.example.ini ./nvidia-gate-a.ini
-# Укажите RTSP и путь к статическому engine, затем установите
-sudo bash .scripts/docker/install_linux.sh nvidia install ./nvidia-gate-a.ini gate-a
+cp RUNTIME-NVIDIA/config/config.example.ini ./nvidia-2080ti-gate-a.ini
+# Задайте rtsp_url, model_path(<репозиторий>/RUNTIME-NVIDIA/models/yolov8n-nvidia-fp16.engine) и classes_path абсолютными путями
+sudo bash .scripts/docker/install_linux.sh nvidia install ./nvidia-2080ti-gate-a.ini gate-a
 bash .scripts/docker/install_linux.sh nvidia status gate-a
 ```
 
-**⑧ NVIDIA · кластерный режим (центр + локальная оркестрация VIDEO на блоке)**
+**RTX 4090 D (Ada Lovelace · SM 8.9) · автономный режим**
 
 ```bash
-# Центральная платформа: standard или full
-sudo EASYAIOT_DEPLOY_PROFILE=standard bash .scripts/docker/install_linux.sh install
+cd RUNTIME-NVIDIA
+./install_linux.sh preflight
+./scripts/build_engine.sh /path/to/yolov8n.onnx ./models/yolov8n-nvidia-fp16.engine fp16
+./install_linux.sh build
+cd ..
+cp RUNTIME-NVIDIA/config/config.example.ini ./nvidia-4090d-gate-a.ini
+# Задайте rtsp_url, model_path(<репозиторий>/RUNTIME-NVIDIA/models/yolov8n-nvidia-fp16.engine) и classes_path абсолютными путями
+sudo bash .scripts/docker/install_linux.sh nvidia install ./nvidia-4090d-gate-a.ini gate-a
+bash .scripts/docker/install_linux.sh nvidia status gate-a
+```
 
-# Блок NVIDIA: лёгкая локальная панель, закреплённая за NVDEC + CUDA + TensorRT
+**RTX 5060 Ti (Blackwell · SM 12.0) · автономный режим**
+
+```bash
+cd RUNTIME-NVIDIA
+./install_linux.sh preflight
+./scripts/build_engine.sh /path/to/yolov8n.onnx ./models/yolov8n-nvidia-fp16.engine fp16
+./install_linux.sh build
+cd ..
+cp RUNTIME-NVIDIA/config/config.example.ini ./nvidia-5060ti-gate-a.ini
+# Задайте rtsp_url, model_path(<репозиторий>/RUNTIME-NVIDIA/models/yolov8n-nvidia-fp16.engine) и classes_path абсолютными путями
+sudo bash .scripts/docker/install_linux.sh nvidia install ./nvidia-5060ti-gate-a.ini gate-a
+bash .scripts/docker/install_linux.sh nvidia status gate-a
+```
+
+RTX 5060 Ti относится к Blackwell (SM 12.0) и требует драйвер, CUDA и TensorRT 10+, поддерживающие эту архитектуру. Если поддержки нет, предполётная проверка или сборка engine завершатся явной ошибкой без отката на CPU или программное декодирование. На хосте с несколькими GPU выберите карту для сборки через `CUDA_VISIBLE_DEVICES`, а карту для выполнения — через `cuda_device` в секции `[nvidia]`.
+
+**Бизнес-ценность**
+
+- **RTX 2080 Ti**: использует уже имеющиеся или складские карты (11 ГБ видеопамяти); проверено на двух потоках 720p H.264 + 480p H.265 без сбросов очереди и ошибок выполнения — подходит для модернизации чувствительных к бюджету площадок без покупки новых карт.
+- **RTX 4090 D**: высокая вычислительная плотность Ada; один RTSP-поток 10 FPS за 60 с дал 600 кадров YOLOv8n без сбросов и ошибок — подходит для видео высокого разрешения, нескольких потоков и анализа с низкой задержкой на кампусах и производственных линиях; одна карта заменяет несколько дешёвых устройств.
+- **RTX 5060 Ti**: современная массовая карта с балансом энергопотребления и цены; поток 640×480 10 FPS за 65 с дал 624 кадра декодирования и инференса без сбросов и ошибок — подходит для новых проектов, массового тиражирования и расширения филиалов.
+- **Автономный режим**: подключение RTSP, декодирование NVDEC, предобработка CUDA, инференс TensorRT и отправка уведомлений выполняются на одном устройстве, исходное видео остаётся на объекте, а работа возможна без центральной платформы — быстрый ввод в эксплуатацию одного магазина, объекта или линии.
+
+**⑩ NVIDIA · кластерный режим (центр + локальная оркестрация VIDEO на блоке)**
+
+```bash
+# Центральная платформа: standard или full; единое управление камерами, задачами, моделями и алертами
+sudo EASYAIOT_DEPLOY_PROFILE=standard bash .scripts/docker/install_linux.sh install
+```
+
+Каждый GPU-узел ставит только лёгкую локальную панель, а задачи на нём выполняет локальный VIDEO через NVDEC + CUDA + TensorRT. Engine нужно собирать на самом узле под его реальную GPU:
+
+**Узел RTX 2080 Ti**
+
+```bash
+cd RUNTIME-NVIDIA
+./install_linux.sh preflight
+./scripts/build_engine.sh /path/to/yolov8n.onnx ./models/yolov8n-nvidia-fp16.engine fp16
+./install_linux.sh build
+cd ..
 sudo EASYAIOT_DEPLOY_PROFILE=edge EASYAIOT_RUNTIME_TARGET=nvidia bash .scripts/docker/install_linux.sh install
 bash .scripts/docker/install_linux.sh status
 ```
 
-Engine NVIDIA привязан к целевому GPU и версии TensorRT, поэтому сейчас не распространяется универсальным iot-node. Создавайте задачи в локальном WEB блока; локальный VIDEO выбирает **NVIDIA · NVDEC + CUDA Graph + TensorRT**. Для блока только с runtime используйте ⑦.
+**Узел RTX 4090 D**
 
-Интерактивный эквивалент: `sudo bash .scripts/docker/install_linux.sh install` → выберите `0) edge` → затем `1) standalone` или `2) integrated`. Если при установке вычислительного узла запрашиваются Gateway URL или MQTT broker, нажмите Enter (MQTT broker можно оставить пустым: при передаче формальной задачи центр сам переписывает адрес шины тревог на доступный узлу). Для ① и ② на ARM-хосте замените скрипт на `install_linux_arm.sh`, на Kylin — на `install_linux_kylin.sh`; подкоманды те же. Массовое распространение и диагностика — в [RUNTIME/README.md](RUNTIME/README.md), детали манифеста блока — в [RUNTIME-RK3588/README.md](RUNTIME-RK3588/README.md).
+```bash
+cd RUNTIME-NVIDIA
+./install_linux.sh preflight
+./scripts/build_engine.sh /path/to/yolov8n.onnx ./models/yolov8n-nvidia-fp16.engine fp16
+./install_linux.sh build
+cd ..
+sudo EASYAIOT_DEPLOY_PROFILE=edge EASYAIOT_RUNTIME_TARGET=nvidia bash .scripts/docker/install_linux.sh install
+bash .scripts/docker/install_linux.sh status
+```
+
+**Узел RTX 5060 Ti**
+
+```bash
+cd RUNTIME-NVIDIA
+./install_linux.sh preflight
+./scripts/build_engine.sh /path/to/yolov8n.onnx ./models/yolov8n-nvidia-fp16.engine fp16
+./install_linux.sh build
+cd ..
+sudo EASYAIOT_DEPLOY_PROFILE=edge EASYAIOT_RUNTIME_TARGET=nvidia bash .scripts/docker/install_linux.sh install
+bash .scripts/docker/install_linux.sh status
+```
+
+Engine NVIDIA привязан к целевому GPU и версии TensorRT, поэтому сейчас не распространяется универсальным iot-node. Создавайте задачи в локальном WEB блока; локальный VIDEO выбирает **NVIDIA · NVDEC + CUDA Graph + TensorRT**. Для блока только с runtime используйте ⑨.
+
+**Бизнес-ценность**
+
+- **Единое управление разнородными картами**: одна центральная платформа объединяет узлы 2080 Ti, 4090 D и 5060 Ti в одну систему видеопотоков и алгоритмических задач. 2080 Ti — существующие или малобитрейтные камеры, 4090 D — ценные потоки высокой плотности, 5060 Ti — новое расширение; карты расставляются по нагрузке, а прежние инвестиции сохраняются.
+- **Обработка трафика и вычислений на месте**: декодирование, предобработка и инференс выполняются на GPU-узле, а наверх передаются только алерты, heartbeat и состояние — меньше входящего трафика исходного видео и нагрузки на центральное транскодирование и инференс.
+- **Горизонтальное масштабирование и единая эксплуатация**: узлы добавляются одной и той же командой; каждый узел собирает engine под свою GPU, что исключает сбои запуска из-за копирования engine между разными GPU. Камеры, модели, задачи и политики алертов настраиваются централизованно.
+
+**NVIDIA Jetson (AGX Orin) · автономный режим**
+
+Jetson использует ARM64 + JetPack, а в `install_linux_arm.sh` нет подкоманды `nvidia`, поэтому для автономной установки только runtime запускайте `RUNTIME-NVIDIA/install_linux.sh` прямо на блоке. Сборочный скрипт распознаёт дерево устройств `nvidia,tegra` и включает бэкенд `nvv4l2decoder → NVMM → nvvidconv/VIC → EGL`. Проверенная на реальном устройстве база: L4T R36.4.3 / CUDA 12.6 / TensorRT 10.3 / SM 8.7.
+
+```bash
+sudo apt-get install cmake g++ pkg-config libcurl4-openssl-dev libjsoncpp-dev \
+  libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev gstreamer1.0-tools \
+  gstreamer1.0-plugins-good gstreamer1.0-plugins-bad
+cd RUNTIME-NVIDIA
+./install_linux.sh preflight
+./install_linux.sh build
+./scripts/build_engine.sh /path/to/yolov8n.onnx ./models/yolov8n-nvidia-fp16.engine fp16
+cp config/config.example.ini ./jetson-gate-a.ini
+# Укажите rtsp_url; model_path — абсолютный путь к собранному выше файлу .engine, classes_path — абсолютный путь; оставьте enable_rtmp=false
+sudo ./install_linux.sh install ./jetson-gate-a.ini gate-a
+./install_linux.sh status gate-a
+curl -fsS http://127.0.0.1:8001/metrics   # decode_ep=jetson-nvv4l2decoder-nvmm-egl, compute_capability=8.7, errors=0
+```
+
+Установка «всё в одном» (WEB + VIDEO + `RUNTIME-NVIDIA` на одном Jetson; сначала соберите TensorRT engine на этом блоке командами выше):
+
+```bash
+sudo EASYAIOT_DEPLOY_PROFILE=edge EASYAIOT_RUNTIME_TARGET=nvidia \
+  bash .scripts/docker/install_linux_arm.sh install
+bash .scripts/docker/install_linux_arm.sh status
+```
+
+**NVIDIA Jetson (AGX Orin) · кластерный режим (центральная платформа + локальная оркестрация VIDEO на блоке)**
+
+Сначала на каждом Jetson выполните команды автономного режима выше, чтобы собрать runtime и TensorRT engine, затем запустите:
+
+```bash
+# Центральная платформа: standard или full (на ARM-центре замените скрипт на install_linux_arm.sh)
+sudo EASYAIOT_DEPLOY_PROFILE=standard bash .scripts/docker/install_linux.sh install
+
+# Блок Jetson: лёгкая локальная панель управления + оркестрация VIDEO с привязкой к runtime NVIDIA
+sudo EASYAIOT_DEPLOY_PROFILE=edge EASYAIOT_RUNTIME_TARGET=nvidia \
+  bash .scripts/docker/install_linux_arm.sh install
+bash .scripts/docker/install_linux_arm.sh status
+```
+
+**Бизнес-ценность**: блок Jetson оставляет аппаратное декодирование NVDEC, предобработку CUDA и инференс TensorRT FP16/INT8 на локальном GPU, поэтому исходное видео не нужно передавать в центр, а данные кадров остаются на площадке. Это подходит объектам, чувствительным к приватности и соответствию требованиям, пропускной способности канала и задержке оповещений: заводам, кампусам, магазинам и стройплощадкам. На проверенном блоке AGX Orin два одновременных потока RTSP 1080p 30 кадр/с (H.264 + H.265, по 907 кадров за 30 с) обрабатывались без потерь в очередях и ошибок; реальную производительность проверяйте по `/metrics` на целевом блоке. Автономный режим — поставка одним блоком: только runtime или локальный комплекс WEB + VIDEO, без зависимости от центра и с минимальными затратами на развёртывание и тиражирование. Кластерный режим сохраняет локальную оркестрацию VIDEO и инференс на каждом блоке, а центральная платформа предоставляет общие бизнес-сервисы; добавляя Jetson по объектам, вы масштабируете систему горизонтально и изолируете отказы, не увеличивая нагрузку на центральный GPU. Engine TensorRT жёстко привязаны к архитектуре GPU блока и версии TensorRT, поэтому их нужно собирать и принимать на каждом Jetson. При отсутствии NVDEC, CUDA, TensorRT или плагинов GStreamer запуск сразу завершается ошибкой, без отката на CPU или программное декодирование. Для хоста с дискретным GPU используйте ⑨.
+
+Интерактивный эквивалент: `sudo bash .scripts/docker/install_linux.sh install` → выберите `0) edge` → затем `1) standalone` или `2) integrated`. Если при установке вычислительного узла запрашиваются Gateway URL или MQTT broker, нажмите Enter (MQTT broker можно оставить пустым: при передаче формальной задачи центр сам переписывает адрес шины тревог на доступный узлу). Для ① и ② на ARM-хосте замените скрипт на `install_linux_arm.sh`, на Kylin — на `install_linux_kylin.sh`; подкоманды те же.
 
 ## 🌟 Размышления о проекте
 
@@ -304,7 +528,7 @@ EasyAIoT — это интеллектуальная платформа Инте
 
 Модуль RK3588 определяет, может ли устройство выполнять инференс локально в реальном времени и стабильно работать длительное время; PANEL ниже определяет, можно ли установить, принять и обслуживать устройство на месте. Вместе они превращают периферийный ИИ в поставляемое решение.
 
-Манифест следует соглашению `RUNTIME`: `models` — повторно используемый реестр RKNN, а каждый элемент `tasks` — отдельный RTSP-поток с одним или несколькими моделями. Десять потоков означают десять задач, без ограничения «один поток — одна модель». Установщик проверяет пути, ссылки и порты, создаёт контролируемый процесс на поток и подтверждает MPP, RGA и RKNN через `/health`. Команды автономного и кластерного режимов собраны в матрице выше.
+Манифест следует соглашению `RUNTIME`: `models` — повторно используемый реестр RKNN, а каждый элемент `tasks` — отдельный RTSP-поток с одним или несколькими моделями. Десять потоков означают десять задач, без ограничения «один поток — одна модель». Установщик проверяет пути, ссылки и порты, создаёт контролируемый процесс на поток и подтверждает MPP, RGA и RKNN через `/health`. Команды автономного и кластерного режимов собраны в разделе edge выше.
 
 После подключения к центру блок появляется в отдельном меню **Edge Computing** с данными чипа/NPU, конвейеров, нагрузки, температуры и опциональными входами сервиса/SSH. Телеметрия идёт по цепочке `RK3588 → EMQX → iot-sink → VIDEO / WEB`, без Kafka и NODE; FRP остаётся необязательным каналом доступа человека.
 
@@ -322,31 +546,65 @@ EasyAIoT — это интеллектуальная платформа Инте
 
 ![Архитектура периферийного ИИ-вывода на BM1684 и BM1688](.image/bm1688/bm1688-architecture.png)
 
-Каждая камера получает отдельную контролируемую задачу; `model_path_1`, `model_path_2` привязывают несколько BModel к одному потоку. Команды BM1688 для автономного и кластерного режимов собраны в матрице выше.
+Каждая камера получает отдельную контролируемую задачу; `model_path_1`, `model_path_2` привязывают несколько BModel к одному потоку. Команды BM1688 для автономного и кластерного режимов собраны в разделе edge выше.
 
-### 🧠 Периферийные среды выполнения Ascend 310B и 310P
+### 🧠 Периферийные среды выполнения Ascend 310B, 310P, 300V и 300I DUO
 
-`RUNTIME-ASCEND-310B` и `RUNTIME-ASCEND-310P` — отдельные среды обработки видео в реальном времени для **Atlas 200I/500 A2 (Ascend 310B)** и **устройств вывода Ascend 310P** соответственно. Обе используют CANN 8.5.0. FFmpeg извлекает поток H.264/H.265 в формате Annex B из RTSP или локального файла. DVPP VDEC декодирует кадры NV12 в памяти ускорителя, а DVPP VPC масштабирует их с сохранением пропорций, добавляет поля и записывает результат во входной буфер модели OM. Статический AIPP выполняет цветовое преобразование и нормализацию, после чего AscendCL запускает асинхронный вывод на NPU. CPU обрабатывает выход YOLO и переводит координаты рамок в систему координат исходного кадра.
+`RUNTIME-ASCEND-310B`, `RUNTIME-ASCEND-310P` и `RUNTIME-ASCEND-300I-DUO` — отдельные среды обработки видео в реальном времени для **Atlas 200I/500 A2 (Ascend 310B)**, **устройств вывода Ascend 310P и Atlas 300V (SoC `Ascend310P3`)** и **Atlas 300I Duo (SoC `Ascend310P3`, двойной чип)** соответственно. Atlas 300V использует общий `RUNTIME-ASCEND-310P` с 310P. Среды 310B и 310P используют CANN 8.5.0, а 300V и 300I DUO — CANN Toolkit, соответствующий целевому устройству. FFmpeg извлекает поток H.264/H.265 в формате Annex B из RTSP или локального файла. DVPP VDEC декодирует кадры NV12 в памяти ускорителя, а DVPP VPC масштабирует их с сохранением пропорций, добавляет поля и записывает результат во входной буфер модели OM. Статический AIPP выполняет цветовое преобразование и нормализацию, после чего AscendCL запускает асинхронный вывод на NPU. CPU обрабатывает выход YOLO и переводит координаты рамок в систему координат исходного кадра.
 
-- На **310P** шаг строки NV12 выравнивается по 16 байтам, а ширина и левое смещение области вставки VPC выравниваются по 16 пикселям. Координаты рамок пересчитываются с учётом фактической области вставки. Ширина входа статического AIPP должна быть кратна 16.
-- Для каждого потока выделяется процесс и отдельный `ascend.vdec_channel`. На 310B допустимы номера каналов от 0 до 127, на 310P от 0 до 255. Один процесс может запускать несколько моделей `.om` с повторным использованием входных и выходных буферов.
+- На **310P / 300V / 300I DUO** шаг строки NV12 выравнивается по 16 байтам, а ширина и левое смещение области вставки VPC выравниваются по 16 пикселям. Координаты рамок пересчитываются с учётом фактической области вставки. Ширина входа статического AIPP должна быть кратна 16.
+- Для каждого потока выделяется процесс и отдельный `ascend.vdec_channel`. На 310B допустимы номера каналов от 0 до 127, на 310P, 300V и 300I DUO от 0 до 255. Один процесс может запускать несколько моделей `.om` с повторным использованием входных и выходных буферов. На 300I DUO `device_id=0` и `1` соответствуют двум чипам; VIDEO по умолчанию распределяет потоки между ними по кругу (`RUNTIME_ASCEND_300I_DUO_DEVICE_ID` фиксирует один чип).
 - `/health`, `/metrics` и `/detections` доступны на интерфейсе обратной петли. Оповещения и сигналы активности задач можно отправлять в VIDEO по HTTP.
 
-**Архитектура Ascend 310B / 310P**
+**Архитектура Ascend 310B / 310P / 300V / 300I DUO**
 
-![Архитектура периферийного ИИ-вывода на Ascend 310B и 310P](.image/ascend/ascend-310b-architecture.png)
+![Архитектура периферийного ИИ-вывода на Ascend 310B, 310P, 300V и 300I DUO](.image/ascend/ascend-310b-architecture.png)
 
 Перед сборкой установите CANN Toolkit и драйверы для нужной микросхемы. У каждого модуля свои исходники, скрипты сборки, настройки задач и служба systemd. Выполняйте команды для нужной микросхемы из корня репозитория. Уточните модель SoC с помощью `npu-smi info` и подготовьте подходящую модель `.om`.
 
-**Ascend 310B · автономное развёртывание**
+**Ascend 310B4 (Orange Pi AIpro) · автономное развёртывание**
 
 ```bash
+# Подготовка: установите CANN Toolkit, драйверы и пакеты операторов для целевой SoC; для платформенного режима на одном устройстве также нужны Docker и Huawei Ascend Docker Runtime
 bash RUNTIME-ASCEND-310B/install_linux.sh build
+bash RUNTIME-ASCEND-310B/install_linux.sh preflight
+# Ожидаемый вывод: ASCEND_PREFLIGHT_OK Ascend310B4 VDEC_OK; если VDEC недоступен, задайте [ascend] decoder=ffmpeg
+
+# Соберите OM для точной модели SoC (для ATC нужен Python с numpy; подойдёт ONNX-модель YOLOv8n)
+export PATH=/usr/local/miniconda3/bin:$PATH
+bash RUNTIME-ASCEND-310B/scripts/convert_om.sh model.onnx RUNTIME-ASCEND-310B/models/yolov8n.om Ascend310B4 images 640 640
+
+# Вариант A: только runtime на одном устройстве; systemd запускает задачу, проверьте health-эндпоинт
 cp RUNTIME-ASCEND-310B/config/config.example.ini RUNTIME-ASCEND-310B/config/gate-a.ini
-# Укажите адрес RTSP, модель и получателя оповещений в gate-a.ini.
+# Укажите в gate-a.ini URL RTSP, model_path и получателя оповещений/heartbeat.
 sudo bash RUNTIME-ASCEND-310B/install_linux.sh install RUNTIME-ASCEND-310B/config/gate-a.ini gate-a
 bash RUNTIME-ASCEND-310B/install_linux.sh verify gate-a 8200
+
+# Вариант B: платформенный контур на одном устройстве (WEB + VIDEO + runtime 310B; приём, анализ и оповещения на одном хосте)
+sudo EASYAIOT_DEPLOY_PROFILE=edge EASYAIOT_RUNTIME_TARGET=ascend310b bash .scripts/docker/install_linux.sh install
+bash .scripts/docker/install_linux.sh status
 ```
+
+**Ascend 310B4 · кластерное развёртывание (центральная платформа + несколько вычислительных узлов 310B4)**
+
+```bash
+# Центральная платформа: standard или full; единое управление бизнес-логикой, оркестрация задач и сбор оповещений
+sudo EASYAIOT_DEPLOY_PROFILE=standard bash .scripts/docker/install_linux.sh install
+bash .scripts/docker/install_linux.sh start
+
+# Каждый вычислительный узел 310B4: установите CANN/драйверы, соберите и установите runtime (полная центральная платформа на узле не нужна)
+bash RUNTIME-ASCEND-310B/install_linux.sh build
+sudo install -Dm0755 RUNTIME-ASCEND-310B/build/RUNTIME /opt/easyaiot/RUNTIME-ASCEND-310B/bin/RUNTIME
+sudo install -Dm0644 RUNTIME-ASCEND-310B/scripts/cann_env.sh /opt/easyaiot/RUNTIME-ASCEND-310B/bin/cann_env.sh
+bash RUNTIME-ASCEND-310B/install_linux.sh preflight   # Проверка на узле: ASCEND_PREFLIGHT_OK Ascend310B4 VDEC_OK
+
+# Центральный WEB: Управление кластером → Серверные узлы → добавьте узел по SSH; платформа автоматически установит Agent и подключит его
+# Центральный WEB: Алгоритмические задачи → новая «Анализ видео в реальном времени (низкая задержка)» → runtime Ascend 310B · DVPP + AscendCL
+#   → выберите OM для точной SoC → политика планирования «Указанный узел» и выберите узел 310B4 → запуск
+# Узел передаёт оповещения и heartbeat задач в центральный VIDEO по HTTP; добавляйте блоки 310B4 для горизонтального масштабирования параллельных потоков
+```
+
+**Бизнес-ценность**: Автономное развёртывание объединяет аппаратное декодирование DVPP, инференс AscendCL и локальный контур оповещений на одном Orange Pi AIpro — это быстрый и недорогой пилот для одиночных объектов вроде магазина или стройплощадки; измеренная средняя обработка 1080p H.264 составляет около 13,9 мс на кадр. Кластерное развёртывание передаёт центральной платформе управление задачами, моделями и оповещениями, а несколько узлов 310B4 горизонтально масштабируют число параллельно анализируемых потоков; исходное видео остаётся на периферии, в центр уходят только оповещения и heartbeat, что снижает нагрузку на исходящий канал и центральные вычисления. Оба режима используют один и тот же RUNTIME, модели OM и конфигурации, поэтому пилот можно плавно расширить с одного устройства до многоузлового кластера без повторной адаптации и расхождения версий.
 
 **Ascend 310P · автономное развёртывание**
 
@@ -357,6 +615,96 @@ cp RUNTIME-ASCEND-310P/config/config.example.ini RUNTIME-ASCEND-310P/config/gate
 sudo bash RUNTIME-ASCEND-310P/install_linux.sh install RUNTIME-ASCEND-310P/config/gate-a.ini gate-a
 bash RUNTIME-ASCEND-310P/install_linux.sh verify gate-a 8200
 ```
+
+**Ascend 300V (Atlas 300V / Ascend310P3) · автономное развёртывание**
+
+```bash
+# Подготовка: установите CANN Toolkit, драйверы и пакеты операторов для Ascend310P3; для платформенного режима на одном устройстве также нужны Docker и Huawei Ascend Docker Runtime
+bash RUNTIME-ASCEND-310P/install_linux.sh build
+bash RUNTIME-ASCEND-310P/install_linux.sh preflight
+# Ожидаемый вывод: ASCEND_PREFLIGHT_OK Ascend310P3 VDEC_OK; decoder=auto использует DVPP VDEC и при недоступности VDEC переходит на программное декодирование FFmpeg
+
+# Соберите OM для Ascend310P3 (для ATC нужен Python с numpy; ширина входа AIPP должна быть кратна 16)
+export PATH=/usr/local/miniconda3/bin:$PATH
+bash RUNTIME-ASCEND-310P/scripts/convert_om.sh RUNTIME/models/yolov8n.onnx RUNTIME-ASCEND-310P/models/yolov8n.om Ascend310P3 images 640 640
+
+# Вариант A: только runtime на одном устройстве 300V; systemd запускает задачу, проверьте health-эндпоинт
+cp RUNTIME-ASCEND-310P/config/config.example.ini RUNTIME-ASCEND-310P/config/gate-a.ini
+# Укажите в gate-a.ini URL RTSP, model_path, classes_path и получателя оповещений/heartbeat (target может быть ascend300v или ascend310p)
+sudo bash RUNTIME-ASCEND-310P/install_linux.sh install RUNTIME-ASCEND-310P/config/gate-a.ini gate-a
+bash RUNTIME-ASCEND-310P/install_linux.sh verify gate-a 8200
+
+# Вариант B: платформенный контур на одном устройстве (WEB + VIDEO + runtime 300V; приём, анализ и оповещения на одном хосте)
+# На Kylin ARM64 используйте .scripts/docker/install_linux_kylin.sh, на остальных ARM-хостах — install_linux_arm.sh
+sudo EASYAIOT_DEPLOY_PROFILE=edge EASYAIOT_RUNTIME_TARGET=ascend300v bash .scripts/docker/install_linux.sh install
+bash .scripts/docker/install_linux.sh status
+```
+
+**Ascend 300V · кластерное развёртывание (центральная платформа + несколько вычислительных узлов 300V)**
+
+```bash
+# Центральная платформа: standard или full; единое управление бизнес-логикой, оркестрация задач и сбор оповещений
+sudo EASYAIOT_DEPLOY_PROFILE=standard bash .scripts/docker/install_linux.sh install
+bash .scripts/docker/install_linux.sh start
+
+# Каждый вычислительный узел 300V: установите CANN/драйверы, соберите и опубликуйте runtime в /opt/easyaiot/RUNTIME-ASCEND-310P (полная центральная платформа на узле не нужна)
+bash RUNTIME-ASCEND-310P/install_linux.sh build
+bash RUNTIME-ASCEND-310P/install_linux.sh preflight   # Проверка на узле: ASCEND_PREFLIGHT_OK Ascend310P3 VDEC_OK
+bash RUNTIME-ASCEND-310P/scripts/convert_om.sh RUNTIME/models/yolov8n.onnx RUNTIME-ASCEND-310P/models/yolov8n.om Ascend310P3 images 640 640
+sudo bash RUNTIME-ASCEND-310P/install_linux.sh install-runtime
+
+# Центральный WEB: Управление кластером → Серверные узлы → добавьте узел по SSH; платформа автоматически установит Agent и подключит его
+# Центральный WEB: Алгоритмические задачи → новая «Анализ видео в реальном времени (низкая задержка)» → runtime Ascend 300V · DVPP + AscendCL
+#   → выберите OM для Ascend310P3 → политика планирования «Указанный узел» и выберите узел 300V → запуск
+# Узел передаёт оповещения и heartbeat задач в центральный VIDEO по HTTP; добавляйте блоки 300V для горизонтального масштабирования параллельных потоков
+```
+
+**Бизнес-ценность**: Atlas 300V (Phytium D2000, Kylin V10 ARM64, Ascend310P3) использует общий с Ascend 310P модуль `RUNTIME-ASCEND-310P` и конвейер DVPP VDEC / VPC / AIPP + AscendCL. Автономное развёртывание объединяет приём RTSP, аппаратное декодирование, предобработку, инференс и локальный контур оповещений на одном устройстве; режим только runtime не зависит от Docker и центральной платформы, что подходит для изолированных сетей и необслуживаемых объектов, а платформенный вариант на одном устройстве добавляет подключение камер WEB/VIDEO, управление задачами и моделями и отображение оповещений для быстрого пилота в магазине или на производственной линии. Кластерное развёртывание передаёт одной центральной платформе (standard/full) управление узлами, задачами, моделями и оповещениями нескольких устройств 300V; видео декодируется и анализируется на периферии, а в центр уходят только оповещения, heartbeat и доказательства, что снижает нагрузку на исходящий канал и центральные вычисления и поддерживает локализацию данных. Продуктовая цель `ascend300v` остаётся отдельной от `ascend310p`, чтобы точно маршрутизировать задачи и модели OM, а общий код runtime исключает расхождение версий 310P/300V. На реальном устройстве 300V (Phytium D2000, Kylin V10 ARM64) проверены конвертация YOLOv8n в OM, полное декодирование и инференс 984 кадров без ошибок, а также обнаружение VDEC и резервное программное декодирование FFmpeg.
+
+**Ascend 300I DUO · автономное развёртывание**
+
+```bash
+# Подготовка: установите CANN Toolkit, драйверы и пакеты операторов для целевой SoC; для платформенного режима на одном устройстве также нужны Docker и Huawei Ascend Docker Runtime
+bash RUNTIME-ASCEND-300I-DUO/install_linux.sh build
+bash RUNTIME-ASCEND-300I-DUO/install_linux.sh preflight
+# Ожидаемый вывод: ASCEND_PREFLIGHT_OK Ascend310P3 VDEC_OK; если VDEC недоступен, задайте [ascend] decoder=ffmpeg
+
+# Соберите OM для точной модели SoC (для ATC нужен Python с numpy; подойдёт ONNX-модель YOLOv8n)
+bash RUNTIME-ASCEND-300I-DUO/scripts/convert_om.sh RUNTIME/models/yolov8n.onnx RUNTIME-ASCEND-300I-DUO/models/yolov8n.om Ascend310P3 images 640 640
+
+# Вариант A: только runtime на одном устройстве; systemd запускает задачу, проверьте health-эндпоинт
+cp RUNTIME-ASCEND-300I-DUO/config/config.example.ini RUNTIME-ASCEND-300I-DUO/config/gate-a.ini
+# Укажите в gate-a.ini URL RTSP, model_path и получателя оповещений/heartbeat.
+sudo bash RUNTIME-ASCEND-300I-DUO/install_linux.sh install RUNTIME-ASCEND-300I-DUO/config/gate-a.ini gate-a
+bash RUNTIME-ASCEND-300I-DUO/install_linux.sh verify gate-a 8200
+
+# Вариант B: платформенный контур на одном устройстве (WEB + VIDEO + runtime 300I DUO; приём, анализ и оповещения на одном хосте)
+sudo EASYAIOT_DEPLOY_PROFILE=edge EASYAIOT_RUNTIME_TARGET=ascend300iduo bash .scripts/docker/install_linux.sh install
+bash .scripts/docker/install_linux.sh status
+```
+
+**Ascend 300I DUO · кластерное развёртывание (центральная платформа + несколько вычислительных узлов 300I DUO)**
+
+```bash
+# Центральная платформа: standard или full; единое управление бизнес-логикой, оркестрация задач и сбор оповещений
+sudo EASYAIOT_DEPLOY_PROFILE=standard bash .scripts/docker/install_linux.sh install
+bash .scripts/docker/install_linux.sh start
+
+# Каждый вычислительный узел 300I DUO: установите CANN/драйверы, соберите runtime и проверьте карту (полная центральная платформа на узле не нужна)
+bash RUNTIME-ASCEND-300I-DUO/install_linux.sh build
+bash RUNTIME-ASCEND-300I-DUO/install_linux.sh preflight   # Проверка на узле: ASCEND_PREFLIGHT_OK Ascend310P3 VDEC_OK
+
+# Установите runtime в /opt/easyaiot/RUNTIME-ASCEND-300I-DUO; при необходимости сначала преобразуйте встроенную модель YOLOv8n в OM, install-runtime также копирует существующие models/*.om и *.names
+bash RUNTIME-ASCEND-300I-DUO/scripts/convert_om.sh RUNTIME/models/yolov8n.onnx RUNTIME-ASCEND-300I-DUO/models/yolov8n.om Ascend310P3 images 640 640
+sudo bash RUNTIME-ASCEND-300I-DUO/install_linux.sh install-runtime
+
+# Центральный WEB: Управление кластером → Серверные узлы → добавьте узел по SSH; платформа автоматически установит Agent и подключит его
+# Центральный WEB: Алгоритмические задачи → новая «Анализ видео в реальном времени (низкая задержка)» → runtime Ascend 300I DUO · DVPP + AscendCL
+#   → выберите OM для точной SoC → политика планирования «Указанный узел» и выберите узел 300I DUO → запуск
+# Потоки узла по умолчанию распределяются между device_id=0/1; оповещения и heartbeat задач передаются в центральный VIDEO по HTTP
+```
+
+**Бизнес-ценность**: Atlas 300I Duo объединяет два чипа `Ascend310P3` на одной карте, а этот runtime оставляет демультиплексирование, аппаратное декодирование DVPP, предобработку VPC и инференс AscendCL на карте. VIDEO по умолчанию распределяет потоки между `device_id=0/1`, чтобы оба чипа анализировали видео параллельно, а не простаивал один; исходное видео остаётся на площадке, а наверх передаются только результаты детекции, оповещения и heartbeat, что снижает нагрузку на исходящий канал, процессор и время реакции. Каждый поток работает в изолированном процессе с числом моделей `.om` до 16; `vdec_channel=auto` выбирает свободный канал VDEC, а `decoder=auto` при недоступности VDEC переходит на программное декодирование FFmpeg, сохраняя предобработку VPC DVPP и инференс AscendCL. `/health` возвращает `device_id`, `device_count`, `decode_ep` и счётчики кадров, `/metrics` — пропускную способность и ошибки, `/stop` поддерживает корректную остановку. На реальном блоке Atlas 300I DUO, предоставленном `core`, оба чипа декодировали и выполнили инференс по 984 кадра без ошибок декодирования и инференса, а preflight вернул `VDEC_OK` для обоих. Автономное и кластерное развёртывания используют один RUNTIME, модели OM и конфигурации, поэтому пилот можно расширить до многоузлового кластера без повторной адаптации.
 
 **Подключение локального VIDEO**
 
@@ -374,7 +722,17 @@ sudo EASYAIOT_RUNTIME_TARGET=ascend310b bash VIDEO/install_linux.sh install
 sudo EASYAIOT_RUNTIME_TARGET=ascend310p bash VIDEO/install_linux.sh install
 ```
 
-[RUNTIME-ASCEND-310B](RUNTIME-ASCEND-310B/README.md) · [RUNTIME-ASCEND-310P](RUNTIME-ASCEND-310P/README.md)
+**300V (общий `RUNTIME-ASCEND-310P`)**
+
+```bash
+sudo EASYAIOT_RUNTIME_TARGET=ascend300v bash VIDEO/install_linux.sh install
+```
+
+**300I DUO**
+
+```bash
+sudo EASYAIOT_RUNTIME_TARGET=ascend300iduo bash VIDEO/install_linux.sh install
+```
 
 ### 🚀 Периферийный AI-модуль NVIDIA GPU
 
@@ -389,7 +747,7 @@ sudo EASYAIOT_RUNTIME_TARGET=ascend310p bash VIDEO/install_linux.sh install
 
 ![Архитектура периферийного AI-модуля NVIDIA GPU](.image/nvidia/nvidia-architecture.png)
 
-Engine TensorRT необходимо собирать на целевом блоке под его GPU и версию TensorRT. Каждая камера получает отдельную задачу, а `model_path_1`, `model_path_2` подключают несколько engines к одному потоку. Команды NVIDIA для автономного и кластерного режимов собраны в матрице выше.
+Engine TensorRT необходимо собирать на целевом блоке под его GPU и версию TensorRT. Каждая камера получает отдельную задачу, а `model_path_1`, `model_path_2` подключают несколько engines к одному потоку. Команды автономного и кластерного развёртывания и бизнес-ценность для RTX 2080 Ti, RTX 4090 D и RTX 5060 Ti собраны в разделе edge выше.
 
 ### 🎛️ PANEL: установить и сдать в день прибытия — дежурство без ожидания удалённых разработчиков
 
@@ -597,7 +955,7 @@ Engine TensorRT необходимо собирать на целевом бло
 | **full** Полный (по умолч.) | <strong>AIoT full-stack «всё в одном»</strong> (корпоративный full-stack, отраслевой IoT full-stack хост, облачно-периферийная платформа) | ≥ 20 GB | <strong>IoT + видео + AI в одной коробке</strong>: управление устройствами, массовый доступ, интеллектуальный анализ, единое командование — полные возможности долгосрочно; включает <strong>кастомное суждение POST</strong> и внешний бизнес-поток | ~14 GB, полный функционал с запасом |
 
 <p style="font-size: 14px; line-height: 1.8; color: #444; margin: 12px 0 8px 0;">
-Команды автономного и кластерного развёртывания приведены в таблице оборудования выше и в разделах отдельных сред выполнения.
+Команды автономного и кластерного развёртывания приведены в разделе edge выше и в разделах отдельных сред выполнения.
 </p>
 
 <p style="font-size: 14px; line-height: 1.8; color: #444; margin: 16px 0 8px 0;">
@@ -877,8 +1235,6 @@ AI асинхронно выполняет экспорт и регистрир�
 
 ![Поставка моделей для разных чипов](.image/easyaiot-model-delivery-architecture.png)
 
-[Поддерживаемые цели и настройка инструментов](MODEL-CONVERTER/README.md)
-
 <a name="architecture-deployment"></a>
 
 ### 🏗️ Особенности архитектуры проекта
@@ -1083,7 +1439,7 @@ EasyAIoT включает основные модули WEB, APP, DEVICE, EDGE, 
 <tr>
 <td style="padding: 15px; border: 1px solid #e0e0e0; vertical-align: top;"><strong>Модуль MODEL-CONVERTER</strong></td>
 <td style="padding: 15px; border: 1px solid #e0e0e0; line-height: 1.8; color: #444;">
-  AI запускает отдельный набор инструментов для выбранной цели экспорта. Модуль поддерживает RK3588, BM1684, BM1688, Ascend 310B и 310P, NVIDIA и OpenVINO. VIDEO выбирает зарегистрированные веса для соответствующей среды выполнения на чипе.
+  AI запускает отдельный набор инструментов для выбранной цели экспорта. Модуль поддерживает RK3588, BM1684, BM1688, Ascend 310B, 310P, 300V и 300I DUO, NVIDIA и OpenVINO. VIDEO выбирает зарегистрированные веса для соответствующей среды выполнения на чипе.
 </td>
 </tr>
 <tr>
@@ -1287,7 +1643,7 @@ EasyAIoT — это проект с открытым исходным кодом
 
 Для поставки, дежурства и бизнес-операций: организовано по **цепочкам операций** (цель → предпосылки → шаги → критерии приёмки). Предполагается, что платформа уже развёрнута и доступна. (Содержание пока на упрощённом китайском.)
 
-- [Руководство по эксплуатации (оглавление)](.doc/操作手册/README.md) — Как читать, краткий контур и индекс
+- Руководство по эксплуатации (оглавление) — Как читать, краткий контур и индекс
 - [Обзор цепочек операций](.doc/操作手册/00-操作链总览.md) — Карта, меню, чек-лист PoC
 - [Вход и базовая подготовка](.doc/操作手册/01-登录与基础准备.md) — Учётные записи, оргструктура, права, уведомления
 - [Подключение видеоустройств](.doc/操作手册/02-视频设备接入.md) — ONVIF / NVR / GB28181 / RTC / DJI → просмотр и push
@@ -1674,13 +2030,17 @@ EasyAIoT — это проект с открытым исходным кодом
 </tr>
 <tr>
 <td style="padding: 15px; border: 1px solid #e0e0e0; font-weight: 600; color: #2c3e50; width: 32%; min-width: 9rem;"><nobr>core</nobr></td>
-<td style="padding: 15px; border: 1px solid #e0e0e0; color: #444; line-height: 1.8;">Предоставил команде EasyAIoT устройство NVIDIA Jetson AGX Orin для адаптации и проверки RUNTIME-NVIDIA на платформе Jetson. На этом устройстве команда проверила аппаратное декодирование NVDEC, предобработку в CUDA и инференс в TensorRT с точностью FP16. Два потока RTSP в разрешении 1080p, один в H.264 и один в H.265, поступали одновременно с частотой 30 кадров в секунду каждый. За 30 секунд система не зарегистрировала ни ошибок, ни потерь кадров в очередях. На видеокарте NVIDIA GeForce RTX 2080 Ti, которую также предоставил core, команда собрала движок YOLOv8n FP16 и проверила одновременную обработку двух потоков RTSP. За 25 секунд воспроизведения средняя скорость инференса составила 29,96 кадра в секунду для H.264 (1280×720) и 10 кадров в секунду для H.265 (640×480). Система не зарегистрировала ошибок или потерь кадров в очередях ни на одном из потоков. Локальный тестовый HTTP-сервер получил в общей сложности 25 оповещений и 19 сигналов активности.</td>
+<td style="padding: 15px; border: 1px solid #e0e0e0; color: #444; line-height: 1.8;">Предоставил команде EasyAIoT устройство NVIDIA Jetson AGX Orin для адаптации и проверки RUNTIME-NVIDIA на платформе Jetson. На этом устройстве команда проверила аппаратное декодирование NVDEC, предобработку в CUDA и инференс в TensorRT с точностью FP16. Два потока RTSP в разрешении 1080p, один в H.264 и один в H.265, поступали одновременно с частотой 30 кадров в секунду каждый. За 30 секунд система не зарегистрировала ни ошибок, ни потерь кадров в очередях. На видеокарте NVIDIA GeForce RTX 2080 Ti, которую также предоставил core, команда собрала движок YOLOv8n FP16 и проверила одновременную обработку двух потоков RTSP. За 25 секунд воспроизведения средняя скорость инференса составила 29,96 кадра в секунду для H.264 (1280×720) и 10 кадров в секунду для H.265 (640×480). Система не зарегистрировала ошибок или потерь кадров в очередях ни на одном из потоков. Локальный тестовый HTTP-сервер получил в общей сложности 25 оповещений и 19 сигналов активности. Также предоставил команде EasyAIoT устройство Atlas 300V (Phytium D2000, Kylin V10 ARM64, SoC Ascend310P3), чтобы проверить на реальном оборудовании совместную поддержку Atlas 300V в RUNTIME-ASCEND-310P. Команда собрала runtime и выполнила контрактные тесты, преобразовала YOLOv8n в модель OM с помощью ATC и проверила на устройстве аппаратное декодирование DVPP VDEC, инференс AscendCL, работу сервиса systemd и конечную точку /health. Проверочный тест декодировал и обработал 984 кадра без ошибок декодирования и инференса, а preflight вернул VDEC_OK. Также предоставил устройство RK3576 Edge AI (HZ-RK3576B38-CM, Rockchip RK3576), что позволило команде реализовать и проверить независимый модуль RUNTIME-RK3576 на реальном оборудовании. Команда проверила аппаратное декодирование MPP, предобработку RGA и инференс INT8 на двух ядрах RKNPU с двумя одновременными потоками RTSP примерно по 15 кадров в секунду каждый: ошибок инференса NPU и потерь кадров в очередях не было. Бенчмарк YOLOv8n INT8 достиг 93,90 кадра в секунду на двух ядрах NPU. Также предоставил команде EasyAIoT устройство Atlas 300I Duo (Hygon 3350, Kylin V10 x86, два чипа Ascend310P3), чтобы собрать и проверить автономный модуль RUNTIME-ASCEND-300I-DUO на реальном оборудовании. Команда собрала runtime и выполнила контрактные тесты, преобразовала YOLOv8n в модель OM с помощью ATC и проверила аппаратное декодирование DVPP VDEC, инференс AscendCL, одновременную работу обоих чипов, резервное программное декодирование через FFmpeg, конечные точки /health и /stop. В ходе проверки на двух чипах каждый чип декодировал и обработал 984 кадра без ошибок декодирования и инференса, а preflight вернул VDEC_OK для обоих чипов.</td>
+</tr>
+<tr style="background-color: #f8f9fa;">
+<td style="padding: 15px; border: 1px solid #e0e0e0; font-weight: 600; color: #2c3e50; width: 32%; min-width: 9rem;"><nobr>智能化弱电-叶生</nobr></td>
+<td style="padding: 15px; border: 1px solid #e0e0e0; color: #444; line-height: 1.8;">Внёс вклад в развитие EasyAIoT в направлении вычислительной платформы RK3568, безвозмездно предоставив вычислительный блок RK3568 для проверки автономного модуля RUNTIME-RK3568 на реальном оборудовании. На этом устройстве команда адаптировала RKNN Runtime 2.3.2 к одноядерному RKNPU и прошла полную цепочку аппаратного декодирования MPP → предварительной обработки RGA → инференса RKNN INT8, а также проверила работу двух потоков RTSP 640×360 при 15 кадрах/с под управлением systemd и контроль состояния: каждый поток стабильно работал на уровне около 15 кадров/с, ошибок инференса NPU не было, а бенчмарк YOLOv8n INT8 достиг 24,8 кадра/с при цели 10 кадров/с. Это устройство обеспечило ключевую аппаратную поддержку для сквозного развёртывания, оценки производительности и проверки автономного runtime RK3568, дав проекту воспроизводимый и готовый к внедрению цикл проверки на реальном оборудовании на отечественной периферийной вычислительной платформе среднего уровня и существенно укрепив линейку edge-решений.</td>
 </tr>
 </tbody>
 </table>
 
 <p style="font-size: 14px; line-height: 1.8; color: #2c3e50; font-weight: 500; margin: 20px 0; padding: 15px; background-color: #e8f4f8; border-left: 4px solid #3498db; border-radius: 4px;">
-<strong>Особая благодарность</strong>: Перечисленные участники способствовали развитию EasyAIoT в разных направлениях — документация и сценарии кроссплатформенного развёртывания, закладка основ и исследование цепочки однокнопочного развёртывания на macOS, видеовозможности по национальному стандарту и интеграционное тестирование с ИИ, многокарточное обучение и возобновление с контрольной точки, прямое обнаружение многобрендовых камер и массовое подключение, пространственная визуализация Tianditu, развёртывание и планирование гетерогенных стриминговых кластеров, алгоритм распознавания номеров и полная реализация кода, сквозная интеграция EasyAIoT-Edge на периферии, организация кампусного сообщества разработчиков и экосистема молодёжного сотрудничества, замкнутый контур IoT-устройств и интеграция воздушного обзора DJI, доступ Modbus-TCP / Modbus-RTU / OPC UA к промышленным протоколам, замкнутый контур прямого подключения камер от обнаружения до входа/синхронизации/конфигурации/многобрендовой выдачи потока, концепция drag-and-drop панели (Board) с прямой интеграцией текущих/исторических значений IoT-точек, прогноз float-данных датчиков с пороговыми оповещениями и отображение рабочего состояния связанных подустройств центральных устройств на одном экране, а также иллюстрированные материалы о платформе AI-анализа видеонаблюдения, периферийный доступ камер с аффинитетом алгоритмических узлов, исправление изоляции многозадачного/многомодельного вывода на одной камере и многоуровневое хранение записей на периферии с единым воспроизведением событий, тестирование на реальном оборудовании RK3588 и обратная связь по проблемам, способствовавшие сквозному внедрению на реальном устройстве, тестирование на реальном оборудовании BM1684 и проверка внедрения в бизнес-сценариях, ключевая аппаратная поддержка — предоставленный реальный сервер BM1688 и содействие сквозной проверке внедрения, развёртывание на реальном оборудовании и сквозная проверка Ascend 310B/310B1, реальные среды Ascend 310B и проверка улучшений стабильности, вычислительный блок RK3588 для решения edge box, видеокарты RTX 5060 Ti и RTX 4090 D для сквозной проверки RUNTIME-NVIDIA на реальном оборудовании, а также устройство Jetson AGX Orin и видеокарту RTX 2080 Ti, которые предоставил core для проверки декодирования и инференса на двух одновременных видеопотоках, и устройство Ascend 310B4, которое предоставил simon, с его несколькими коммитами по адаптации и проверке 310B4. Их профессионализм и самоотверженная преданность достойны нашего изучения и уважения. Ещё раз выражаем нашу самую искреннюю благодарность этим выдающимся участникам! 🙏
+<strong>Особая благодарность</strong>: Перечисленные участники способствовали развитию EasyAIoT в разных направлениях — документация и сценарии кроссплатформенного развёртывания, закладка основ и исследование цепочки однокнопочного развёртывания на macOS, видеовозможности по национальному стандарту и интеграционное тестирование с ИИ, многокарточное обучение и возобновление с контрольной точки, прямое обнаружение многобрендовых камер и массовое подключение, пространственная визуализация Tianditu, развёртывание и планирование гетерогенных стриминговых кластеров, алгоритм распознавания номеров и полная реализация кода, сквозная интеграция EasyAIoT-Edge на периферии, организация кампусного сообщества разработчиков и экосистема молодёжного сотрудничества, замкнутый контур IoT-устройств и интеграция воздушного обзора DJI, доступ Modbus-TCP / Modbus-RTU / OPC UA к промышленным протоколам, замкнутый контур прямого подключения камер от обнаружения до входа/синхронизации/конфигурации/многобрендовой выдачи потока, концепция drag-and-drop панели (Board) с прямой интеграцией текущих/исторических значений IoT-точек, прогноз float-данных датчиков с пороговыми оповещениями и отображение рабочего состояния связанных подустройств центральных устройств на одном экране, а также иллюстрированные материалы о платформе AI-анализа видеонаблюдения, периферийный доступ камер с аффинитетом алгоритмических узлов, исправление изоляции многозадачного/многомодельного вывода на одной камере и многоуровневое хранение записей на периферии с единым воспроизведением событий, тестирование на реальном оборудовании RK3588 и обратная связь по проблемам, способствовавшие сквозному внедрению на реальном устройстве, тестирование на реальном оборудовании BM1684 и проверка внедрения в бизнес-сценариях, ключевая аппаратная поддержка — предоставленный реальный сервер BM1688 и содействие сквозной проверке внедрения, развёртывание на реальном оборудовании и сквозная проверка Ascend 310B/310B1, реальные среды Ascend 310B и проверка улучшений стабильности, вычислительный блок RK3588 для решения edge box, видеокарты RTX 5060 Ti и RTX 4090 D для сквозной проверки RUNTIME-NVIDIA на реальном оборудовании, а также устройство Jetson AGX Orin и видеокарту RTX 2080 Ti, которые предоставил core для проверки декодирования и инференса на двух одновременных видеопотоках, устройство Atlas 300V (Phytium D2000, Kylin V10 ARM64, Ascend310P3), предоставленное core для проверки на реальном оборудовании совместного runtime Ascend 310P / Atlas 300V, устройство RK3576 Edge AI, предоставленное core для проверки независимого модуля RUNTIME-RK3576 на реальном оборудовании, устройство Atlas 300I Duo (Hygon 3350, Kylin V10 x86, два чипа Ascend310P3), предоставленное core для сквозной проверки RUNTIME-ASCEND-300I-DUO на реальном оборудовании, включая одновременную работу двух чипов, и устройство Ascend 310B4, которое предоставил simon, с его несколькими коммитами по адаптации и проверке 310B4, а также периферийный вычислительный блок RK3568, предоставленный 智能化弱电-叶生 и обеспечивший проверку на реальном оборудовании автономного runtime RUNTIME-RK3568 с двумя одновременными видеопотоками. Их профессионализм и самоотверженная преданность достойны нашего изучения и уважения. Ещё раз выражаем нашу самую искреннюю благодарность этим выдающимся участникам! 🙏
 </p>
 
 ## 💝 Хранители open source
