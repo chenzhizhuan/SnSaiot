@@ -1121,7 +1121,7 @@ b1ff9e5a-7a0c-42d0-a27b-645291eb03e3	3	xxxxx@163.com	2023-07-26 14:37:51.775	1	0
 --
 
 COPY public.t_preview_user_group (id, msg_type, user_group_name, preview_user_id, create_time, tenant_id, deleted) FROM stdin;
-43785cb5-c36a-429c-824b-fc32ee7a3df5	3	EasyAIoT测试分组	b1ff9e5a-7a0c-42d0-a27b-645291eb03e3	2025-12-10 14:22:45.3	0	0
+43785cb5-c36a-429c-824b-fc32ee7a3df5	3	数脑思 Ai+IoT测试分组	b1ff9e5a-7a0c-42d0-a27b-645291eb03e3	2025-12-10 14:22:45.3	0	0
 \.
 
 

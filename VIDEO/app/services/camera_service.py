@@ -1176,9 +1176,9 @@ def register_camera_by_onvif(
     
     # 如果ONVIF获取的信息中manufacturer或model为空，使用专业的默认值
     if not manufacturer:
-        manufacturer = 'EasyAIoT'
+        manufacturer = '数脑思 Ai+IoT'
     if not model:
-        model = 'Camera-EasyAIoT'
+        model = 'Camera-SnS'
     
     # 生成RTMP和HTTP播放地址，以及AI流地址
     source = camera_info.get('source', '')
@@ -1336,9 +1336,9 @@ def register_camera(register_info: dict) -> str:
         
         # 如果manufacturer或model为空，使用默认值
         if not manufacturer or not manufacturer.strip():
-            manufacturer = 'EasyAIoT'
+            manufacturer = '数脑思 Ai+IoT'
         if not model or not model.strip():
-            model = 'Camera-EasyAIoT'
+            model = 'Camera-SnS'
         
         # 生成RTMP和HTTP播放地址，以及AI流地址
         if source.strip().lower().startswith('gb28181://'):
@@ -1623,9 +1623,9 @@ def update_camera(id: str, update_info: dict):
                 v = v.strip()
                 if not v:
                     if k == 'manufacturer':
-                        v = 'EasyAIoT'
+                        v = '数脑思 Ai+IoT'
                     else:
-                        v = 'Camera-EasyAIoT'
+                        v = 'Camera-SnS'
             # 对于port字段，确保转换为整数类型
             elif k == 'port':
                 try:
@@ -1660,7 +1660,7 @@ def update_camera(id: str, update_info: dict):
             if hasattr(camera, k):
                 setattr(camera, k, v)
         if not camera.manufacturer or not camera.manufacturer.strip():
-            camera.manufacturer = 'EasyAIoT'
+            camera.manufacturer = '数脑思 Ai+IoT'
         if not camera.model or not camera.model.strip():
             camera.model = 'NVR-Channel'
         try:
@@ -1753,9 +1753,9 @@ def update_camera(id: str, update_info: dict):
     
     # 确保manufacturer和model不为空（更新后最终验证，如果为空则使用默认值）
     if not camera.manufacturer or not camera.manufacturer.strip():
-        camera.manufacturer = 'EasyAIoT'
+        camera.manufacturer = '数脑思 Ai+IoT'
     if not camera.model or not camera.model.strip():
-        camera.model = 'Camera-EasyAIoT'
+        camera.model = 'Camera-SnS'
     
     # 强制更新监控状态为在线（编辑后确保设备显示为在线）
     # 判断是否是自定义摄像头或RTMP设备

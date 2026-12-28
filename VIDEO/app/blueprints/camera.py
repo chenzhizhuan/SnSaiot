@@ -834,10 +834,10 @@ def register_device():
             manufacturer = data.get('manufacturer', '').strip() if data.get('manufacturer') else ''
             model = data.get('model', '').strip() if data.get('model') else ''
             if not manufacturer:
-                manufacturer = 'EasyAIoT'
+                manufacturer = '数脑思 Ai+IoT'
                 data['manufacturer'] = manufacturer
             if not model:
-                model = 'Camera-EasyAIoT'
+                model = 'Camera-SnS'
                 data['model'] = model
         
         device_id = register_camera(data)
@@ -1120,11 +1120,11 @@ def update_device(device_id):
         if 'manufacturer' in data:
             manufacturer = data.get('manufacturer', '').strip() if data.get('manufacturer') else ''
             if not manufacturer:
-                data['manufacturer'] = 'EasyAIoT'
+                data['manufacturer'] = '数脑思 Ai+IoT'
         if 'model' in data:
             model = data.get('model', '').strip() if data.get('model') else ''
             if not model:
-                data['model'] = 'Camera-EasyAIoT'
+                data['model'] = 'Camera-SnS'
         
         if 'ingress_node_id' in data:
             raw_node_id = data.get('ingress_node_id')

@@ -1,6 +1,6 @@
 [Desktop Entry]
-Name=EasyAIoT Panel
-Comment=EasyAIoT platform ops console (PANEL)
+Name=SnS Ai+IoT Panel
+Comment=SnS Ai+IoT platform ops console (PANEL)
 Exec=/opt/easyaiot-panel/bin/open-panel.sh
 Terminal=false
 Type=Application
