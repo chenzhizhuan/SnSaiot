@@ -604,7 +604,7 @@ def spa(path: str):
     STATIC_DIR, HAS_UI = static_dir, has_ui
     if not has_ui:
         return _ok({
-            'name': 'EasyAIoT PANEL',
+            'name': 'SnS Ai+IoT PANEL',
             'version': '0.1.0',
             'ui': False,
             'staticDir': static_dir,
@@ -620,7 +620,7 @@ def spa(path: str):
         if not os.path.isfile(_ui_index_path(static_dir)):
             HAS_UI = False
             return _ok({
-                'name': 'EasyAIoT PANEL',
+                'name': 'SnS Ai+IoT PANEL',
                 'version': '0.1.0',
                 'ui': False,
                 'staticDir': static_dir,

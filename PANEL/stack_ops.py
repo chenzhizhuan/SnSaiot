@@ -614,7 +614,7 @@ class StackOps:
         if plat.get('deploySupported') and not script_exists:
             message = script_missing_msg or (
                 f'未找到部署脚本：{script_path or self.install_script}。'
-                '请确认已挂载 EasyAIoT 仓库根目录 / 安装包内置 runtime，'
+                '请确认已挂载 数脑思 Ai+IoT 仓库根目录 / 安装包内置 runtime，'
                 '或设置正确的 INSTALL_SCRIPT / EASYAIOT_ROOT。'
             )
             hint = f'缺少 {script_name} 时无法执行部署操作。'

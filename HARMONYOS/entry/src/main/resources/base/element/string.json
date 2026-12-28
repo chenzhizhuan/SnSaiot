@@ -2,15 +2,15 @@
   "string": [
     {
       "name": "module_desc",
-      "value": "EasyAIoT 主模块（ArkWeb 壳）"
+      "value": "数脑思 Ai+IoT 主模块（ArkWeb 壳）"
     },
     {
       "name": "ability_desc",
-      "value": "EasyAIoT 主入口"
+      "value": "数脑思 Ai+IoT 主入口"
     },
     {
       "name": "EntryAbility_label",
-      "value": "EasyAIoT"
+      "value": "数脑思 Ai+IoT"
     }
   ]
 }
