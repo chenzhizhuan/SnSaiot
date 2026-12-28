@@ -2,7 +2,7 @@
   <div ref="startTabRef" class="start-tab">
     <div class="start-content" :style="contentStyle">
       <!-- Branding -->
-      <div class="start-brand" v-show="!searchQuery.trim()">SnS Ai+IoT Terminal</div>
+      <div class="start-brand" v-show="!searchQuery.trim()">ZY Ai+IoT Terminal</div>
 
       <!-- Search row -->
     <div class="start-search-row">

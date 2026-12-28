@@ -1,6 +1,6 @@
 /**
- * 数脑思 Ai+IoT Node-RED settings
- * - 页面标题：数脑思 Ai+IoT
+ * 智屿 Ai+IoT Node-RED settings
+ * - 页面标题：智屿 Ai+IoT
  * - 内置 4 条演示规则链只读保护（禁止 PUT/DELETE，POST /flows 时强制回填锁定副本）
  *
  * 由 docker-compose 挂载到容器 /data/settings.js
@@ -79,7 +79,7 @@ function demoGuardMiddleware(req, res, next) {
         if (isDemoTabId(id) || DEMO_LABELS.has(id)) {
             res.status(403).json({
                 error: 'forbidden',
-                message: '数脑思 Ai+IoT 演示规则链为只读，禁止修改或删除',
+                message: '智屿 Ai+IoT 演示规则链为只读，禁止修改或删除',
                 id: id,
             });
             return;
@@ -110,14 +110,14 @@ module.exports = {
     /** 静态资源：演示只读脚本 */
     httpStatic: path.join(__dirname, 'public'),
 
-    /** 页面 / 顶栏标题改为 数脑思 Ai+IoT */
+    /** 页面 / 顶栏标题改为 智屿 Ai+IoT */
     editorTheme: {
         page: {
-            title: '数脑思 Ai+IoT',
+            title: '智屿 Ai+IoT',
             scripts: ['/easyaiot-demo-guard.js'],
         },
         header: {
-            title: '数脑思 Ai+IoT',
+            title: '智屿 Ai+IoT',
         },
         tours: false,
         projects: {

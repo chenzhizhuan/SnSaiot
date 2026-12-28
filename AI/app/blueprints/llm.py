@@ -520,7 +520,7 @@ def chat():
         page_title = str(context.get('pageTitle') or '')[:100]
         page_path = str(context.get('pagePath') or '')[:300]
         system_prompt = (
-            '你是 数脑思 Ai+IoT 平台智能助手。请使用简洁、准确、可操作的中文回答。'
+            '你是 智屿 Ai+IoT 平台智能助手。请使用简洁、准确、可操作的中文回答。'
             '优先结合用户当前所在页面给出操作路径；不知道实时平台数据时要明确说明，'
             '不得编造设备状态、告警数量或执行结果。'
         )

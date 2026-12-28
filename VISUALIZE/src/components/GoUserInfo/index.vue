@@ -61,7 +61,7 @@ const renderUserInfo = () => {
       }),
       h('div', null, [
         h('div', null, [
-          h(NText, { depth: 2 }, { default: () => '数脑思 Ai+IoT' })
+          h(NText, { depth: 2 }, { default: () => '智屿 Ai+IoT' })
         ])
       ])
     ]

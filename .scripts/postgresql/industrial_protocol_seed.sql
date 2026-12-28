@@ -1,4 +1,4 @@
--- 数脑思 Ai+IoT 工业协议演示种子（Modbus TCP / RTU / OPC UA）
+-- 智屿 Ai+IoT 工业协议演示种子（Modbus TCP / RTU / OPC UA）
 -- 供 .scripts/industrial-demo/start_industrial_demo.sh 在 install/update 后写入/刷新。
 -- 幂等：按固定 id UPSERT；随后脚本会把 host/endpoint/serialPort 改成当前可达地址。
 -- 目标库：iot-device20
@@ -15,17 +15,17 @@ INSERT INTO public.product (
   public_key, private_key
 ) VALUES
   (910001, 'demo', NULL, 'Modbus TCP 演示产品', 'IND_MODBUS_TCP_DEMO',
-   'COMMON', 'demo', '数脑思 Ai+IoT', 'modbus-tcp', 'BINARY',
+   'COMMON', 'demo', '智屿 Ai+IoT', 'modbus-tcp', 'BINARY',
    'COMMON', 'MODBUS_TCP', '0', 'industrial demo', 'admin', CURRENT_TIMESTAMP,
    'admin', CURRENT_TIMESTAMP, NULL, NULL, NULL, NULL,
    NULL, 0, NULL, NULL, 1, NULL, NULL),
   (910002, 'demo', NULL, 'Modbus RTU 演示产品', 'IND_MODBUS_RTU_DEMO',
-   'COMMON', 'demo', '数脑思 Ai+IoT', 'modbus-rtu', 'BINARY',
+   'COMMON', 'demo', '智屿 Ai+IoT', 'modbus-rtu', 'BINARY',
    'COMMON', 'MODBUS_RTU', '0', 'industrial demo', 'admin', CURRENT_TIMESTAMP,
    'admin', CURRENT_TIMESTAMP, NULL, NULL, NULL, NULL,
    NULL, 0, NULL, NULL, 1, NULL, NULL),
   (910003, 'demo', NULL, 'OPC UA 演示产品', 'IND_OPCUA_DEMO',
-   'COMMON', 'demo', '数脑思 Ai+IoT', 'opcua', 'BINARY',
+   'COMMON', 'demo', '智屿 Ai+IoT', 'opcua', 'BINARY',
    'COMMON', 'OPCUA', '0', 'industrial demo', 'admin', CURRENT_TIMESTAMP,
    'admin', CURRENT_TIMESTAMP, NULL, NULL, NULL, NULL,
    NULL, 0, NULL, NULL, 1, NULL, NULL)
@@ -113,12 +113,12 @@ INSERT INTO public.product (
   public_key, private_key
 ) VALUES
   (910004, 'demo', NULL, '智能安防演示产品', 'SECURITY_DEMO',
-   'COMMON', 'demo', '数脑思 Ai+IoT', 'security-gw', 'JSON',
+   'COMMON', 'demo', '智屿 Ai+IoT', 'security-gw', 'JSON',
    'COMMON', 'GB28181', '0', '智能安防演示产品（摄像头/布防/警笛），演示 APP 面板摄像头组件', 'admin', CURRENT_TIMESTAMP,
    'admin', CURRENT_TIMESTAMP, NULL, NULL, NULL, NULL,
    NULL, 0, NULL, NULL, 1, NULL, NULL),
   (910005, 'demo', NULL, '环境监测演示产品', 'ENV_MONITOR_DEMO',
-   'COMMON', 'demo', '数脑思 Ai+IoT', 'env-station', 'JSON',
+   'COMMON', 'demo', '智屿 Ai+IoT', 'env-station', 'JSON',
    'COMMON', 'MQTT', '0', '环境监测演示产品（温度/湿度/PM2.5/CO2），演示 APP 面板折线图与仪表盘组件', 'admin', CURRENT_TIMESTAMP,
    'admin', CURRENT_TIMESTAMP, NULL, NULL, NULL, NULL,
    NULL, 0, NULL, NULL, 1, NULL, NULL)

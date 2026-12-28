@@ -6,7 +6,7 @@ import designColor from './designColor.json'
 export const lang = LangEnum.ZH
 
 // 水印文字
-export const watermarkText = "数脑思 Ai+IoT"
+export const watermarkText = "智屿 Ai+IoT"
 
 // 分组名称
 export const groupTitle = "分组"

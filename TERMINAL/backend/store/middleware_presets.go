@@ -11,7 +11,7 @@ import (
 	"easyaiot/terminal/backend/session"
 )
 
-// Built-in "SnS Ai+IoT Middleware" quick-access presets: one connection-group
+// Built-in "ZY Ai+IoT Middleware" quick-access presets: one connection-group
 // seeded into the connection store on first run so a fresh install can reach
 // every middleware the EasyAIoT platform ships (databases, cache, S3, Docker,
 // dashboards) with a double-click. Entries are ordinary connections with
@@ -136,11 +136,11 @@ func EnsureMiddlewarePresets(dataDir string, cs *ConnectionStore, uiLang string)
 func middlewareGroupName(lang string) string {
 	switch lang {
 	case "zh-CN":
-		return "数脑思 Ai+IoT 中间件"
+		return "智屿 Ai+IoT 中间件"
 	case "zh-TW":
-		return "数脑思 Ai+IoT 中間件"
+		return "智屿 Ai+IoT 中間件"
 	default:
-		return "SnS Ai+IoT Middleware"
+		return "ZY Ai+IoT Middleware"
 	}
 }
 
@@ -206,20 +206,20 @@ func preset(id, name, remark, typ, host string, port int, mutate func(*session.C
 func MiddlewarePresets() []session.ConnectionConfig {
 	return []session.ConnectionConfig{
 		// ── In-app interactive clients ──
-		preset("postgres", "PostgreSQL", "数脑思 Ai+IoT 主业务 PostgreSQL · 一条连接浏览全部库（iot-device20 / iot-node20 / iot-visualize20 / iot-flow20 / iot-message20 / iot-gb2818120 / iot-ai20 / iot-video20 / iot-transform20 / ruoyi-vue-pro20），默认打开 iot-device20",
+		preset("postgres", "PostgreSQL", "智屿 Ai+IoT 主业务 PostgreSQL · 一条连接浏览全部库（iot-device20 / iot-node20 / iot-visualize20 / iot-flow20 / iot-message20 / iot-gb2818120 / iot-ai20 / iot-video20 / iot-transform20 / ruoyi-vue-pro20），默认打开 iot-device20",
 			"database", middlewareHost("POSTGRES"), 5432, func(c *session.ConnectionConfig) {
 				c.User = "postgres"
 				c.Password = "iot45722414822"
 				c.DBType = "postgres"
 				c.DBName = "iot-device20"
 			}),
-		preset("mysql", "MySQL", "数脑思 Ai+IoT 辅助 MySQL（.scripts/mysql）",
+		preset("mysql", "MySQL", "智屿 Ai+IoT 辅助 MySQL（.scripts/mysql）",
 			"database", middlewareHost("MYSQL"), 3306, func(c *session.ConnectionConfig) {
 				c.User = "root"
 				c.Password = "iot45722414822"
 				c.DBType = "mysql"
 			}),
-		preset("redis", "Redis", "数脑思 Ai+IoT 缓存 / 会话 · db0",
+		preset("redis", "Redis", "智屿 Ai+IoT 缓存 / 会话 · db0",
 			"redis", middlewareHost("REDIS"), 6379, func(c *session.ConnectionConfig) {
 				c.Password = "basiclab@iot975248395"
 			}),

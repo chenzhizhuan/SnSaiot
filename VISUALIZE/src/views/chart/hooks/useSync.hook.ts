@@ -237,7 +237,7 @@ export const useSync = () => {
         return
       }
       if (project.projectName) {
-        document.title = `${project.projectName} - 数脑思 Ai+IoT`
+        document.title = `${project.projectName} - 智屿 Ai+IoT`
       }
       if (project.content) {
         const content =

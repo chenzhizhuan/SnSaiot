@@ -90,7 +90,7 @@ class GateHandler(BaseHTTPRequestHandler):
         body = (
             "<!doctype html><meta charset=utf-8>"
             "<title>请使用 IDEA 门户</title>"
-            f"<p>HARNESS 需在 数脑思 Ai+IoT IDEA 门户中打开。</p>"
+            f"<p>HARNESS 需在 智屿 Ai+IoT IDEA 门户中打开。</p>"
             f"<p><a href=\"{loc}\">前往 AI 助手</a></p>"
         ).encode("utf-8")
         self.send_response(302)
