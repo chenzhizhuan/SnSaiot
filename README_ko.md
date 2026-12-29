@@ -63,7 +63,7 @@ EasyAIoT는 통합 데이터·이벤트 기반 위에서 현장 장치, 엣지 �
 </p>
 
 <p style="font-size: 15px; line-height: 1.8; color: #333; margin: 15px 0;">
-플랫폼은 <strong>WEB, APP, DEVICE, EDGE, SENTINEL, VIDEO, RTC, AI, MODEL-CONVERTER, RUNTIME, POST, VISUALIZE, TWIN, TRANSFORM, PANEL, IDEA, HARNESS, SITE, TERMINAL</strong> 등 핵심 모듈로 구성되며, <strong>COMPILE</strong>이 다중 플랫폼 패키징·납품을 담당합니다(Ubuntu / CentOS·RHEL <strong>7–9</strong>(x86 + <strong>CentOS ARM</strong>, el7/el8/el9 패키지) / <strong>Kylin (麒麟) / openEuler (欧拉)</strong> / Windows / macOS / ARM 포함). 역량 측면에서 GB28181 / ONVIF 다중 프로토콜 카메라 접속, <strong>RTC 소비자급 카메라 P2P 브리지</strong>(go2rtc 기반, <strong>Tapo, Tuya, Ring, Nest, Xiaomi, Wyze, DoorBird, GoPro, Roborock</strong> 9대 브랜드 지원 — 매장 Tapo 보완, Tuya 화이트라벨, 해외 Ring/Nest 초인종, Xiaomi 재활용, Wyze 저비용 확장, DoorBird 대화, GoPro 기동 시점, Roborock 청소기 카메라 — Web 원클릭 접속으로 통합 영상·AI 판정), <strong>DJI 도크·드론 공중 시점 접속</strong>, 실시간 / 스냅샷 / 순찰 알고리즘 작업, <strong>RUNTIME 네이티브 고속 실행 계층</strong>(컴파일 바이너리가 풀링·디코딩·YOLO 추론·박스 푸시·다중 원본 전달을 담당 — 인터프리터 경로 대비 CPU/메모리 더 낮고 지연 더 안정; 단일 바이너리가 실시간 / 스냅샷 / 순찰 / 전달을 커버), YOLO 객체 검출과 SAM 제로샷 자동 라벨링, 얼굴/번호판 인식, <strong>POST 맞춤 판정</strong>(검출 후 현장 규칙으로 필터·복합 판단 후 경보, 규칙 변경에 재학습 불필요), 연합 연산 클러스터 스케줄링, <strong>SENTINEL 클러스터 노드 센티널</strong>(업무별로 노드 준비도와 스케줄 가능 역량을 지속적으로 파악하고, 결손 시 환경 보완을 요청하며, 실제 역량에 따라 작업을 배정), 그리고 <strong>무한 연합 엣지 클러스터 모드</strong>(일반 개발보드도 즉시 사용, 현장 지능의 로컬 의사결정, 경보·증거 자동 클라우드 집약, 업무에 따른 연산 확장)와 MQTT / TCP / HTTP / Modbus-TCP / Modbus-RTU / OPC UA IoT 장치 수명주기 관리와 <strong>EDGE C# 엣지 수집 런타임</strong>이 현장에서 Modbus RTU/TCP, OPC UA 등 산업 프로토콜 수집, 로컬 스케줄링, MQTT 클라우드-엣지 연동을 플러그인형 수집기로 담당하며, <strong>시각화 대형 화면과 Web SCADA 구성</strong>으로 장치 데이터를 지휘 상황으로 펼치고 공정 화면에 되돌리며; 신규 <strong>POST 맞춤 판정 서비스</strong>로 검출 결과를 현장에 맞는 업무 이벤트로 단련하고—오경보 감소·규칙 구성·상선 전 시운전; 함께 <strong>TRANSFORM 다방향 데이터 흐름 엔진</strong>으로 플랫폼 측 업무 이벤트를 MES / ERP / CRM / WMS 등 외부 시스템에 계약대로 전달해 다자 연동을 구성·추적·재사용 가능하게 하고; 동반 <strong>PANEL 납품·당직 진입점</strong>으로 일체기가 도착한 당일 설치·인수가 가능하고, 당직·장애 대응이 매번 개발자 원격 명령을 기다리지 않게 하며; <strong>SITE 공식 웹사이트</strong>로 제품 가치·4단계 하드웨어 선택·설치 패키지 진입점을 제시해 방문자가 먼저 이해한 뒤 다운로드하고 배포하도록 하며; <strong>IDEA 커뮤니티 온라인 IDE</strong>로 기여자가 브라우저에서 전체 저장소를 열고 GitHub Copilot으로 공동 창작하며, 변경분을 로컬에 배포하고 PR을 제출할 수 있게 해 오픈소스 협업을 「먼저 환경 구성」에서 「열고 바로 수정」으로 바꿉니다. 여기에 더해 <strong>TERMINAL 터미널 모듈</strong>(오픈소스 uniTerm을 통합·개명)이 SSH / RDP / VNC / SFTP / 데이터베이스 / Kubernetes 등 30여 개 프로토콜을 아우르는 올인원 터미널이자 원격 운영 진입점을 제공합니다. 경험 측면에서는 Web 콘솔과 모바일 App / 미니프로그램 능력이 정렬되어 지휘 센터와 현장 순찰이 동일한 업무 논리로 언제 어디서나 처리합니다. 여기에 더해 새로운 <strong>ANDROID / IOS / HARMONYOS 셸 패키징 엔지니어링</strong>이 이 모바일 경험을 APK / IPA / HAP 설치 패키지 형태로 주류 휴대폰 OS에 전달합니다. 하나의 프런트엔드, 원클릭 빌드, 통합 버전 관리.
+플랫폼은 <strong>WEB, APP, DEVICE, EDGE, SENTINEL, VIDEO, RTC, AI, MODEL-CONVERTER, RUNTIME, POST, VISUALIZE, TWIN, TRANSFORM, PANEL, IDEA, HARNESS, SITE, TERMINAL</strong> 등 핵심 모듈로 구성되며, <strong>COMPILE</strong>이 다중 플랫폼 패키징·납품을 담당합니다(Ubuntu / CentOS·RHEL <strong>7–9</strong>(x86 + <strong>CentOS ARM</strong>, el7/el8/el9 패키지) / <strong>Kylin (麒麟) / openEuler (欧拉)</strong> / Windows / macOS / ARM 포함). 역량 측면에서 GB28181 / ONVIF 다중 프로토콜 카메라 접속, <strong>RTC 소비자급 카메라 P2P 브리지</strong>(go2rtc 기반, <strong>Tapo, Tuya, Ring, Nest, Xiaomi, Wyze, DoorBird, GoPro, Roborock</strong> 9대 브랜드 지원 — 매장 Tapo 보완, Tuya 화이트라벨, 해외 Ring/Nest 초인종, Xiaomi 재활용, Wyze 저비용 확장, DoorBird 대화, GoPro 기동 시점, Roborock 청소기 카메라 — Web 원클릭 접속으로 통합 영상·AI 판정), <strong>DJI 도크·드론 공중 시점 접속</strong>, 실시간 / 스냅샷 / 순찰 알고리즘 작업, <strong>RUNTIME 네이티브 고속 실행 계층</strong>(컴파일 바이너리가 풀링·디코딩·YOLO 추론·박스 푸시·다중 원본 전달을 담당 — 인터프리터 경로 대비 CPU/메모리 더 낮고 지연 더 안정, 범용 RUNTIME은 실시간 / 스냅샷 / 순찰 / 전달을 지원), YOLO 객체 검출과 SAM 제로샷 자동 라벨링, 얼굴/번호판 인식, <strong>POST 맞춤 판정</strong>(검출 후 현장 규칙으로 필터·복합 판단 후 경보, 규칙 변경에 재학습 불필요), 연합 연산 클러스터 스케줄링, <strong>SENTINEL 클러스터 노드 센티널</strong>(업무별로 노드 준비도와 스케줄 가능 역량을 지속적으로 파악하고, 결손 시 환경 보완을 요청하며, 실제 역량에 따라 작업을 배정), 그리고 <strong>무한 연합 엣지 클러스터 모드</strong>(일반 개발보드도 즉시 사용, 현장 지능의 로컬 의사결정, 경보·증거 자동 클라우드 집약, 업무에 따른 연산 확장)와 MQTT / TCP / HTTP / Modbus-TCP / Modbus-RTU / OPC UA IoT 장치 수명주기 관리와 <strong>EDGE C# 엣지 수집 런타임</strong>이 현장에서 Modbus RTU/TCP, OPC UA 등 산업 프로토콜 수집, 로컬 스케줄링, MQTT 클라우드-엣지 연동을 플러그인형 수집기로 담당하며, <strong>시각화 대형 화면과 Web SCADA 구성</strong>으로 장치 데이터를 지휘 상황으로 펼치고 공정 화면에 되돌리며; 신규 <strong>POST 맞춤 판정 서비스</strong>로 검출 결과를 현장에 맞는 업무 이벤트로 단련하고—오경보 감소·규칙 구성·상선 전 시운전; 함께 <strong>TRANSFORM 다방향 데이터 흐름 엔진</strong>으로 플랫폼 측 업무 이벤트를 MES / ERP / CRM / WMS 등 외부 시스템에 계약대로 전달해 다자 연동을 구성·추적·재사용 가능하게 하고; 동반 <strong>PANEL 납품·당직 진입점</strong>으로 일체기가 도착한 당일 설치·인수가 가능하고, 당직·장애 대응이 매번 개발자 원격 명령을 기다리지 않게 하며; <strong>SITE 공식 웹사이트</strong>로 제품 가치·4단계 하드웨어 선택·설치 패키지 진입점을 제시해 방문자가 먼저 이해한 뒤 다운로드하고 배포하도록 하며; <strong>IDEA 커뮤니티 온라인 IDE</strong>로 기여자가 브라우저에서 전체 저장소를 열고 GitHub Copilot으로 공동 창작하며, 변경분을 로컬에 배포하고 PR을 제출할 수 있게 해 오픈소스 협업을 「먼저 환경 구성」에서 「열고 바로 수정」으로 바꿉니다. 여기에 더해 <strong>TERMINAL 터미널 모듈</strong>(오픈소스 uniTerm을 통합·개명)이 SSH / RDP / VNC / SFTP / 데이터베이스 / Kubernetes 등 30여 개 프로토콜을 아우르는 올인원 터미널이자 원격 운영 진입점을 제공합니다. 경험 측면에서는 Web 콘솔과 모바일 App / 미니프로그램 능력이 정렬되어 지휘 센터와 현장 순찰이 동일한 업무 논리로 언제 어디서나 처리합니다. 여기에 더해 새로운 <strong>ANDROID / IOS / HARMONYOS 셸 패키징 엔지니어링</strong>이 이 모바일 경험을 APK / IPA / HAP 설치 패키지 형태로 주류 휴대폰 OS에 전달합니다. 하나의 프런트엔드, 원클릭 빌드, 통합 버전 관리.
 </p>
 
 <p style="font-size: 14px; line-height: 1.8; color: #444; margin: 16px 0 8px 0;">
@@ -89,10 +89,10 @@ EasyAIoT는 통합 데이터·이벤트 기반 위에서 현장 장치, 엣지 �
 | **Sophgo BM1684** | `RUNTIME-BM1684`; `.bmodel` | Sophon VPU 하드웨어 디코딩, BMCV 전처리, BMRuntime 추론 | 기존 BM1684 장비 활용, 데이터룸/캠퍼스 다중 스트림 고처리량 실시간 분석 |
 | **Sophgo BM1688 / CV186X** | `RUNTIME-BM1688`; 단일 코어 컴파일 `.bmodel` | VPU + VPSS/BMCV + 듀얼 코어 TPU, 제로 카피 우선, 유계 메모리, 다중 모델 | 저전력 고밀도 엣지 박스; 매장·산업·에너지 등 장기 무인 운영 |
 | **Ascend 310B** (310B1 / 310B4) | `RUNTIME-ASCEND-310B`; `.om` | DVPP 하드웨어 디코딩, VPC/AIPP 전처리, AscendCL 추론, 스트림당 다중 모델 | 현지화 저전력 엣지 노드; 지능형 영상 분석, 커뮤니티·캠퍼스, 비용과 통제의 균형 |
-| **Ascend 310P** | `RUNTIME-ASCEND-310P`; `.om` | DVPP 하드웨어 디코딩, VDEC 감지와 FFmpeg 소프트웨어 폴백, 스트림당 다중 OM | 현지화 추론 카드/엣지 서버; 캠퍼스·제조 다중 스트림 실시간 분석 |
-| **Atlas 300V** (Ascend310P3) | `RUNTIME-ASCEND-310P`; `ascend300v` 전용 대상 + `.om` | Phytium D2000 / Kylin V10 ARM64 지원, 런타임 전용·단일 박스 플랫폼·클러스터 | 현지화·컴플라이언스 필수 현장; 정부·에너지·산업·격리 네트워크, 실장비에서 984프레임 오류 0 검증 |
+| **Ascend 310P1** | `RUNTIME-ASCEND-310P`; `.om` | DVPP 하드웨어 디코딩, VDEC 감지와 FFmpeg 소프트웨어 폴백, 스트림당 다중 OM | 현지화 추론 카드/엣지 서버; 캠퍼스·제조 다중 스트림 실시간 분석 |
+| **Atlas 300V** (Ascend310P4) | `RUNTIME-ASCEND-310P`; `ascend300v` 전용 대상 + `.om` | Phytium D2000 / Kylin V10 ARM64 지원, 런타임 전용·단일 박스 플랫폼·클러스터 | 현지화·컴플라이언스 필수 현장; 정부·에너지·산업·격리 네트워크, 실장비에서 984프레임 오류 0 검증 |
 | **Atlas 300I Duo** (듀얼 Ascend310P3) | `RUNTIME-ASCEND-300I-DUO`; `.om` | 단일 카드 듀얼 칩 순차 분배, 칩별 독립 프로세스, Ascend310P3 OM 재사용 | 단일 카드의 두 칩을 모두 활용; 캠퍼스·공장·매장·주유소 등 고밀도 배포 |
-| **NVIDIA GPU** (RTX 2080 Ti / 4090 D / 5060 Ti) | `RUNTIME-NVIDIA`; TensorRT `.engine` | NVDEC 하드웨어 디코딩, CUDA 융합 전처리, TensorRT + CUDA Graph | 기존 GPU 서버/워크스테이션 업그레이드; 고성능·고정밀 다중 스트림 추론과 프라이빗 배포 |
+| **NVIDIA GPU** (RTX 2080 Ti / 3090 / 4090 D / 5060 Ti) | `RUNTIME-NVIDIA`; TensorRT `.engine` | NVDEC 하드웨어 디코딩, CUDA 융합 전처리, TensorRT + CUDA Graph | 기존 GPU 서버/워크스테이션 업그레이드; 고성능·고정밀 다중 스트림 추론과 프라이빗 배포 |
 | **NVIDIA Jetson AGX Orin** | ARM64 / JetPack; 박스에서 TensorRT `.engine` 빌드 | `nvv4l2decoder → NVMM → nvvidconv/VIC → EGL` 로컬 파이프라인 | 로봇·드론·이동 점검·약한 네트워크 현장; 데이터는 박스 안에, 저지연, 단절 내성 |
 
 <p style="font-size: 14px; line-height: 1.8; color: #444; margin: 12px 0;">
@@ -145,11 +145,11 @@ sudo EASYAIOT_DEPLOY_PROFILE=edge bash .scripts/docker/install_linux.sh install
 초록불이 떴다면 퇴근입니다 — 생각보다 쉽죠. 오늘 커피는 일찍 마셔도 됩니다.
 </p>
 
-### 🧩 edge: 단독 / 클러스터 × 범용 / RK3568 / RK3576 / RK3588 / BM1684 / BM1688(CV186X) / Ascend 310B / 310P / Atlas 300V / Atlas 300I DUO / NVIDIA / NVIDIA Jetson
+### 🧩 edge: 단독 / 클러스터 × 범용 / RK3568 / RK3576 / RK3588 / BM1684 / BM1688(CV186X) / Ascend 310B / 310P1 / Atlas 300V / Atlas 300I DUO / NVIDIA / NVIDIA Jetson
 
-<p style="font-size: 14px; line-height: 1.8; color: #444; margin: 16px 0 8px 0;">
-위 세 단계는 가장 가벼운 <strong>단독 모드</strong>입니다. 범용 호스트 또는 RK3568, RK3576, RK3588, BM1684, BM1688(CV186X), Ascend 310B / 310P, Atlas 300V / 300I DUO, NVIDIA, NVIDIA Jetson 전용 런타임을 선택할 수 있습니다. 아래에서는 호스트와 칩 런타임별로 단독·클러스터 배포 명령과 비즈니스 가치를 정리합니다.
-</p>
+![클라우드와 엣지의 연동 구조 및 작업 관리](.image/iframe5.png)
+
+중앙에 연결한 장치도 로컬 설정으로 작업을 관리할 수 있습니다. 아래 클러스터 예제에는 중앙 스케줄링, 장치 모니터링, 현장 VIDEO를 통한 작업 관리가 포함됩니다.
 
 **① 범용 호스트 · 단독 모드** (위 세 단계와 동일)
 
@@ -297,7 +297,7 @@ bash .scripts/docker/install_linux.sh rk3576 status   # MQTT Agent 온라인 여
 **비즈니스 가치**: RK3576은 단일 코어 RK3568과 트리플 코어 RK3588 사이에 위치하며, 듀얼 코어 NPU로 하드웨어 비용과 전력 소비를 관리하면서 더 강력한 병렬 추론을 제공합니다. 실제 장비에서 두 RTSP 스트림을 동시에 처리하며 각각 약 15 FPS를 유지하고, YOLOv8n INT8 듀얼 코어 벤치마크는 약 93.9 FPS를 기록했습니다.
 
 - **단독 모드**: 박스가 RTSP 하드웨어 디코딩, RGA 전처리, RKNN 추론을 현장에서 직접 수행하며 중앙 플랫폼이나 Docker에 의존하지 않습니다. 공인 인터넷이나 중앙 연결 없이 작동하고 추론 데이터를 현장에 보존하며 배포·운영 부담이 가장 가벼워, 단일 매장·현장·생산 라인의 빠른 납품과 저비용 복제에 적합합니다.
-- **클러스터 모드**: 여러 RK3576 박스를 중앙 플랫폼에서 통합 관리하며 작업·모델을 배포하고 알림·상태를 집계하며 필요 시 FRP 원격 운영을 활성화할 수 있습니다. 통합 운영, 수평 확장, 원격 장애 대응이 필요한 캠퍼스, 프랜차이즈 매장, 다중 공장에 적합합니다.
+- **클러스터 모드**: MQTT 에이전트가 RK3576 상태를 보고하며 필요하면 FRP로 원격 유지 보수를 할 수 있습니다. 로컬 설정에서 카메라와 모델을 선택하고 장치에서 작업을 시작하거나 중지합니다.
 
 **BM1684 · 단독 실행**
 
@@ -344,7 +344,7 @@ TensorRT engine은 대상 GPU 아키텍처와 TensorRT 버전에 엄격히 묶�
 
 ```bash
 nvidia-smi --query-gpu=name,compute_cap --format=csv,noheader
-# RTX 2080 Ti -> 7.5; RTX 4090 D -> 8.9; RTX 5060 Ti -> 12.0
+# RTX 2080 Ti -> 7.5; RTX 3090 -> 8.6; RTX 4090 D -> 8.9; RTX 5060 Ti -> 12.0
 ```
 
 **RTX 2080 Ti (Turing · SM 7.5) · 단독 모드**
@@ -358,6 +358,20 @@ cd ..
 cp RUNTIME-NVIDIA/config/config.example.ini ./nvidia-2080ti-gate-a.ini
 # rtsp_url, model_path(<repo>/RUNTIME-NVIDIA/models/yolov8n-nvidia-fp16.engine), classes_path를 절대 경로로 수정
 sudo bash .scripts/docker/install_linux.sh nvidia install ./nvidia-2080ti-gate-a.ini gate-a
+bash .scripts/docker/install_linux.sh nvidia status gate-a
+```
+
+**RTX 3090 (Ampere · SM 8.6) · 단독 모드**
+
+```bash
+cd RUNTIME-NVIDIA
+./install_linux.sh preflight
+./scripts/build_engine.sh /path/to/yolov8n.onnx ./models/yolov8n-nvidia-fp16.engine fp16
+./install_linux.sh build
+cd ..
+cp RUNTIME-NVIDIA/config/config.example.ini ./nvidia-3090-gate-a.ini
+# rtsp_url, model_path(<repo>/RUNTIME-NVIDIA/models/yolov8n-nvidia-fp16.engine), classes_path를 절대 경로로 수정
+sudo bash .scripts/docker/install_linux.sh nvidia install ./nvidia-3090-gate-a.ini gate-a
 bash .scripts/docker/install_linux.sh nvidia status gate-a
 ```
 
@@ -394,20 +408,41 @@ RTX 5060 Ti는 Blackwell(SM 12.0)이며 해당 아키텍처를 지원하는 드�
 **비즈니스 가치**
 
 - **RTX 2080 Ti**: 보유 중이거나 재고인 카드(11GB VRAM)를 활용; 720p H.264 + 480p H.265 듀얼 스트림에서 큐 드롭과 실행 오류 없음을 실측 — 새 카드를 구매하지 않고 예산이 민감한 기존 지점을 개선하기에 적합합니다.
+- **RTX 3090**: 24GB VRAM의 Ampere 플래그십; 1080p30 RTSP 듀얼 스트림(H.264 + H.265) 30초 동시 테스트에서 1,835프레임 디코딩·1,834프레임 추론, 큐 드롭과 실행 오류 0 실측 — 다중 스트림 HD 분석과 여러 중급 장비 대체에 적합합니다.
 - **RTX 4090 D**: Ada 고연산 밀도; 10 FPS RTSP 단일 스트림 60초에서 YOLOv8n 600프레임 추론, 드롭·오류 0 실측 — 고해상도, 다중 스트림, 저지연 캠퍼스·생산라인 분석에 적합하며 한 대로 여러 저가형 장비를 대체할 수 있습니다.
 - **RTX 5060 Ti**: 차세대 주류 카드로 전력과 구매 비용의 균형; 640×480, 10 FPS 단일 스트림 65초에서 624프레임 디코딩·추론, 드롭·오류 없음 실측 — 신규 프로젝트와 대량 복제, 다지점 확장에 적합합니다.
 - **단독 모드**: RTSP 접속, NVDEC 디코딩, CUDA 전처리, TensorRT 추론, 알림 콜백이 한 대에서 완결되고 원본 영상은 현장에 남으며 중앙 플랫폼 없이도 동작 — 단일 매장, 단일 현장, 단일 생산라인의 빠른 납품에 적합합니다.
 
-**⑩ NVIDIA · 클러스터 모드 (중앙 플랫폼 + 박스 로컬 VIDEO 오케스트레이션)**
+**⑩ NVIDIA · 중앙에서 GPU 서버 지정 또는 노드 로컬 VIDEO로 작업 관리**
 
 ```bash
 # 중앙 플랫폼: standard 또는 full; 카메라, 작업, 모델, 알람 집계를 통합 관리
 sudo EASYAIOT_DEPLOY_PROFILE=standard bash .scripts/docker/install_linux.sh install
 ```
 
-각 GPU 노드는 경량 로컬 제어면만 설치하며, 로컬 VIDEO가 NVDEC + CUDA + TensorRT로 작업을 실행합니다. engine은 각 노드의 실제 GPU에 맞춰 해당 노드에서 빌드해야 합니다:
+**중앙 관리**. 대상 GPU에서 엔진을 빌드하고 `RUNTIME-NVIDIA`를 설치한 뒤 노드 에이전트를 등록합니다. 중앙 WEB의 실시간 C++ 작업에서 **노드 지정**과 **NVIDIA**를 선택합니다. [작업 관리와 보고](#architecture-deployment)를 참고하세요.
+
+**YOLOv8n**
+
+- `/opt/easyaiot/RUNTIME-NVIDIA/bin/RUNTIME`
+- `/opt/easyaiot/RUNTIME-NVIDIA/models/yolov8n-nvidia-fp16.engine`
+- `/opt/easyaiot/RUNTIME-NVIDIA/models/coco.names`
+
+**로컬 관리** 노드 자체에 WEB과 VIDEO가 필요한 경우에만 아래 각 블록의 `edge` 설치와 상태 확인 명령을 실행합니다.
 
 **RTX 2080 Ti 노드**
+
+```bash
+cd RUNTIME-NVIDIA
+./install_linux.sh preflight
+./scripts/build_engine.sh /path/to/yolov8n.onnx ./models/yolov8n-nvidia-fp16.engine fp16
+./install_linux.sh build
+cd ..
+sudo EASYAIOT_DEPLOY_PROFILE=edge EASYAIOT_RUNTIME_TARGET=nvidia bash .scripts/docker/install_linux.sh install
+bash .scripts/docker/install_linux.sh status
+```
+
+**RTX 3090 노드**
 
 ```bash
 cd RUNTIME-NVIDIA
@@ -443,11 +478,11 @@ sudo EASYAIOT_DEPLOY_PROFILE=edge EASYAIOT_RUNTIME_TARGET=nvidia bash .scripts/d
 bash .scripts/docker/install_linux.sh status
 ```
 
-NVIDIA engine은 대상 GPU와 TensorRT 버전에 묶이므로 현재 범용 iot-node로 배포하지 않습니다. 노드 로컬 WEB에서 작업을 만들면 로컬 VIDEO가 **NVIDIA · NVDEC + CUDA Graph + TensorRT**를 선택합니다. 런타임 전용 박스에는 ⑨를 사용하세요.
+노드의 로컬 WEB에서 작업을 만들고 **NVIDIA · NVDEC + CUDA Graph + TensorRT**를 선택합니다. 런타임만 설치하려면 ⑨를 사용하세요.
 
 **비즈니스 가치**
 
-- **이기종 카드 통합 관리**: 하나의 중앙이 2080 Ti, 4090 D, 5060 Ti 노드를 같은 영상·알고리즘 작업 체계에 통합합니다. 2080 Ti는 기존 또는 저비트레이트 카메라, 4090 D는 고가치 고밀도 영상, 5060 Ti는 신규 확장을 담당 — 부하에 맞게 카드를 배치하고 기존 투자를 보호합니다.
+- **이기종 카드 통합 관리**: 하나의 중앙이 2080 Ti, 3090, 4090 D, 5060 Ti 노드를 같은 영상·알고리즘 작업 체계에 통합합니다. 2080 Ti는 기존 또는 저비트레이트 카메라, 3090은 다중 스트림 HD 분석, 4090 D는 고가치 고밀도 영상, 5060 Ti는 신규 확장을 담당 — 부하에 맞게 카드를 배치하고 기존 투자를 보호합니다.
 - **대역폭과 연산의 현장 처리**: 디코딩, 전처리, 추론은 GPU 노드에서 처리되고 알림, 하트비트, 상태만 중앙으로 집계 — 원본 영상 상향 트래픽과 중앙 트랜스코딩·추론 부담을 줄입니다.
 - **수평 확장과 통합 운영**: 동일한 명령으로 노드를 추가할 수 있고, 각 노드가 자신의 GPU에 맞는 engine을 빌드하므로 GPU 간 engine 복사로 인한 시작 실패를 방지합니다. 카메라, 모델, 작업, 알림 정책은 중앙에서 일괄 설정합니다.
 
@@ -514,9 +549,9 @@ EasyAIoT는 AI와 IoT의 심층적 융합에 초점을 맞춘 클라우드-엣�
 - **실패 시 중단:** 시작 시 RK3588, RKNPU, RGA, MPP, DRM, `h264_rkmpp`를 검증하며 하나라도 없으면 프로세스를 중단합니다. ONNX, CPU 추론, 소프트웨어 디코딩, `libx264` 폴백이 없어 "동작은 하지만 지연과 CPU 사용량이 사용 불가능한" 배포를 방지합니다.
 - **배포 형태:** 로컬 추론은 감지 결과, 알람, 증거 이미지만 전송하고 원본 영상은 현장에 남겨 업링크 대역폭과 응답 지연을 줄입니다. 듀얼 이더넷과 Wi-Fi, 4G/5G, SIM은 격리망, 이동 현장, 백업 회선을 지원합니다.
 
-**RK3588 시스템 아키텍처**
+**RK3568 / RK3576 / RK3588 시스템 아키텍처**
 
-![RK3588 시스템 아키텍처 다이어그램](.image/rk3588/rk3588-architecture.jpg)
+![RK3568 / RK3576 / RK3588 시스템 아키텍처 다이어그램](.image/rk3588/rk3588-architecture.jpg)
 
 위 하드웨어 경로는 아래 RK3588 박스에서 실행됩니다. 사진은 전면 패널과 무선 확장, 본체, 입출력 패널 순서입니다.
 
@@ -542,23 +577,23 @@ RK3588 모듈은 장비가 로컬에서 실시간 추론을 수행하고 장기�
 - VIDEO에서 BM1688 로컬 실시간 대상을 직접 선택하고, 알람은 MQTT → iot-sink 공통 계약으로 저장합니다. 런타임만 단독 납품할 수도 있습니다.
 - `/health`와 `/metrics`에서 실제 프레임, 추론 시간, 오류, 링 드롭을 확인합니다.
 
-**BM1684 / BM1688 시스템 아키텍처**
+**BM1684 / BM1688 (CV186X) 시스템 아키텍처**
 
-![BM1684 및 BM1688 엣지 AI 추론 아키텍처](.image/bm1688/bm1688-architecture.png)
+![BM1684 및 BM1688 (CV186X) 엣지 AI 추론 아키텍처](.image/bm1688/bm1688-architecture.png)
 
 카메라마다 감독 작업 하나를 두며 `model_path_1`, `model_path_2`로 한 스트림에 여러 BModel을 연결할 수 있습니다. BM1688 단독·클러스터 명령은 위 edge 배포 섹션에 모았습니다.
 
-### 🧠 Ascend 310B, 310P, 300V 및 300I DUO 엣지 런타임
+### 🧠 Ascend 310B 및 310P 제품군의 엣지 AI 런타임
 
-`RUNTIME-ASCEND-310B`, `RUNTIME-ASCEND-310P`, `RUNTIME-ASCEND-300I-DUO`는 각각 **Atlas 200I/500 A2 (Ascend 310B)**, **Ascend 310P 추론 장치 및 Atlas 300V(SoC `Ascend310P3`)**, **Atlas 300I Duo(SoC `Ascend310P3`, 듀얼 칩)**용 실시간 영상 런타임입니다. Atlas 300V는 310P와 `RUNTIME-ASCEND-310P`를 공유합니다. 310B와 310P 런타임은 CANN 8.5.0을 사용하며, 300V와 300I DUO는 대상 장치에 맞는 CANN Toolkit을 사용합니다. FFmpeg는 RTSP나 로컬 파일에서 H.264/H.265 Annex B 비트스트림을 추출합니다. DVPP VDEC는 장치 메모리에 NV12 프레임을 디코딩하고, DVPP VPC는 종횡비를 유지한 채 크기를 조정하고 여백을 채운 프레임을 OM 모델 입력에 직접 씁니다. 정적 AIPP가 색상 변환과 정규화를 수행한 뒤 AscendCL이 NPU에서 비동기 추론을 실행합니다. CPU는 YOLO 출력을 후처리하고 검출 상자를 원본 영상 좌표로 변환합니다.
+`RUNTIME-ASCEND-310B`, `RUNTIME-ASCEND-310P`, `RUNTIME-ASCEND-300I-DUO`는 각각 **Atlas 200I/500 A2 (Ascend 310B)**, **Ascend 310P1 및 Atlas 300V(SoC `Ascend310P4`)**, **Atlas 300I Duo(SoC `Ascend310P3`, 듀얼 칩)**용 실시간 영상 런타임입니다. Atlas 300V와 310P1은 런타임을 공유하며 모델은 각각 `ascend300v`와 `ascend310p`로 등록합니다. 310B와 310P 런타임은 CANN 8.5.0을 사용하며, 300V와 300I DUO는 대상 장치에 맞는 CANN Toolkit을 사용합니다. FFmpeg는 RTSP나 로컬 파일에서 H.264/H.265 Annex B 비트스트림을 추출합니다. DVPP VDEC는 장치 메모리에 NV12 프레임을 디코딩하고, DVPP VPC는 종횡비를 유지한 채 크기를 조정하고 여백을 채운 프레임을 OM 모델 입력에 직접 씁니다. 정적 AIPP가 색상 변환과 정규화를 수행한 뒤 AscendCL이 NPU에서 비동기 추론을 실행합니다. CPU는 YOLO 출력을 후처리하고 검출 상자를 원본 영상 좌표로 변환합니다.
 
-- **310P / 300V / 300I DUO**에서는 NV12 행 스트라이드를 16바이트에 맞추고 VPC 붙여넣기 영역의 너비와 왼쪽 오프셋을 16픽셀에 맞춥니다. 정렬된 실제 영역을 기준으로 검출 상자를 원본 좌표로 변환합니다. 정적 AIPP 입력 너비는 16의 배수여야 합니다.
-- 스트림마다 프로세스 하나와 고유한 `ascend.vdec_channel`을 사용합니다. 채널 번호 범위는 310B에서 0–127, 310P, 300V, 300I DUO에서 0–255입니다. 하나의 프로세스에서 모델별 입출력 버퍼를 재사용하며 여러 `.om` 모델을 실행할 수 있습니다. 300I DUO에서는 `device_id=0`과 `1`이 두 칩에 각각 대응하며, VIDEO는 기본적으로 여러 스트림을 두 칩에 번갈아 배분합니다(`RUNTIME_ASCEND_300I_DUO_DEVICE_ID`로 특정 칩 고정).
+- **310P1 / Atlas 300V / Atlas 300I DUO**에서는 NV12 행 스트라이드를 16바이트에 맞추고 VPC 붙여넣기 영역의 너비와 왼쪽 오프셋을 16픽셀에 맞춥니다. 정렬된 실제 영역을 기준으로 검출 상자를 원본 좌표로 변환합니다. 정적 AIPP 입력 너비는 16의 배수여야 합니다.
+- 스트림마다 프로세스 하나와 고유한 `ascend.vdec_channel`을 사용합니다. 채널 번호 범위는 310B에서 0–127, 310P1, Atlas 300V, Atlas 300I DUO에서 0–255입니다. 하나의 프로세스에서 모델별 입출력 버퍼를 재사용하며 여러 `.om` 모델을 실행할 수 있습니다. 300I DUO에서는 `device_id=0`과 `1`이 두 칩에 각각 대응하며, VIDEO는 기본적으로 여러 스트림을 두 칩에 번갈아 배분합니다(`RUNTIME_ASCEND_300I_DUO_DEVICE_ID`로 특정 칩 고정).
 - `/health`, `/metrics`, `/detections`는 로컬 루프백 인터페이스에서 사용할 수 있습니다. VIDEO에 알람과 작업 하트비트를 HTTP로 전송할 수 있습니다.
 
-**Ascend 310B / 310P / 300V / 300I DUO 시스템 아키텍처**
+**Ascend 310B 및 310P 제품군의 시스템 아키텍처**
 
-![Ascend 310B, 310P, 300V 및 300I DUO 엣지 AI 추론 아키텍처](.image/ascend/ascend-310b-architecture.png)
+![Ascend 310P 제품군에는 Ascend310P1, Atlas 300V(Ascend310P4), Atlas 300I DUO(Ascend310P3 두 개)가 포함됩니다](.image/ascend/ascend-310b-architecture.png)
 
 빌드 전에 칩에 맞는 CANN Toolkit과 드라이버를 설치합니다. 각 모듈에는 소스 코드, 빌드 스크립트, 작업 설정과 systemd 서비스가 따로 들어 있습니다. 저장소 루트에서 해당 칩의 명령을 실행합니다. `npu-smi info`로 SoC 모델을 확인한 후 그 모델용으로 컴파일한 `.om`을 준비합니다.
 
@@ -606,7 +641,7 @@ bash RUNTIME-ASCEND-310B/install_linux.sh preflight   # 노드 측 확인: ASCEN
 
 **비즈니스 가치**: 단독 배포는 DVPP 하드웨어 디코딩, AscendCL 추론, 로컬 알림 폐쇄 루프를 Orange Pi AIpro 한 대에 담아 매장·현장 같은 단일 지점의 저비용 빠른 검증에 적합하며, 1080p H.264 실측 평균 프레임당 약 13.9ms입니다. 클러스터 배포는 중앙 플랫폼이 작업·모델·알림을 통합 관리하고 여러 310B4 노드가 병렬 분석 스트림을 수평 확장하며, 원본 영상은 엣지에 남고 알림과 하트비트만 전송되어 업링크 대역폭과 중앙 컴퓨팅 부담을 줄입니다. 두 형태는 동일한 RUNTIME, OM, 설정 자산을 공유하여 단일 박스 검증에서 다중 노드 클러스터로 재적응이나 버전 분기 없이 원활하게 확장할 수 있습니다.
 
-**Ascend 310P · 단독 배포**
+**Ascend 310P1 · 단독 배포**
 
 ```bash
 bash RUNTIME-ASCEND-310P/install_linux.sh build
@@ -616,17 +651,17 @@ sudo bash RUNTIME-ASCEND-310P/install_linux.sh install RUNTIME-ASCEND-310P/confi
 bash RUNTIME-ASCEND-310P/install_linux.sh verify gate-a 8200
 ```
 
-**Ascend 300V(Atlas 300V / Ascend310P3) · 단독 배포**
+**Ascend 300V(Atlas 300V / Ascend310P4) · 단독 배포**
 
 ```bash
-# 준비: Ascend310P3에 맞는 CANN Toolkit, 드라이버, 연산자 패키지 설치, 플랫폼 단일 박스 모드에는 Docker와 Huawei Ascend Docker Runtime도 필요
+# 준비: Ascend310P4에 맞는 CANN Toolkit, 드라이버, 연산자 패키지 설치, 플랫폼 단일 박스 모드에는 Docker와 Huawei Ascend Docker Runtime도 필요
 bash RUNTIME-ASCEND-310P/install_linux.sh build
 bash RUNTIME-ASCEND-310P/install_linux.sh preflight
-# 예상 출력: ASCEND_PREFLIGHT_OK Ascend310P3 VDEC_OK; decoder=auto는 DVPP VDEC를 우선 사용하고 VDEC를 사용할 수 없으면 FFmpeg 소프트웨어 디코딩으로 폴백
+# 예상 출력: ASCEND_PREFLIGHT_OK Ascend310P4 VDEC_OK; decoder=auto는 DVPP VDEC를 우선 사용하고 VDEC를 사용할 수 없으면 FFmpeg 소프트웨어 디코딩으로 폴백
 
-# Ascend310P3용 OM 변환 (ATC는 numpy가 설치된 Python 필요, AIPP 입력 너비는 16의 배수여야 함)
+# Ascend310P4용 OM 변환 (ATC는 numpy가 설치된 Python 필요, AIPP 입력 너비는 16의 배수여야 함)
 export PATH=/usr/local/miniconda3/bin:$PATH
-bash RUNTIME-ASCEND-310P/scripts/convert_om.sh RUNTIME/models/yolov8n.onnx RUNTIME-ASCEND-310P/models/yolov8n.om Ascend310P3 images 640 640
+bash RUNTIME-ASCEND-310P/scripts/convert_om.sh RUNTIME/models/yolov8n.onnx RUNTIME-ASCEND-310P/models/yolov8n.om Ascend310P4 images 640 640
 
 # 옵션 A: 한 대의 300V 박스에 런타임만 설치하고 로컬 systemd로 작업 실행 및 검증
 cp RUNTIME-ASCEND-310P/config/config.example.ini RUNTIME-ASCEND-310P/config/gate-a.ini
@@ -649,17 +684,17 @@ bash .scripts/docker/install_linux.sh start
 
 # 각 300V 컴퓨트 노드: CANN/드라이버 설치 후 런타임을 /opt/easyaiot/RUNTIME-ASCEND-310P에 빌드·배치(노드에 전체 중앙 플랫폼 중복 배포 불필요)
 bash RUNTIME-ASCEND-310P/install_linux.sh build
-bash RUNTIME-ASCEND-310P/install_linux.sh preflight   # 노드 측 확인: ASCEND_PREFLIGHT_OK Ascend310P3 VDEC_OK
-bash RUNTIME-ASCEND-310P/scripts/convert_om.sh RUNTIME/models/yolov8n.onnx RUNTIME-ASCEND-310P/models/yolov8n.om Ascend310P3 images 640 640
+bash RUNTIME-ASCEND-310P/install_linux.sh preflight   # 노드 측 확인: ASCEND_PREFLIGHT_OK Ascend310P4 VDEC_OK
+bash RUNTIME-ASCEND-310P/scripts/convert_om.sh RUNTIME/models/yolov8n.onnx RUNTIME-ASCEND-310P/models/yolov8n.om Ascend310P4 images 640 640
 sudo bash RUNTIME-ASCEND-310P/install_linux.sh install-runtime
 
 # 중앙 WEB: 클러스터 관리 → 서버 노드 → SSH로 노드 추가, 플랫폼이 Agent 자동 설치 및 관리
 # 중앙 WEB: 알고리즘 작업 → 새 실시간 영상 분석(저지연) → 런타임 Ascend 300V · DVPP + AscendCL
-#   → Ascend310P3 OM 선택 → 스케줄링 정책 지정 노드 선택 및 300V 노드 지정 → 시작
+#   → Ascend310P4 OM 선택 → 스케줄링 정책 지정 노드 선택 및 300V 노드 지정 → 시작
 # 알림과 작업 하트비트는 노드가 HTTP로 중앙 VIDEO에 전송, 300V 박스를 추가해 병렬 분석 스트림 확장
 ```
 
-**비즈니스 가치**: Atlas 300V(Phytium D2000, Kylin V10 ARM64, Ascend310P3)는 Ascend 310P와 `RUNTIME-ASCEND-310P` 및 DVPP VDEC / VPC / AIPP + AscendCL 툴체인을 공유합니다. 단독 배포는 RTSP 수집, 하드웨어 디코딩, 전처리, 추론, 로컬 알림 폐쇄 루프를 한 대의 박스에 담으며, 런타임 전용 모드는 Docker나 중앙 플랫폼 없이 독립 실행되어 격리 네트워크와 무인 현장에 적합합니다. 단일 박스 플랫폼 버전은 WEB/VIDEO 카메라 등록, 작업·모델 관리, 알림 표시를 더해 매장·생산라인 등 단일 지점의 빠른 검증에 적합합니다. 클러스터 배포는 하나의 중앙 플랫폼(standard/full)이 여러 300V 노드의 작업·모델·알림을 통합 관리하며, 영상은 엣지에서 디코딩·분석하고 알림·하트비트·증거만 전송해 업링크 대역폭과 중앙 컴퓨팅 부담을 줄이고 데이터 현지화 요구를 충족합니다. `ascend300v` 제품 대상은 `ascend310p`와 분리되어 작업과 OM 모델을 제품별로 정확히 라우팅하며, 런타임 소스 코드는 하나로 공유해 310P/300V 버전 분기를 방지합니다. 실제 300V 박스(Phytium D2000, Kylin V10 ARM64)에서 YOLOv8n OM 변환, 984프레임 전체 디코딩·추론 오류 0건, VDEC 감지와 FFmpeg 소프트웨어 디코딩 폴백을 검증했습니다.
+**비즈니스 가치**: Atlas 300V(Phytium D2000, Kylin V10 ARM64, Ascend310P4)는 Ascend 310P1과 `RUNTIME-ASCEND-310P` 및 DVPP VDEC / VPC / AIPP + AscendCL 툴체인을 공유합니다. 단독 배포는 RTSP 수집, 하드웨어 디코딩, 전처리, 추론, 로컬 알림 폐쇄 루프를 한 대의 박스에 담으며, 런타임 전용 모드는 Docker나 중앙 플랫폼 없이 독립 실행되어 격리 네트워크와 무인 현장에 적합합니다. 단일 박스 플랫폼 버전은 WEB/VIDEO 카메라 등록, 작업·모델 관리, 알림 표시를 더해 매장·생산라인 등 단일 지점의 빠른 검증에 적합합니다. 클러스터 배포는 하나의 중앙 플랫폼(standard/full)이 여러 300V 노드의 작업·모델·알림을 통합 관리하며, 영상은 엣지에서 디코딩·분석하고 알림·하트비트·증거만 전송해 업링크 대역폭과 중앙 컴퓨팅 부담을 줄이고 데이터 현지화 요구를 충족합니다. `ascend300v` 제품 대상은 `ascend310p`와 분리되어 작업과 OM 모델을 제품별로 정확히 라우팅하며, 런타임 소스 코드는 하나로 공유해 310P1/300V 버전 분기를 방지합니다. 실제 300V 박스(Phytium D2000, Kylin V10 ARM64)에서 YOLOv8n OM 변환, 984프레임 전체 디코딩·추론 오류 0건, VDEC 감지와 FFmpeg 소프트웨어 디코딩 폴백을 검증했습니다.
 
 **Ascend 300I DUO · 단독 배포**
 
@@ -716,7 +751,7 @@ sudo bash RUNTIME-ASCEND-300I-DUO/install_linux.sh install-runtime
 sudo EASYAIOT_RUNTIME_TARGET=ascend310b bash VIDEO/install_linux.sh install
 ```
 
-**310P**
+**310P1**
 
 ```bash
 sudo EASYAIOT_RUNTIME_TARGET=ascend310p bash VIDEO/install_linux.sh install
@@ -743,11 +778,11 @@ sudo EASYAIOT_RUNTIME_TARGET=ascend300iduo bash VIDEO/install_linux.sh install
 - 대상 박스에서 만든 정적 `.engine` / `.plan`만 허용하며 ONNX Runtime, CPU, 소프트웨어 디코딩으로 우회하지 않습니다.
 - VIDEO에서 NVIDIA 로컬 실시간 대상을 명확히 선택하고 `/health`, `/metrics`로 GPU·지연·stream·드롭을 실측합니다.
 
-**NVIDIA GPU 시스템 아키텍처**
+**NVIDIA RTX / Jetson AGX Orin 시스템 아키텍처**
 
-![NVIDIA GPU 엣지 AI 모듈 아키텍처](.image/nvidia/nvidia-architecture.png)
+![NVIDIA RTX / Jetson AGX Orin 엣지 AI 모듈 아키텍처](.image/nvidia/nvidia-architecture.png)
 
-TensorRT engine은 대상 GPU와 TensorRT 버전에 맞춰 실제 박스에서 빌드해야 합니다. 카메라마다 감독 작업 하나를 두고 `model_path_1`, `model_path_2`로 한 스트림에 여러 engine을 연결할 수 있습니다. RTX 2080 Ti, RTX 4090 D, RTX 5060 Ti의 단독·클러스터 배포 명령과 비즈니스 가치는 위 edge 배포 섹션에 모았습니다.
+TensorRT engine은 대상 GPU와 TensorRT 버전에 맞춰 실제 박스에서 빌드해야 합니다. 카메라마다 감독 작업 하나를 두고 `model_path_1`, `model_path_2`로 한 스트림에 여러 engine을 연결할 수 있습니다. RTX 2080 Ti, RTX 3090, RTX 4090 D, RTX 5060 Ti의 단독·클러스터 배포 명령과 비즈니스 가치는 위 edge 배포 섹션에 모았습니다.
 
 ### 🎛️ PANEL: 일체기 도착 당일 설치·인수, 당직은 원격 개발자를 기다리지 않음
 
@@ -1234,11 +1269,17 @@ AI는 내보내기를 비동기로 처리하고 완료된 칩별 결과물을 �
 
 ![멀티칩 모델 배포](.image/easyaiot-model-delivery-architecture.png)
 
+[칩별 런타임과 모델 파일 대응표](.image/easyaiot-runtime-architecture.png)
+
 <a name="architecture-deployment"></a>
 
 ### 🏗️ 프로젝트 아키텍처 특징
 
 edge 독립 모드는 단일 호스트에서 영상 수집, 추론, 알람, 재생을 처리합니다. mini는 현장용 경량 플랫폼을 제공합니다. standard와 full에서는 iot-node가 SENTINEL 보고를 바탕으로 연산 노드를 관리하고, VIDEO는 작업에 필요한 런타임과 가중치를 확인합니다. 영상과 캡처는 별도의 공유 NFS에 저장할 수 있습니다.
+
+**GPU 서버로 작업 전송**. 중앙에 `standard` 또는 `full`을 설치하고 서버를 등록한 뒤 SENTINEL이 온라인인지 확인합니다. 서버에 `RUNTIME-NVIDIA`를 설치하고 GPU 및 TensorRT 버전에 맞는 엔진을 준비합니다. 중앙 WEB에서 실시간 C++ 작업을 만들고 **NVIDIA**와 **노드 지정**을 선택한 뒤 런타임과 모델을 확인하고 실행합니다. 자동 스케줄링은 범용 `RUNTIME`을 사용하며 GPU 우선 설정은 노드 선택에 영향을 줍니다. [추론 지표](RUNTIME-NVIDIA/README.md)에서 추론한 프레임 수가 증가하는지 확인합니다.
+
+**독립형 장치의 보고**. 로컬 설정 파일에서 영상 소스와 모델을 지정하고 현장에서 서비스를 관리합니다. `heartbeat_url` (`/video/algorithm/heartbeat/realtime`)에 중앙 VIDEO 주소를 지정하고 `task_id`를 [기존 작업](VIDEO/app/blueprints/algorithm_task.py#L329)의 ID와 일치시킵니다. 모듈에 따라 HTTP 또는 MQTT로 알림을 보내고 필요하면 표시 영상을 SRS에 전송합니다. Rockchip의 MQTT 에이전트는 온도와 부하를 보고하며 작업 하트비트와 별도로 설정합니다. [NVIDIA INI](RUNTIME-NVIDIA/config/config.example.ini)
 
 ![클라우드·엣지 배포와 작업 스케줄링](.image/easyaiot-edge-deployment-architecture.png)
 
@@ -1437,7 +1478,7 @@ EasyAIoT는 WEB, APP, DEVICE, EDGE, SENTINEL, VIDEO, RTC, AI, MODEL-CONVERTER, R
 <tr>
 <td style="padding: 15px; border: 1px solid #e0e0e0; vertical-align: top;"><strong>MODEL-CONVERTER 모듈</strong></td>
 <td style="padding: 15px; border: 1px solid #e0e0e0; line-height: 1.8; color: #444;">
-  AI는 내보내기 대상에 맞는 독립 툴체인을 호출합니다. RK3588, BM1684, BM1688, Ascend 310B, 310P, 300V 및 300I DUO, NVIDIA, OpenVINO를 지원합니다. VIDEO는 칩 런타임에 맞는 등록된 가중치를 선택합니다.
+  AI는 내보내기 대상에 맞는 독립 툴체인을 호출합니다. RK3588, BM1684, BM1688, Ascend 310B, 310P1, Atlas 300V 및 Atlas 300I DUO, NVIDIA, OpenVINO를 지원합니다. VIDEO는 칩 런타임에 맞는 등록된 가중치를 선택합니다.
 </td>
 </tr>
 <tr>
@@ -1614,7 +1655,7 @@ EasyAIoT는 Linux, Mac, Windows 세 가지 주류 운영체제에서의 배포�
 IoT 디바이스(특히 대량의 카메라)의 효율적인 접속 및 제어 네트워크를 구축했습니다. 우리는 스트리밍 미디어 실시간 전송 기술과 최첨단 인공지능(AI)을 심층적으로 융합하여 통합 서비스 핵심을 구축했습니다. 이 솔루션은 이기종 디바이스의 상호 연결 및 통신을 뚫을 뿐만 아니라 고화질 비디오 스트림과 강력한 AI 해석 엔진을 심층적으로 통합하여 모니터링 시스템에 "지능형 눈"을 부여합니다. 이는 얼굴 인식, 이상 행동 분석, 위험 인원 배치 및 주변 침입 감지를 정확하게 실현합니다.
 </p>
 <p style="font-size: 14px; line-height: 1.8; color: #555; margin: 10px 0;">
-플랫폼은 실시간·캡처·순찰 유형의 알고리즘 태스크를 지원합니다: 세 유형 모두 기본으로 <strong>RUNTIME 고속 실행 계층</strong>(<code>executor=cpp</code>)을 사용할 수 있습니다 — 네이티브 바이너리로 장시간 풀링·디코딩·YOLO 추론·결과 회신을 수행하고, 실시간은 <strong>기본 박스 AI 검출 스트림 푸시</strong>; 캡처는 Cron 채집; 순찰은 다채널 라운드로빈; 스트림 전달도 동일 고성능 경로로 다중 원본 절약 상영. Python 호환 백엔드 대비 RUNTIME이 고채널·저지연에 더 잘 견딥니다. 경보·하트비트는 VIDEO로 회신합니다. 알고리즘 태스크 관리로 프레임 추출·정렬을 유연하게 두고, 모델 서비스 클러스터 추론으로 밀리초 응답·고가용성을 확보합니다. 완전/반방어 모드로 시간대별 정밀 모니터링·경보를 구성합니다.
+범용 런타임에서 실시간·캡처·순찰 작업은 기본으로 <strong>RUNTIME 고속 실행 계층</strong>(<code>executor=cpp</code>)을 사용할 수 있습니다 — 네이티브 바이너리로 장시간 풀링·디코딩·YOLO 추론·결과 회신을 수행하고, 실시간은 <strong>기본 박스 AI 검출 스트림 푸시</strong>; 캡처는 Cron 채집; 순찰은 다채널 라운드로빈; 스트림 전달도 동일 고성능 경로로 다중 원본 절약 상영. Python 호환 백엔드 대비 RUNTIME이 고채널·저지연에 더 잘 견딥니다. 경보·하트비트는 VIDEO로 회신합니다. 알고리즘 태스크 관리로 프레임 추출·정렬을 유연하게 두고, 모델 서비스 클러스터 추론으로 밀리초 응답·고가용성을 확보합니다. 완전/반방어 모드로 시간대별 정밀 모니터링·경보를 구성합니다.
 </p>
 <p style="font-size: 14px; line-height: 1.8; color: #555; margin: 10px 0;">
 IoT 디바이스 관리 측면에서 EasyAIoT는 완전한 디바이스 생명주기 관리 능력을 제공하며, 다양한 IoT·산업 프로토콜(MQTT, TCP, HTTP, Modbus-TCP, Modbus-RTU, OPC UA)을 지원합니다. 디바이스 관리의 게이트웨이는 클라우드 GATEWAY / 하위 장치 토폴로지입니다. <strong>EDGE</strong> C# 엣지 수집 런타임이 현장에서 해당 게이트웨이 역할을 하며, 산업 프로토콜 수집과 MQTT 클라우드-엣지 연동을 담당하고, 데이터는 동일한 디바이스 관리로 돌아갑니다 — 디바이스의 빠른 접속, 안전 인증, 실시간 모니터링 및 지능형 제어를 실현합니다. 규칙 엔진을 통해 디바이스 데이터의 지능형 흐름 및 처리를 실현하며, AI 기능과 결합하여 디바이스 데이터를 심층 분석합니다. 이는 디바이스 접속, 데이터 수집, 지능형 분석에서 의사결정 실행에 이르는 전 과정 자동화를 실현하여 진정한 만물 인터넷화, 만물 지능화 제어를 실현합니다.
@@ -2009,7 +2050,7 @@ EasyAIoT는 오픈소스 학습 프로젝트이며 상업적 행위와 무관합
 </tr>
 <tr style="background-color: #f8f9fa;">
 <td style="padding: 15px; border: 1px solid #e0e0e0; font-weight: 600; color: #2c3e50; width: 32%; min-width: 9rem;"><nobr>墨者</nobr></td>
-<td style="padding: 15px; border: 1px solid #e0e0e0; color: #444; line-height: 1.8;">국산 엣지 컴퓨팅 플랫폼 방향의 EasyAIoT 발전을 위해 BM1684, 어센드 310B, 어센드 310B1 실기기 테스트 환경을 제공하고 지속적으로 실기기 검증을 수행했습니다. BM1684의 경우 모델 변환·추론 실행·플랫폼 배포 전 구간 연동에 깊이 참여하고 실제 환경 문제를 적극적으로 피드백하며 원인 분석과 문제 해결을 도와, 환경 배포·영상 입력부터 추론 알림까지의 엔드 투 엔드 실기기 경로를 열고 BM1684 엣지 솔루션이 기술 검증을 넘어 실제 비즈니스 시나리오에 적용되도록 추진했습니다. 어센드의 경우 Ascend 310B와 310B1 RUNTIME의 실기기 배포 및 설치를 지원하여 두 경로 모두 DVPP 하드웨어 디코딩 → NPU 추론 → HTTP 콜백 전 구간을 통과했고 디코딩 및 콜백 오류는 모두 0건이었으며, 실기기에서 발생한 알림과 하트비트도 VIDEO 인터페이스 리플레이로 검증되어 어센드 엣지 솔루션이 실제 환경에 안정적으로 적용되었음을 확인했습니다. 탄탄한 현장 실측과 지속적인 피드백으로 국산 컴퓨팅 플랫폼의 엣지 인텔리전스가 「실행 가능」에서 「안정적으로 사용 가능」한 단계로 나아가도록 도왔으며, 프로젝트 엣지 컴퓨팅 역량의 엔지니어링 적용, 산업 시나리오 적응 및 비즈니스 납품에 귀중한 실천 기반을 제공했습니다.</td>
+<td style="padding: 15px; border: 1px solid #e0e0e0; color: #444; line-height: 1.8;">국산 엣지 컴퓨팅 플랫폼 방향의 EasyAIoT 발전을 위해 BM1684, 어센드 310B, 어센드 310B1 실기기 테스트 환경을 제공하고 지속적으로 실기기 검증을 수행했습니다. BM1684의 경우 모델 변환·추론 실행·플랫폼 배포 전 구간 연동에 깊이 참여하고 실제 환경 문제를 적극적으로 피드백하며 원인 분석과 문제 해결을 도와, 환경 배포·영상 입력부터 추론 알림까지의 엔드 투 엔드 실기기 경로를 열고 BM1684 엣지 솔루션이 기술 검증을 넘어 실제 비즈니스 시나리오에 적용되도록 추진했습니다. 어센드의 경우 Ascend 310B와 310B1 RUNTIME의 실기기 배포 및 설치를 지원하여 두 경로 모두 DVPP 하드웨어 디코딩 → NPU 추론 → HTTP 콜백 전 구간을 통과했고 디코딩 및 콜백 오류는 모두 0건이었으며, 실기기에서 발생한 알림과 하트비트도 VIDEO 인터페이스 리플레이로 검증되어 어센드 엣지 솔루션이 실제 환경에 안정적으로 적용되었음을 확인했습니다. 탄탄한 현장 실측과 지속적인 피드백으로 국산 컴퓨팅 플랫폼의 엣지 인텔리전스가 「실행 가능」에서 「안정적으로 사용 가능」한 단계로 나아가도록 도왔으며, 프로젝트 엣지 컴퓨팅 역량의 엔지니어링 적용, 산업 시나리오 적응 및 비즈니스 납품에 귀중한 실천 기반을 제공했습니다. 또한 NVIDIA GeForce RTX 3090 24GB 실기기 테스트 환경을 흔쾌히 제공하여 팀이 RTX 3090(Ampere · SM 8.6)에서 RUNTIME-NVIDIA의 엔드 투 엔드 구축·검증을 완료하도록 지원했습니다: CUDA 12.9, TensorRT 10.16, FFmpeg NVDEC 환경 구축과 런타임 컴파일, FP16 engine 빌드를 완료했고, 단일 720p30 및 1080p30(H.264 + H.265) 듀얼 동시 RTSP 스트림에서 큐 드롭과 오류 0을 확인했습니다. 듀얼 스트림 30초 테스트에서 1,835프레임 디코딩·1,834프레임 추론을 달성했으며 systemd 서비스 설치와 /metrics, /stop 제어 경로도 검증하여 24GB Ampere 데스크톱/서버급 GPU에서 RUNTIME-NVIDIA의 재현 가능하고 인도 가능한 실기기 인수 기준을 마련했습니다.</td>
 </tr>
 <tr>
 <td style="padding: 15px; border: 1px solid #e0e0e0; font-weight: 600; color: #2c3e50; width: 32%; min-width: 9rem;"><nobr>Nukez</nobr></td>
@@ -2029,7 +2070,7 @@ EasyAIoT는 오픈소스 학습 프로젝트이며 상업적 행위와 무관합
 </tr>
 <tr>
 <td style="padding: 15px; border: 1px solid #e0e0e0; font-weight: 600; color: #2c3e50; width: 32%; min-width: 9rem;"><nobr>core</nobr></td>
-<td style="padding: 15px; border: 1px solid #e0e0e0; color: #444; line-height: 1.8;">EasyAIoT 팀이 RUNTIME-NVIDIA를 Jetson에 맞게 개발하고 실제 장비에서 검증할 수 있도록 NVIDIA Jetson AGX Orin 엣지 컴퓨팅 박스를 제공했습니다. 팀은 이 장비에서 H.264와 H.265 형식의 1080p RTSP 영상 두 개를 각각 초당 30프레임으로 동시에 처리하며 NVDEC 하드웨어 디코딩, CUDA 전처리, TensorRT FP16 추론을 검증했습니다. 30초 동안 런타임에 기록된 큐 프레임 손실과 오류는 모두 0건이었습니다. 또한 NVIDIA GeForce RTX 2080 Ti 그래픽 카드를 제공해 팀이 이 카드에서 YOLOv8n FP16 엔진을 빌드하고 두 RTSP 스트림을 동시에 처리할 수 있는지 검증하도록 도왔습니다. 25초간 두 영상을 동시에 재생했을 때 평균 추론 속도는 H.264(1280×720)에서 29.96 FPS, H.265(640×480)에서 10 FPS였습니다. 두 스트림 모두 큐에서 누락된 프레임과 실행 오류가 없었으며, 로컬 HTTP 테스트 서버는 알림 25건과 하트비트 19건을 수신했습니다. 또한 EasyAIoT 팀이 RUNTIME-ASCEND-310P의 Atlas 300V 공용 지원을 실제 장비에서 검증할 수 있도록 Atlas 300V 엣지 박스(Phytium D2000, Kylin V10 ARM64, Ascend310P3 SoC)를 제공했습니다. 팀은 이 장비에서 런타임 빌드와 컨트랙트 테스트를 완료하고, ATC로 YOLOv8n을 OM 모델로 변환했으며, DVPP VDEC 하드웨어 디코딩, AscendCL 추론, systemd 서비스 관리, /health 상태 점검을 검증했습니다. 검증 테스트에서 984프레임을 디코딩하고 추론했으며 디코딩 및 추론 오류는 0건이었고, preflight 결과는 VDEC_OK였습니다. 또한 RK3576 엣지 AI 박스(HZ-RK3576B38-CM, Rockchip RK3576)를 제공해 팀이 독립 모듈 RUNTIME-RK3576을 실제 장비에서 개발하고 검증할 수 있도록 했습니다. 팀은 MPP 하드웨어 디코딩, RGA 전처리, 듀얼 코어 RKNPU INT8 추론을 검증했으며, 두 RTSP 스트림을 동시에 처리할 때 각각 약 15 FPS로 안정적으로 동작하고 NPU 추론 오류와 큐 프레임 손실은 모두 0건이었습니다. YOLOv8n INT8 벤치마크는 두 NPU 코어에서 93.90 FPS를 기록했습니다. 또한 Atlas 300I Duo 박스(Hygon 3350, Kylin V10 x86, 듀얼 Ascend310P3 칩)를 제공해 팀이 독립형 RUNTIME-ASCEND-300I-DUO 모듈을 실제 장비에서 빌드하고 검증할 수 있도록 지원했습니다. 팀은 이 장비에서 런타임 빌드와 컨트랙트 테스트를 완료하고, ATC로 YOLOv8n을 OM 모델로 변환했으며, DVPP VDEC 하드웨어 디코딩, AscendCL 추론, 두 칩의 동시 구동, FFmpeg 소프트웨어 디코딩 폴백, /health 상태 점검, /stop 중지 인터페이스를 검증했습니다. 듀얼 칩 검증 테스트에서 각 칩이 984프레임을 디코딩하고 추론했으며 디코딩 및 추론 오류는 0건이었고, 두 칩 모두 preflight 결과가 VDEC_OK였습니다.</td>
+<td style="padding: 15px; border: 1px solid #e0e0e0; color: #444; line-height: 1.8;">EasyAIoT 팀이 RUNTIME-NVIDIA를 Jetson에 맞게 개발하고 실제 장비에서 검증할 수 있도록 NVIDIA Jetson AGX Orin 엣지 컴퓨팅 박스를 제공했습니다. 팀은 이 장비에서 H.264와 H.265 형식의 1080p RTSP 영상 두 개를 각각 초당 30프레임으로 동시에 처리하며 NVDEC 하드웨어 디코딩, CUDA 전처리, TensorRT FP16 추론을 검증했습니다. 30초 동안 런타임에 기록된 큐 프레임 손실과 오류는 모두 0건이었습니다. 또한 NVIDIA GeForce RTX 2080 Ti 그래픽 카드를 제공해 팀이 이 카드에서 YOLOv8n FP16 엔진을 빌드하고 두 RTSP 스트림을 동시에 처리할 수 있는지 검증하도록 도왔습니다. 25초간 두 영상을 동시에 재생했을 때 평균 추론 속도는 H.264(1280×720)에서 29.96 FPS, H.265(640×480)에서 10 FPS였습니다. 두 스트림 모두 큐에서 누락된 프레임과 실행 오류가 없었으며, 로컬 HTTP 테스트 서버는 알림 25건과 하트비트 19건을 수신했습니다. 또한 EasyAIoT 팀이 RUNTIME-ASCEND-310P의 Atlas 300V 공용 지원을 실제 장비에서 검증할 수 있도록 Atlas 300V 엣지 박스(Phytium D2000, Kylin V10 ARM64, Ascend310P4 SoC)를 제공했습니다. 팀은 이 장비에서 런타임 빌드와 컨트랙트 테스트를 완료하고, ATC로 YOLOv8n을 OM 모델로 변환했으며, DVPP VDEC 하드웨어 디코딩, AscendCL 추론, systemd 서비스 관리, /health 상태 점검을 검증했습니다. 검증 테스트에서 984프레임을 디코딩하고 추론했으며 디코딩 및 추론 오류는 0건이었고, preflight 결과는 VDEC_OK였습니다. 또한 RK3576 엣지 AI 박스(HZ-RK3576B38-CM, Rockchip RK3576)를 제공해 팀이 독립 모듈 RUNTIME-RK3576을 실제 장비에서 개발하고 검증할 수 있도록 했습니다. 팀은 MPP 하드웨어 디코딩, RGA 전처리, 듀얼 코어 RKNPU INT8 추론을 검증했으며, 두 RTSP 스트림을 동시에 처리할 때 각각 약 15 FPS로 안정적으로 동작하고 NPU 추론 오류와 큐 프레임 손실은 모두 0건이었습니다. YOLOv8n INT8 벤치마크는 두 NPU 코어에서 93.90 FPS를 기록했습니다. 또한 Atlas 300I Duo 박스(Hygon 3350, Kylin V10 x86, 듀얼 Ascend310P3 칩)를 제공해 팀이 독립형 RUNTIME-ASCEND-300I-DUO 모듈을 실제 장비에서 빌드하고 검증할 수 있도록 지원했습니다. 팀은 이 장비에서 런타임 빌드와 컨트랙트 테스트를 완료하고, ATC로 YOLOv8n을 OM 모델로 변환했으며, DVPP VDEC 하드웨어 디코딩, AscendCL 추론, 두 칩의 동시 구동, FFmpeg 소프트웨어 디코딩 폴백, /health 상태 점검, /stop 중지 인터페이스를 검증했습니다. 듀얼 칩 검증 테스트에서 각 칩이 984프레임을 디코딩하고 추론했으며 디코딩 및 추론 오류는 0건이었고, 두 칩 모두 preflight 결과가 VDEC_OK였습니다.</td>
 </tr>
 <tr style="background-color: #f8f9fa;">
 <td style="padding: 15px; border: 1px solid #e0e0e0; font-weight: 600; color: #2c3e50; width: 32%; min-width: 9rem;"><nobr>智能化弱电-叶生</nobr></td>
@@ -2039,7 +2080,7 @@ EasyAIoT는 오픈소스 학습 프로젝트이며 상업적 행위와 무관합
 </table>
 
 <p style="font-size: 14px; line-height: 1.8; color: #2c3e50; font-weight: 500; margin: 20px 0; padding: 15px; background-color: #e8f4f8; border-left: 4px solid #3498db; border-radius: 4px;">
-<strong>특별 감사</strong>: 위 기여자들의 노력은 크로스 플랫폼 배포 문서·스크립트, macOS 원클릭 배포 스크립트 기반 구축과 경로 탐색, 국가 표준 영상(GB28181) 역량 구현, AI 연동 검증, 멀티 GPU 학습 가용성 및 체크포인트 이어학습 역량 구현, 다중 브랜드 카메라 직접 연결 발견 및 일괄 온보딩, 천지도 공간 시각화 완전 구현, 이기종 스트리밍 미디어 클러스터 배포 및 스케줄링 아키텍처, 번호판 인식 알고리즘 및 완전한 코드 구현, EasyAIoT-Edge 종단 간 연동(카메라·AI), 교내 개발자 커뮤니티 조직 및 청년 협업 생태계 구축, IoT 장치 상·하행 폐루프와 DJI FlightHub 공중 시야 접속, Modbus-TCP / Modbus-RTU / OPC UA 산업 프로토콜 접속, 카메라 직접 연결의 발견부터 로그인/동기화/설정/다중 브랜드 출류까지의 현장 폐루프, 드래그 대시보드(Board) 구상 및 IoT 측정점 실시간/이력 값 직접 연동, 센서 부동 데이터 예측과 임계값 알람·규칙 및 중심 장치 연관 하위 장치 운행 상태 한 화면 표시, AI 영상 감시 분석 플랫폼 도문 소개 자료, 엣지 카메라 접속 및 알고리즘 노드 어피니티 스케줄링, 동일 카메라 멀티 작업·멀티 모델 단일 경로 문제의 격리 수정, 엣지 녹화 계층화 저장 및 통합 이벤트 리플레이, RK3588 실기기 테스트·문제 피드백 및 실기기 배포 경로 확보, BM1684 실기기 테스트 및 비즈니스 시나리오 적용 검증, BM1688 실기기 서버 핵심 하드웨어 지원 및 엔드 투 엔드 배포 검증 지원, 어센드 310B/310B1 실기기 배포 및 엔드 투 엔드 검증, 어센드 310B 실기기 환경 지원 및 안정성 개선 검증, RK3588 엣지 컴퓨팅 박스 핵심 하드웨어 지원, RTX 5060 Ti 및 RTX 4090 D 그래픽 카드 제공을 통한 RUNTIME-NVIDIA 실기기 통합 검증, core가 제공한 Jetson AGX Orin과 RTX 2080 Ti 그래픽 카드에서의 두 영상 스트림 동시 디코딩 및 추론 검증, core가 제공한 Atlas 300V 엣지 박스(Phytium D2000, Kylin V10 ARM64, Ascend310P3)에서의 공용 310P 런타임 실기기 검증, core가 제공한 RK3576 엣지 AI 박스에서의 독립 RUNTIME-RK3576 모듈 실기기 검증, core가 제공한 Atlas 300I Duo 박스(Hygon 3350, Kylin V10 x86, 듀얼 Ascend310P3)에서의 듀얼 칩 동시 구동을 포함한 RUNTIME-ASCEND-300I-DUO 엔드 투 엔드 실기기 검증, simon이 제공한 Ascend 310B4 실기기와 여러 310B4 적응·실기기 검증 커밋, 智能化弱电-叶生이 제공한 RK3568 엣지 컴퓨팅 박스와 RUNTIME-RK3568 독립 모듈의 듀얼 스트림 실기기 배포 검증 등 여러 측면에서 EasyAIoT의 발전에 기여했습니다. 그들의 전문성과 헌신은 우리가 배우고 존경할 만합니다. 다시 한 번 이 탁월한 기여자들에게 진심으로 감사드립니다! 🙏
+<strong>특별 감사</strong>: 위 기여자들의 노력은 크로스 플랫폼 배포 문서·스크립트, macOS 원클릭 배포 스크립트 기반 구축과 경로 탐색, 국가 표준 영상(GB28181) 역량 구현, AI 연동 검증, 멀티 GPU 학습 가용성 및 체크포인트 이어학습 역량 구현, 다중 브랜드 카메라 직접 연결 발견 및 일괄 온보딩, 천지도 공간 시각화 완전 구현, 이기종 스트리밍 미디어 클러스터 배포 및 스케줄링 아키텍처, 번호판 인식 알고리즘 및 완전한 코드 구현, EasyAIoT-Edge 종단 간 연동(카메라·AI), 교내 개발자 커뮤니티 조직 및 청년 협업 생태계 구축, IoT 장치 상·하행 폐루프와 DJI FlightHub 공중 시야 접속, Modbus-TCP / Modbus-RTU / OPC UA 산업 프로토콜 접속, 카메라 직접 연결의 발견부터 로그인/동기화/설정/다중 브랜드 출류까지의 현장 폐루프, 드래그 대시보드(Board) 구상 및 IoT 측정점 실시간/이력 값 직접 연동, 센서 부동 데이터 예측과 임계값 알람·규칙 및 중심 장치 연관 하위 장치 운행 상태 한 화면 표시, AI 영상 감시 분석 플랫폼 도문 소개 자료, 엣지 카메라 접속 및 알고리즘 노드 어피니티 스케줄링, 동일 카메라 멀티 작업·멀티 모델 단일 경로 문제의 격리 수정, 엣지 녹화 계층화 저장 및 통합 이벤트 리플레이, RK3588 실기기 테스트·문제 피드백 및 실기기 배포 경로 확보, BM1684 실기기 테스트 및 비즈니스 시나리오 적용 검증, BM1688 실기기 서버 핵심 하드웨어 지원 및 엔드 투 엔드 배포 검증 지원, 어센드 310B/310B1 실기기 배포 및 엔드 투 엔드 검증, 어센드 310B 실기기 환경 지원 및 안정성 개선 검증, RK3588 엣지 컴퓨팅 박스 핵심 하드웨어 지원, RTX 5060 Ti 및 RTX 4090 D 그래픽 카드 제공을 통한 RUNTIME-NVIDIA 실기기 통합 검증, core가 제공한 Jetson AGX Orin과 RTX 2080 Ti 그래픽 카드에서의 두 영상 스트림 동시 디코딩 및 추론 검증, core가 제공한 Atlas 300V 엣지 박스(Phytium D2000, Kylin V10 ARM64, Ascend310P4)에서의 공용 310P 런타임 실기기 검증, core가 제공한 RK3576 엣지 AI 박스에서의 독립 RUNTIME-RK3576 모듈 실기기 검증, core가 제공한 Atlas 300I Duo 박스(Hygon 3350, Kylin V10 x86, 듀얼 Ascend310P3)에서의 듀얼 칩 동시 구동을 포함한 RUNTIME-ASCEND-300I-DUO 엔드 투 엔드 실기기 검증, simon이 제공한 Ascend 310B4 실기기와 여러 310B4 적응·실기기 검증 커밋, 智能化弱电-叶生이 제공한 RK3568 엣지 컴퓨팅 박스와 RUNTIME-RK3568 독립 모듈의 듀얼 스트림 실기기 배포 검증, 墨者가 제공한 NVIDIA GeForce RTX 3090 그래픽 카드와 실기기 서버에서의 RUNTIME-NVIDIA RTX 3090(SM 8.6) 엔드 투 엔드 실기기 검증 등 여러 측면에서 EasyAIoT의 발전에 기여했습니다. 그들의 전문성과 헌신은 우리가 배우고 존경할 만합니다. 다시 한 번 이 탁월한 기여자들에게 진심으로 감사드립니다! 🙏
 </p>
 
 ## 💝 오픈소스 수호자
