@@ -105,7 +105,7 @@ services:
       # IOT_SINK_* / MINIO_ENABLED / ALERT_USE_DIRECT_PERSIST / DVR_LOCAL_PERSIST
       # 一律由 env_file(.env.docker) 提供，避免此处硬编码覆盖 edge 本地落盘配置
       # 视频服务特有配置
-      - MODEL_AI_PUSH_URL=${MODEL_AI_PUSH_URL:-pro.basiclab.top:1935}
+      - MODEL_AI_PUSH_URL=${MODEL_AI_PUSH_URL:-pro.sns.app:1935}
       - CAMERA_ONLINE_INTERVAL=${CAMERA_ONLINE_INTERVAL:-10}
       # ONVIF配置（可选）
       - ONVIF_WSDL_DIR=${ONVIF_WSDL_DIR:-/etc/onvif/wsdl}
