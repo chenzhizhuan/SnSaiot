@@ -121,6 +121,12 @@ RUN mkdir -p /usr/share/nginx/html /app/logs /opt/app-build-logs
 
 COPY ./conf/nginx.conf /etc/nginx/nginx.conf
 COPY --from=builder /app/dist/build/h5 /usr/share/nginx/html
+# 仓库 static/ 目录整体兜底拷贝：SKIP_VITE_BUILD=1 使用 dist-prebuilt 时，
+# 预构建产物可能缺少后加的静态资源（曾出现 /static/js/jessibuca/* 404），
+# 这里以源码 static/ 为准补齐，保证镜像重建后 jessibuca 播放器资源不丢。
+COPY --from=builder /app/static /usr/share/nginx/html/static
+RUN test -f /usr/share/nginx/html/static/js/jessibuca/jessibuca.js || \
+    (echo "=== 缺少 static/js/jessibuca/jessibuca.js，APP 镜像静态资源不完整 ===" && exit 1)
 COPY --from=builder /tmp/app-build-logs /opt/app-build-logs
 
 EXPOSE 80
