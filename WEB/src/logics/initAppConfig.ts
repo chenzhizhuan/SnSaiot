@@ -21,7 +21,7 @@ import { getCommonStoragePrefix, getStorageShortName } from '@/utils/env'
 import { Persistent } from '@/utils/cache/persistent'
 import { deepMerge } from '@/utils'
 import { ThemeEnum } from '@/enums/appEnum'
-import { MenuTypeEnum, TriggerEnum } from '@/enums/menuEnum'
+import { MenuTypeEnum } from '@/enums/menuEnum'
 
 // Initial project configuration
 export function initAppConfigStore() {
@@ -29,14 +29,13 @@ export function initAppConfigStore() {
   const appStore = useAppStore()
   let projCfg: ProjectConfig = Persistent.getLocal(PROJ_CFG_KEY) as ProjectConfig
   projCfg = deepMerge(projectSetting, projCfg || {})
-  // 产品导航固定为桌面端窄图标栏；覆盖旧版本保存在浏览器里的展开状态。
+  // 产品导航固定为混合侧栏；仿旧版支持展开/收回：
+  // collapsed 不再强制 true，跟随 projectSetting 默认值（false 展开态），
+  // 用户点击底部 trigger 的收起状态会经 PROJ_CFG 缓存保留，刷新后不丢失。
   projCfg.menuSetting = deepMerge(projCfg.menuSetting, {
     type: MenuTypeEnum.MIX_SIDEBAR,
-    collapsed: true,
-    collapsedShowTitle: false,
     canDrag: false,
     mixSideFixed: false,
-    trigger: TriggerEnum.NONE,
     menuWidth: 240,
   })
   const darkMode = appStore.getDarkMode
