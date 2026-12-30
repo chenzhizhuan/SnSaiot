@@ -60,6 +60,34 @@ def _restore_container_database_url(previous_url: str | None) -> None:
         os.environ['DATABASE_URL'] = previous_url
 
 
+# 容器内由 Compose / 安装脚本注入的部署级配置，必须优先于源码 .env 的开发默认值。
+# run.py 以 override=True 加载 /app/.env，而源码 .env 常残留 localhost:9000（对象存储）、
+# localhost:8848（Nacos）等默认值；部署把端口映射到 19900/18848 时会被覆盖，
+# 表现为对象下载代理报 InvalidAccessKeyId（数据集封面/模型图片 500）、注册到错误的 Nacos。
+_CONTAINER_PRIORITY_ENV_KEYS = (
+    'MINIO_ENDPOINT',
+    'MINIO_ACCESS_KEY',
+    'MINIO_SECRET_KEY',
+    'MINIO_SECURE',
+    'MINIO_ENABLED',
+    'S3_ENDPOINT',
+    'S3_ACCESS_KEY',
+    'S3_SECRET_KEY',
+    'S3_SECURE',
+    'NACOS_SERVER',
+)
+
+
+def _restore_container_priority_env(previous: dict[str, str | None]) -> None:
+    """容器内恢复 Compose 注入的部署级配置（与 DATABASE_URL 保护同理）。"""
+    if not _running_in_container():
+        return
+    for key in _CONTAINER_PRIORITY_ENV_KEYS:
+        previous_value = previous.get(key)
+        if previous_value and os.environ.get(key) != previous_value:
+            os.environ[key] = previous_value
+
+
 def ai_root_dir() -> str:
     return os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -67,6 +95,7 @@ def ai_root_dir() -> str:
 def load_ai_env(*, override: bool = True) -> str | None:
     """加载 AI/.env.{AI_ENV} 或 AI/.env；返回实际加载的文件路径。"""
     previous_database_url = os.environ.get('DATABASE_URL')
+    previous_priority = {key: os.environ.get(key) for key in _CONTAINER_PRIORITY_ENV_KEYS}
     root = ai_root_dir()
     candidates: list[str] = []
     env_name = os.getenv('AI_ENV', '').strip()
@@ -77,9 +106,11 @@ def load_ai_env(*, override: bool = True) -> str | None:
         if os.path.isfile(path):
             load_dotenv(path, override=override)
             _restore_container_database_url(previous_database_url)
+            _restore_container_priority_env(previous_priority)
             _normalize_database_url_env()
             return path
     load_dotenv(override=override)
     _restore_container_database_url(previous_database_url)
+    _restore_container_priority_env(previous_priority)
     _normalize_database_url_env()
     return None
