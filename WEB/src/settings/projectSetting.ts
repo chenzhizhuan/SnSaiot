@@ -90,8 +90,8 @@ const setting: ProjectConfig = {
     //  Whether to fix the left menu
     fixed: true,
     // Menu collapse
-    // 桌面端混合侧栏固定为窄图标栏，避免刷新或历史缓存导致宽窄反复变化
-    collapsed: true,
+    // 仿旧版：混合侧栏默认展开（图标+模块名），底部 trigger 按钮可展开/收回
+    collapsed: false,
     // When sider hide because of the responsive layout
     siderHidden: false,
     // Whether to display the menu name when folding the menu

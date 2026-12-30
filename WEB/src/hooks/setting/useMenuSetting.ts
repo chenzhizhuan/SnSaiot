@@ -94,12 +94,17 @@ export function useMenuSetting() {
     return unref(getCollapsed) ? unref(getMiniWidthNumber) : unref(getMenuWidth)
   })
 
+  // 仿旧版：混合侧栏展开态（collapsed=false）为 80px（图标+模块名），收起态回到窄图标条
+  const getMixSidebarHolderWidth = computed(() => {
+    return unref(getCollapsed) ? SIDE_BAR_MINI_WIDTH : SIDE_BAR_SHOW_TIT_MINI_WIDTH
+  })
+
   const getCalcContentWidth = computed(() => {
     const width
       = unref(getIsTopMenu) || !unref(getShowMenu) || (unref(getSplit) && unref(getMenuHidden))
         ? 0
         : unref(getIsMixSidebar)
-          ? SIDE_BAR_MINI_WIDTH
+          ? unref(getMixSidebarHolderWidth)
           + (unref(getMixSideFixed) && unref(mixSideHasChildren) ? unref(getRealWidth) : 0)
           : unref(getRealWidth)
 

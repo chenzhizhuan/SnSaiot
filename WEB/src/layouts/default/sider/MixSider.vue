@@ -4,6 +4,7 @@ import type { CSSProperties } from 'vue'
 import { computed, onMounted, ref, unref, watch } from 'vue'
 import type { RouteLocationNormalized } from 'vue-router'
 import { Tooltip } from 'ant-design-vue'
+import { DoubleLeftOutlined, DoubleRightOutlined } from '@ant-design/icons-vue'
 import { onClickOutside } from '@vueuse/core'
 import { useDragLine } from './useLayoutSider'
 import type { Menu } from '@/router/types'
@@ -17,7 +18,10 @@ import { useGlobSetting } from '@/hooks/setting'
 import { useDesign } from '@/hooks/web/useDesign'
 import { useI18n } from '@/hooks/web/useI18n'
 import { useGo } from '@/hooks/web/usePage'
-import { SIDE_BAR_MINI_WIDTH } from '@/enums/appEnum'
+import {
+  SIDE_BAR_MINI_WIDTH,
+  SIDE_BAR_SHOW_TIT_MINI_WIDTH,
+} from '@/enums/appEnum'
 import { getChildrenMenus, getCurrentParentPath, getShallowMenus } from '@/router/menus'
 import { listenerRouteChange } from '@/logics/mitt/routeChange'
 import { createAsyncComponent } from '@/utils/factory/createAsyncComponent'
@@ -48,6 +52,8 @@ const {
   setMenuSetting,
   getIsMixSidebar,
   getMixSidebarDensity,
+  getCollapsed,
+  toggleCollapsed,
 } = useMenuSetting()
 
 const { title } = useGlobSetting()
@@ -55,8 +61,9 @@ const permissionStore = usePermissionStore()
 
 useDragLine(sideRef, dragBarRef, true)
 
+// 仿旧版：展开态加宽到 80px 容纳模块名，收起态回到窄图标条
 const getMixSideWidth = computed(() => {
-  return SIDE_BAR_MINI_WIDTH
+  return unref(getCollapsed) ? SIDE_BAR_MINI_WIDTH : SIDE_BAR_SHOW_TIT_MINI_WIDTH
 })
 
 const getMenuStyle = computed((): CSSProperties => {
@@ -250,7 +257,8 @@ onClickOutside(wrap, () => {
       getMenuTheme,
       {
         open: openMenu,
-        mini: true,
+        // 仿旧版：mini 不再写死，跟随 menuSetting.collapsed，支持展开/收回
+        mini: unref(getCollapsed),
       },
     ]" v-bind="getMenuEvents"
   >
@@ -285,6 +293,11 @@ onClickOutside(wrap, () => {
         </li>
       </ul>
     </ScrollContainer>
+
+    <div :class="`${prefixCls}-trigger`" @click.stop="toggleCollapsed">
+      <DoubleRightOutlined v-if="getCollapsed" />
+      <DoubleLeftOutlined v-else />
+    </div>
 
     <div ref="sideRef" :class="`${prefixCls}-menu-list`" :style="getMenuStyle">
       <div
@@ -439,7 +452,8 @@ onClickOutside(wrap, () => {
   }
 
   >.scrollbar {
-    height: calc(100% - @header-height);
+    // 避让底部 36px 的折叠 trigger，防止最后一个菜单项被遮挡
+    height: calc(100% - @header-height - 36px);
   }
 
   &.mini &-module {
