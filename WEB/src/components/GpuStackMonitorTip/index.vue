@@ -1,5 +1,6 @@
 <template>
-  <div v-if="visible" class="gpustack-monitor-tip">
+  <!-- GPUStack 未部署/未配置 VITE_GPUSTACK_URL 时隐藏提示条，避免展示不可达链接（死链）与默认凭据 -->
+  <div v-if="visible && configuredUrl" class="gpustack-monitor-tip">
     <Alert type="info" show-icon closable @close="handleClose">
       <template #message>
         <span class="tip-line">
@@ -53,6 +54,8 @@ defineOptions({ name: 'GpuStackMonitorTip' })
 const { createMessage } = useMessage()
 const visible = ref(!isGpuStackMonitorTipDismissed())
 const consoleUrl = computed(() => getGpuStackConsoleUrl())
+// 仅在显式配置了 VITE_GPUSTACK_URL 时才展示：默认回退的 host:10180 在未部署 GPUStack 的环境是死链
+const configuredUrl = computed(() => (import.meta.env.VITE_GPUSTACK_URL as string | undefined || '').trim())
 const username = GPUSTACK_DEFAULT_USERNAME
 const password = GPUSTACK_DEFAULT_PASSWORD
 
