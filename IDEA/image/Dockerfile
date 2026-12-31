@@ -26,10 +26,19 @@ RUN apt-get update \
         docker.io \
     && rm -rf /var/lib/apt/lists/*
 
-# Temurin JDK 21
+# Temurin JDK 21（官方 API 302 到 GitHub Releases，境内网络易中断；
+# 官方源失败自动回退 TUNA Adoptium 镜像；--retry + -C - 断点续传）
+ARG ADOPTIUM_API_URL=https://api.adoptium.net/v3/binary/latest/21/ga/linux/x64/jdk/hotspot/normal/eclipse?project=jdk
+ARG ADOPTIUM_MIRROR_BASE=https://mirrors.tuna.tsinghua.edu.cn/Adoptium/21/jdk/x64/linux
 RUN mkdir -p /usr/lib/jvm \
-    && curl -fsSL "https://api.adoptium.net/v3/binary/latest/21/ga/linux/x64/jdk/hotspot/normal/eclipse?project=jdk" \
-        -o /tmp/jdk21.tar.gz \
+    && ( curl -fsSL --retry 4 --retry-delay 2 --retry-all-errors -C - \
+             "${ADOPTIUM_API_URL}" -o /tmp/jdk21.tar.gz \
+         || ( mirror_file="$(curl -fsSL --retry 3 "${ADOPTIUM_MIRROR_BASE}/" \
+                 | grep -oE 'OpenJDK21U-jdk_x64_linux_hotspot_[0-9._]+\.tar\.gz' | sort -uV | tail -1)" \
+              && [ -n "${mirror_file}" ] \
+              && echo "adoptium fallback -> ${ADOPTIUM_MIRROR_BASE}/${mirror_file}" \
+              && curl -fsSL --retry 5 --retry-delay 2 --retry-all-errors -C - \
+                     "${ADOPTIUM_MIRROR_BASE}/${mirror_file}" -o /tmp/jdk21.tar.gz ) ) \
     && tar -xzf /tmp/jdk21.tar.gz -C /usr/lib/jvm \
     && ln -sfn "$(find /usr/lib/jvm -maxdepth 1 -type d -name 'jdk-21*' | head -1)" /usr/lib/jvm/java-21-openjdk-amd64 \
     && rm -f /tmp/jdk21.tar.gz \
